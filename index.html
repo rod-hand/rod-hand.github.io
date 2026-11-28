@@ -74,6 +74,7 @@ h3.sub { font: 22px/1.1 "Gravewire", monospace; color: var(--lampada); margin: 3
 .comanda dl { margin: 0; }
 .comanda dt { font: 600 12px "Barlow Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(42,29,18,.62); margin-top: 9px; }
 .comanda dd { margin: 0; font: 600 16px/1.3 "Barlow Condensed", sans-serif; }
+.comanda dd img.assinatura { display: block; height: 30px; width: auto; margin-top: 2px; }
 .comanda .total { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 10px; border-top: 2px dashed rgba(42,29,18,.35); font: 22px "Gravewire", monospace; }
 .indice { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--linha); }
 .indice a { display: block; padding: 8px 2px; border-bottom: 1px solid var(--linha); color: var(--osso-2); text-decoration: none; font: 600 15px "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
@@ -129,6 +130,7 @@ p.lead { font-size: 21px; line-height: 1.5; }
 .equipe { list-style: none; padding: 0; margin: 0 0 18px; }
 .equipe li { padding: 12px 0; border-bottom: 1px solid var(--linha); }
 .equipe b { display: block; font: 22px "Gravewire", monospace; color: var(--osso); }
+.equipe b img.assinatura { display: block; height: 46px; width: auto; margin-bottom: 2px; }
 .equipe span { color: var(--osso-2); }
 .creditos { padding-left: 18px; }
 .creditos li { margin-bottom: 6px; font-size: 15px; color: var(--osso-2); overflow-wrap: anywhere; }
@@ -195,7 +197,7 @@ dialog.visor::backdrop { background: rgba(0,0,0,.94); }
       <h3>Bar Ponto Final</h3>
       <div class="numero"><span data-l="pt">Comanda Nº 333</span><span data-l="en">Tab No. 333</span><span>Press kit</span></div>
       <dl>
-        <dt data-l="pt">Desenvolvedor</dt><dt data-l="en">Developer</dt><dd>CaduceusJ</dd>
+        <dt data-l="pt">Desenvolvedor</dt><dt data-l="en">Developer</dt><dd><img class="assinatura" src="02_logos_and_branding/desenvolvedor/caduceusj_logo.png" width="882" height="264" alt="CaduceusJ"></dd>
         <dt data-l="pt">Publicadora</dt><dt data-l="en">Publisher</dt><dd>ACTSAN Games</dd>
         <dt data-l="pt">Modelagem 3D</dt><dt data-l="en">3D modeling</dt><dd>Ivy</dd>
         <dt data-l="pt">Origem</dt><dt data-l="en">Based in</dt><dd><span data-l="pt">Brasil</span><span data-l="en">Brazil</span></dd>
@@ -391,6 +393,7 @@ dialog.visor::backdrop { background: rgba(0,0,0,.94); }
         <div class="cartao"><a class="amostra" href="02_logos_and_branding/logo_rod_hand_fogo_sobre_preto.png"><img src="web/02_logos_and_branding/logo_rod_hand_fogo_sobre_preto.webp" width="2048" height="640" loading="lazy" alt="Logo com fogo sobre o preto"></a><div class="info"><strong><span data-l="pt">Com fogo</span><span data-l="en">With fire</span></strong><span data-l="pt">como no fim do jogo</span><span data-l="en">as in the game's ending</span></div></div>
         <div class="cartao"><a class="amostra xadrez" href="02_logos_and_branding/logo_biblioteca_1280x720.png"><img src="web/02_logos_and_branding/logo_biblioteca_1280x720.webp" width="1280" height="720" loading="lazy" alt="Logo da biblioteca"></a><div class="info"><strong><span data-l="pt">Biblioteca da Steam</span><span data-l="en">Steam library logo</span></strong>1280x720</div></div>
         <div class="cartao"><a class="amostra" href="02_logos_and_branding/icone_1024.png"><img src="web/02_logos_and_branding/icone_512.webp" width="512" height="512" loading="lazy" alt="Ícone" style="max-height:130px"></a><div class="info"><strong><span data-l="pt">Ícone</span><span data-l="en">Icon</span></strong><a href="02_logos_and_branding/icone_1024.png">1024</a> · <a href="02_logos_and_branding/icone_512.png">512</a> · <a href="02_logos_and_branding/icone_256.png">256</a> · <a href="02_logos_and_branding/icone_128.png">128</a></div></div>
+        <div class="cartao"><a class="amostra claro" href="02_logos_and_branding/desenvolvedor/caduceusj_logo.png"><img src="02_logos_and_branding/desenvolvedor/caduceusj_logo.png" width="882" height="264" loading="lazy" alt="Logo do desenvolvedor, CaduceusJ"></a><div class="info"><strong><span data-l="pt">Desenvolvedor: CaduceusJ</span><span data-l="en">Developer: CaduceusJ</span></strong><a href="02_logos_and_branding/desenvolvedor/caduceusj_logo.png"><span data-l="pt">PNG transparente</span><span data-l="en">transparent PNG</span></a> · <a href="02_logos_and_branding/desenvolvedor/caduceusj_logo_fundo_branco.png"><span data-l="pt">fundo branco</span><span data-l="en">white background</span></a></div></div>
       </div>
       <h3 class="sub"><span data-l="pt">Paleta e fontes</span><span data-l="en">Palette & fonts</span></h3>
       <div class="paleta">
@@ -418,7 +421,7 @@ dialog.visor::backdrop { background: rgba(0,0,0,.94); }
     <section id="equipe" aria-labelledby="t-equipe">
       <h2 id="t-equipe" class="secao"><span data-l="pt">Equipe e créditos</span><span data-l="en">Team & credits</span></h2>
       <ul class="equipe">
-        <li><b>CaduceusJ</b><span data-l="pt">Designer, programador e músico</span><span data-l="en">Designer, programmer and musician</span></li>
+        <li><b><img class="assinatura" src="02_logos_and_branding/desenvolvedor/caduceusj_logo.png" width="882" height="264" alt="CaduceusJ"></b><span data-l="pt">Designer, programador e músico</span><span data-l="en">Designer, programmer and musician</span></li>
         <li><b>Ivy</b><span data-l="pt">Modeladora 3D geral</span><span data-l="en">General 3D modeler</span></li>
         <li><b>ACTSAN Games</b><span data-l="pt">Publicadora</span><span data-l="en">Publisher</span></li>
       </ul>

@@ -82,6 +82,8 @@ ROD HAND começou em agosto de 2026 como um protótipo de pebolim: uma mesa, a f
 
 A logo é o título do menu: as letras de aço enferrujado do ROD HAND, em 3D, renderizadas com a luz do próprio jogo. Arquivos em `02_logos_and_branding/`.
 
+A logo do desenvolvedor é a assinatura de CaduceusJ, em roxo: `02_logos_and_branding/desenvolvedor/`, em PNG transparente e com fundo branco.
+
 A key art principal é a capa do jogo: o Homem de Preto debruçado sobre a mesa de pebolim, com correntes de espinhos e os três bonecos da haste (`03_key_art_and_thumbnails/keyart_capa_com_logo_*.png`, e a capa sem título em `capa_16x9_2560x1440.png`).
 
 ## Equipe
@@ -192,6 +194,8 @@ ROD HAND started in August 2026 as a foosball prototype: one table, the ball phy
 ## Logo and icon
 
 The logo is the menu title: the rusty steel letters of ROD HAND, in 3D, rendered with the game's own light. Files in `02_logos_and_branding/`.
+
+The developer logo is CaduceusJ's purple signature: `02_logos_and_branding/desenvolvedor/`, as a transparent PNG and on a white background.
 
 The main key art is the game's cover: the Man in Black leaning over the foosball table, with barbed chains and the three players on the rod (`03_key_art_and_thumbnails/keyart_capa_com_logo_*.png`, and the untitled cover in `capa_16x9_2560x1440.png`).
 
