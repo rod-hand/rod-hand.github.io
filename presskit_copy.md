@@ -13,6 +13,7 @@ Textos prontos para colar no Press Kitty (impress.games), na página da Steam e 
 | Título | ROD HAND |
 | Desenvolvedor | CaduceusJ (independente) |
 | Publicadora | ACTSAN Games |
+| Reconhecimento | Semifinalista do Brasil Direct 2027 (https://www.controlesvoadores.com.br/post/brasil-direct-2027) |
 | Modelagem 3D | Ivy |
 | Origem | Brasil |
 | Gênero | Terror psicológico em primeira pessoa, jogado no pebolim |
@@ -159,6 +160,7 @@ CaduceusJ é um desenvolvedor independente brasileiro. ROD HAND junta duas coisa
 | Title | ROD HAND |
 | Developer | CaduceusJ (independent) |
 | Publisher | ACTSAN Games |
+| Recognition | Semifinalist, Brasil Direct 2027 (https://www.controlesvoadores.com.br/post/brasil-direct-2027) |
 | 3D modeling | Ivy |
 | Based in | Brazil |
 | Genre | First-person psychological horror, played on a foosball table |
