@@ -144,6 +144,7 @@ CaduceusJ é um desenvolvedor independente brasileiro. ROD HAND junta duas coisa
 ## Contato
 
 - Imprensa, criadores e parcerias: joaoanisiomn@gmail.com
+- LinkedIn: https://www.linkedin.com/in/jo%C3%A3o-anisio-marinho-da-nobrega-096358204/
 - Press kit: https://rod-hand.github.io/
 - O pedido é divulgação: o jogo procura parceiros de marketing, imprensa e criadores de conteúdo de terror.
 
@@ -289,5 +290,6 @@ CaduceusJ is an independent developer from Brazil. ROD HAND brings together two 
 ## Contact
 
 - Press, content creators and partnerships: joaoanisiomn@gmail.com
+- LinkedIn: https://www.linkedin.com/in/jo%C3%A3o-anisio-marinho-da-nobrega-096358204/
 - Press kit: https://rod-hand.github.io/
 - What we are looking for is reach: the game is looking for marketing partners, press and horror content creators.
