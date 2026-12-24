@@ -1,9 +1,9 @@
 # Lista de capturas
 
-47 capturas do ROD HAND, de 23/12/2026, em nove grupos: o bar, a mesa, a madrugada, o inferno, os poderes, os menus, o multijogador local, o chaveamento e a Encruzilhada Infinita.
+49 capturas do ROD HAND, de 23/12/2026, em nove grupos: o bar, a mesa, a madrugada, o inferno, os poderes, os menus, o multijogador local, o chaveamento e a Encruzilhada Infinita.
 
 - **Duas pastas, os mesmos nomes.** `pt_br/` traz o jogo em português, e `en/`, o jogo em inglês. Quando a tela não tem texto do jogo, a imagem pode ser a mesma nas duas. Todas são PNG sem perda, em 1920x1080.
-- **Como saíram.** Todas vêm do jogo rodando, com o filtro de tela dele (pontilhado, poucas cores, vinheta e grão), sem retoque na imagem. Para a foto, a bola e as hastes foram postas em posição em boa parte das partidas, algumas usam câmera livre e luz de apoio, e as telas de menu usam um save de exemplo.
+- **Como saíram.** Todas vêm do jogo rodando, com o filtro de tela dele (pontilhado, poucas cores, vinheta e grão), sem retoque na imagem. Para a foto, a bola e as hastes foram postas em posição em boa parte das partidas, algumas usam câmera livre e luz de apoio, e as telas de menu usam um save de exemplo. Na 57, a lua foi aumentada e posta ao lado do rival.
 - **A numeração pula alguns números.** Ela é a mesma do acervo do jogo, e nem tudo de lá entra no press kit.
 - **Sem spoiler.** Nenhuma captura mostra o fim da história.
 
@@ -72,3 +72,5 @@
 | `53_giro_armado.png` | A mesa | D5, D4 | O giro de 360°, pego no meio: a haste dá a volta inteira, e os bonecos passam de cabeça para baixo antes de acertar a bola. | The 360° spin, caught halfway: the rod goes all the way around, and the foosball players swing by upside down before they hit the ball. |
 | `54_tres_ruas_e_o_caramelo.png` | Encruzilhada Infinita | D9 | As três ruas debaixo de um céu cor de âmbar, com o vira-lata caramelo sentado na encruzilhada: enquanto segue o jogador, ele late antes de cada ataque do rival. | The three roads under an amber sky, with the caramel-colored stray dog sitting at the crossroads: while it follows you, it barks before each of the rival's attacks. |
 | `55_bola_em_chamas_no_bar.png` | Poderes | D5, D4 | FOGO NA BOLA!, no bar: a bola em chamas passa pela zaga do Seu Bira e só falta o goleiro, com o Damião rindo ao lado da mesa. | FIREBALL!, at the bar: the ball in flames gets past Mr. Bira's defense, with only the goalkeeper left to beat and Damião laughing beside the table. |
+| `57_espantalho_e_o_gelo.png` | Poderes | D5, D1 | O CONGELA! também vale contra você: na encruzilhada, de noite, o Espantalho prende no gelo a sua haste do meio, com a bola bem ao lado dela. | FREEZE! works against you too: at the crossroads, at night, the Scarecrow locks your midfield rod in ice, with the ball right beside it. |
+| `58_dupla_e_a_caixa.png` | Encruzilhada Infinita | D9, D5 | Na Encruzilhada Infinita, o Damião cuida do ataque e o Cícero, da defesa. A caixa de aço apareceu no seu meio de campo: deslize a haste até um boneco encostar nela, e o poder é seu. | In the Endless Crossroads, Damião takes the attack and Cícero the defense. The steel box has shown up in your midfield: slide the rod until a foosball player touches it, and the power is yours. |

@@ -114,7 +114,7 @@ Trailer de 4min22, narrado em inglês (versão de 23/12/2026). Ainda sem link p�
 
 ## Imagens
 
-47 capturas de 23/12/2026, do jogo rodando, com o filtro de tela dele: 1920x1080, PNG sem perda, sem retoque. Cada uma existe em português (`01_screenshots/pt_br/`) e em inglês (`01_screenshots/en/`), com o mesmo nome de arquivo. Algumas usam câmera livre e luz de apoio. As legendas, nos dois idiomas, estão em `01_screenshots/shot_list.md`.
+49 capturas de 23/12/2026, do jogo rodando, com o filtro de tela dele: 1920x1080, PNG sem perda, sem retoque. Cada uma existe em português (`01_screenshots/pt_br/`) e em inglês (`01_screenshots/en/`), com o mesmo nome de arquivo. Algumas usam câmera livre, luz de apoio ou cena montada para a foto. As legendas, nos dois idiomas, estão em `01_screenshots/shot_list.md`.
 
 ## PDF
 
@@ -272,7 +272,7 @@ Four short clips in `04_trailers_and_gifs/`, silent and looping, cut from footag
 
 ## Images
 
-47 screenshots from December 23, 2026, taken from the running game with its own screen filter: 1920x1080, lossless PNG, no retouching. Each one exists in English (`01_screenshots/en/`) and in Portuguese (`01_screenshots/pt_br/`), under the same file name. Some use a free camera and extra light. Captions, in both languages, are in `01_screenshots/shot_list.md`.
+49 screenshots from December 23, 2026, taken from the running game with its own screen filter: 1920x1080, lossless PNG, no retouching. Each one exists in English (`01_screenshots/en/`) and in Portuguese (`01_screenshots/pt_br/`), under the same file name. Some use a free camera, extra light or a scene set up for the shot. Captions, in both languages, are in `01_screenshots/shot_list.md`.
 
 ## PDF
 
