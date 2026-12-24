@@ -114,7 +114,7 @@ Trailer de 4min22, narrado em inglês (versão de 23/12/2026). Ainda sem link p�
 
 ## Imagens
 
-49 capturas de 23/12/2026, do jogo rodando, com o filtro de tela dele: 1920x1080, PNG sem perda, sem retoque. Cada uma existe em português (`01_screenshots/pt_br/`) e em inglês (`01_screenshots/en/`), com o mesmo nome de arquivo. Algumas usam câmera livre, luz de apoio ou cena montada para a foto. As legendas, nos dois idiomas, estão em `01_screenshots/shot_list.md`.
+51 capturas, de 23 e 24/12/2026, todas do jogo rodando, com a luz e o filtro de tela dele: 1920x1080, PNG sem perda, sem retoque. Cada uma existe em português (`01_screenshots/pt_br/`) e em inglês (`01_screenshots/en/`), com o mesmo nome de arquivo. Em algumas, a câmera é livre e a cena foi arrumada para a foto. As legendas, nos dois idiomas, estão em `01_screenshots/shot_list.md`.
 
 ## PDF
 
@@ -126,9 +126,9 @@ A logo é desenhada à mão: letras claras e manchadas, com a bola de pebolim su
 
 A logo do desenvolvedor é a assinatura de CaduceusJ, em roxo: `02_logos_and_branding/desenvolvedor/`, em PNG transparente e com fundo branco.
 
-A key art principal é a capa do jogo: os bonecos na frente, na hora do chute, e o Homem de Preto do outro lado da mesa (`03_key_art_and_thumbnails/01_capa_chute.png`; sem o nome, `capa_sem_titulo_1920x1080.png`). Na mesma pasta há outras dezesseis artes com a logo (a 09, das três ruas, tem versão em inglês: `09_tres_ruas_en.png`), as cápsulas da Steam (`capsulas_steam/`, com uma segunda opção em `opcao_c_ele_na_ponta_da_mesa/`) e as peças para redes sociais (`redes/`).
+A key art principal é a capa do jogo: os bonecos na frente, na hora do chute, e o Homem de Preto do outro lado da mesa (`01_the_kick_1920x1080.png`). São quinze artes, cada uma com a logo e sem ela, no mesmo corte e com o mesmo nome de arquivo: em `03_key_art_and_thumbnails/with_logo/` e em `03_key_art_and_thumbnails/no_logo/`. As cápsulas da Steam (`capsulas_steam/`) e as peças para redes sociais (`redes/`) seguem o mesmo esquema de pastas; as peças com “WISHLIST TODAY” ficam só em `redes/wishlist/`, e a logo sozinha da biblioteca, em `capsulas_steam/logo_only/`.
 
-As artes são renderizadas no Blender com os cenários e os personagens do jogo. Só três saíram direto dele, com o filtro de tela: `13_bola_gigante.png`, `17_alma_na_travessa.png` e `18_lanterna_no_bar.png`. Para mostrar como o jogo aparece na tela, use as capturas.
+Todas as artes saíram do próprio jogo, com a luz e o filtro de tela dele: as de número 01 a 08 são a cena da tela inicial, vista de outros ângulos, e as demais, cenas de partida.
 
 ## Equipe
 
@@ -272,7 +272,7 @@ Four short clips in `04_trailers_and_gifs/`, silent and looping, cut from footag
 
 ## Images
 
-49 screenshots from December 23, 2026, taken from the running game with its own screen filter: 1920x1080, lossless PNG, no retouching. Each one exists in English (`01_screenshots/en/`) and in Portuguese (`01_screenshots/pt_br/`), under the same file name. Some use a free camera, extra light or a scene set up for the shot. Captions, in both languages, are in `01_screenshots/shot_list.md`.
+51 screenshots from December 23 and 24, 2026, all taken from the running game with its own light and screen filter: 1920x1080, lossless PNG, no retouching. Each one exists in English (`01_screenshots/en/`) and in Portuguese (`01_screenshots/pt_br/`), under the same file name. Some use a free camera and a scene set up for the shot. Captions, in both languages, are in `01_screenshots/shot_list.md`.
 
 ## PDF
 
@@ -284,9 +284,9 @@ The logo is hand-drawn: pale, stained letters, with a bloodied foosball in place
 
 The developer logo is CaduceusJ's purple signature: `02_logos_and_branding/desenvolvedor/`, as a transparent PNG and on a white background.
 
-The main key art is the game's cover: the foosball players up front, at the moment of the shot, and the Man in Black across the table (`03_key_art_and_thumbnails/01_capa_chute.png`; without the title, `capa_sem_titulo_1920x1080.png`). The same folder holds sixteen more pieces with the logo (number 09, the three roads, has an English version: `09_tres_ruas_en.png`), the Steam capsules (`capsulas_steam/`, with an alternate set in `opcao_c_ele_na_ponta_da_mesa/`) and the social media art (`redes/`).
+The main key art is the game's cover: the foosball players up front, at the moment of the shot, and the Man in Black across the table (`01_the_kick_1920x1080.png`). There are fifteen pieces, each one with and without the logo, in the same crop and under the same file name: in `03_key_art_and_thumbnails/with_logo/` and in `03_key_art_and_thumbnails/no_logo/`. The Steam capsules (`capsulas_steam/`) and the social media art (`redes/`) use the same folders; the pieces that say “WISHLIST TODAY” are only in `redes/wishlist/`, and the library's stand-alone logo is in `capsulas_steam/logo_only/`.
 
-The art is rendered in Blender with the game's own sets and characters. Only three pieces came straight from the game, with its screen filter on: `13_bola_gigante.png`, `17_alma_na_travessa.png` and `18_lanterna_no_bar.png`. To show how the game looks on screen, use the screenshots.
+All of the art was shot inside the game, with its own light and screen filter: numbers 01 to 08 are the title-screen scene seen from other angles, and the rest are match scenes.
 
 ## Team
 
