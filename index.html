@@ -669,14 +669,14 @@ var CAPTURAS = [
   ["53_giro_armado", "O giro de 360°, pego no meio: a haste dá a volta inteira, e os bonecos passam de cabeça para baixo antes de acertar a bola.", "The 360° spin, caught halfway: the rod goes all the way around, and the foosball players swing by upside down before they hit the ball."],
   ["57_espantalho_e_o_gelo", "O CONGELA! também vale contra você: na encruzilhada, de noite, o Espantalho prende no gelo a sua haste do meio, com a bola bem ao lado dela.", "FREEZE! works against you too: at the crossroads, at night, the Scarecrow locks your midfield rod in ice, with the ball right beside it."]
 ];
-// Artes: [caminho em 03_key_art_and_thumbnails/, largura, altura, nome PT, nome EN]
+// Artes: [caminho em 03_key_art_and_thumbnails/, largura, altura, nome PT, nome EN, true se há o par em inglês, com _en no fim do nome]
 var KEYART = [
   ["01_capa_chute", 1920, 1080, "A capa: o chute", "The cover: the shot"],
   ["04_homem_de_preto_e_a_lua", 1920, 1080, "O Homem de Preto e a lua", "The Man in Black and the moon"],
   ["03_ele_na_ponta_da_mesa", 1920, 1080, "O Homem de Preto na ponta da mesa", "The Man in Black at the end of the table"],
   ["15_orelhao", 1920, 1080, "O orelhão e o Homem de Preto", "The payphone and the Man in Black"],
   ["06_garra_e_lua", 1920, 1080, "A garra e a lua", "The claw and the moon"],
-  ["09_tres_ruas", 1920, 1080, "As três ruas", "The three roads"],
+  ["09_tres_ruas", 1920, 1080, "As três ruas", "The three roads", true],
   ["capa_sem_titulo_1920x1080", 1920, 1080, "A capa, sem o nome", "The cover, no title"],
   ["02_capa_bonecos_em_pe", 1920, 1080, "A capa, com os bonecos em pé", "The cover, with the players standing"],
   ["05_debaixo_do_poste", 1920, 1080, "O Homem de Preto debaixo do poste", "The Man in Black under the streetlight"],
@@ -731,6 +731,7 @@ var REDES = [
       var d = el("div", { "class": "cartao", style: "--p:" + (k[1] / k[2]).toFixed(4) });
       var a = el("a", { "class": classe, href: arquivo + ".png" });
       a.appendChild(el("img", { src: "web/" + arquivo + "_640.webp", width: k[1], height: k[2], loading: "lazy", decoding: "async", alt: "ROD HAND: " + k[3], "data-alt-en": "ROD HAND: " + k[4] }));
+      if (k[5]) { a.setAttribute("data-traduz", "href"); a.firstChild.setAttribute("data-traduz", "src"); }
       d.appendChild(a);
       d.appendChild(el("div", { "class": "info" }, "<strong><span data-l=\"pt\">" + k[3] + "</span><span data-l=\"en\">" + k[4] + "</span></strong>" + k[1] + "x" + k[2] + " · PNG"));
       grade.appendChild(d);
@@ -757,13 +758,15 @@ var REDES = [
     if (vigia) vigia.observe(v); else v.src = v.getAttribute("data-src");
   });
 
-  // Além dos textos (data-l, no CSS), cada idioma tem as próprias capturas (data-traduz) e o próprio texto alternativo (data-alt-en).
+  // Além dos textos (data-l, no CSS), cada idioma tem as próprias capturas e key arts com placa (data-traduz) e o próprio texto
+  // alternativo (data-alt-en).
   function usar(idioma) {
     raiz.setAttribute("data-idioma", idioma);
     raiz.setAttribute("lang", idioma === "en" ? "en" : "pt-BR");
     document.querySelectorAll("[data-traduz]").forEach(function (e) {
       e.getAttribute("data-traduz").split(" ").forEach(function (atributo) {
-        var antes = e.getAttribute(atributo), depois = antes.replace(/01_screenshots\/(pt_br|en)\//g, captura(""));
+        var antes = e.getAttribute(atributo), depois = antes.replace(/01_screenshots\/(pt_br|en)\//g, captura(""))
+          .replace(/(03_key_art_and_thumbnails\/\w+?)(_en)?(_640\.webp|\.png)$/, "$1" + (ingles() ? "_en" : "") + "$3");
         if (depois !== antes) e.setAttribute(atributo, depois);
       });
     });

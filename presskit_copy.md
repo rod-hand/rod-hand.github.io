@@ -126,7 +126,7 @@ A logo é desenhada à mão: letras claras e manchadas, com a bola de pebolim su
 
 A logo do desenvolvedor é a assinatura de CaduceusJ, em roxo: `02_logos_and_branding/desenvolvedor/`, em PNG transparente e com fundo branco.
 
-A key art principal é a capa do jogo: os bonecos na frente, na hora do chute, e o Homem de Preto do outro lado da mesa (`03_key_art_and_thumbnails/01_capa_chute.png`; sem o nome, `capa_sem_titulo_1920x1080.png`). Na mesma pasta há outras dezesseis artes com a logo, as cápsulas da Steam (`capsulas_steam/`, com uma segunda opção em `opcao_c_ele_na_ponta_da_mesa/`) e as peças para redes sociais (`redes/`).
+A key art principal é a capa do jogo: os bonecos na frente, na hora do chute, e o Homem de Preto do outro lado da mesa (`03_key_art_and_thumbnails/01_capa_chute.png`; sem o nome, `capa_sem_titulo_1920x1080.png`). Na mesma pasta há outras dezesseis artes com a logo (a 09, das três ruas, tem versão em inglês: `09_tres_ruas_en.png`), as cápsulas da Steam (`capsulas_steam/`, com uma segunda opção em `opcao_c_ele_na_ponta_da_mesa/`) e as peças para redes sociais (`redes/`).
 
 As artes são renderizadas no Blender com os cenários e os personagens do jogo. Só três saíram direto dele, com o filtro de tela: `13_bola_gigante.png`, `17_alma_na_travessa.png` e `18_lanterna_no_bar.png`. Para mostrar como o jogo aparece na tela, use as capturas.
 
@@ -284,7 +284,7 @@ The logo is hand-drawn: pale, stained letters, with a bloodied foosball in place
 
 The developer logo is CaduceusJ's purple signature: `02_logos_and_branding/desenvolvedor/`, as a transparent PNG and on a white background.
 
-The main key art is the game's cover: the foosball players up front, at the moment of the shot, and the Man in Black across the table (`03_key_art_and_thumbnails/01_capa_chute.png`; without the title, `capa_sem_titulo_1920x1080.png`). The same folder holds sixteen more pieces with the logo, the Steam capsules (`capsulas_steam/`, with an alternate set in `opcao_c_ele_na_ponta_da_mesa/`) and the social media art (`redes/`).
+The main key art is the game's cover: the foosball players up front, at the moment of the shot, and the Man in Black across the table (`03_key_art_and_thumbnails/01_capa_chute.png`; without the title, `capa_sem_titulo_1920x1080.png`). The same folder holds sixteen more pieces with the logo (number 09, the three roads, has an English version: `09_tres_ruas_en.png`), the Steam capsules (`capsulas_steam/`, with an alternate set in `opcao_c_ele_na_ponta_da_mesa/`) and the social media art (`redes/`).
 
 The art is rendered in Blender with the game's own sets and characters. Only three pieces came straight from the game, with its screen filter on: `13_bola_gigante.png`, `17_alma_na_travessa.png` and `18_lanterna_no_bar.png`. To show how the game looks on screen, use the screenshots.
 
