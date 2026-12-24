@@ -144,6 +144,12 @@ h4.sub2 { font: 600 17px "Barlow Condensed", sans-serif; letter-spacing: .2em; t
 .pecas::after { content: ""; flex: 1000 1 0; }
 .pecas .cartao { flex: var(--p) 1 calc(180px * var(--p)); max-width: min(100%, calc(270px * var(--p))); }
 .pecas .cartao img { display: block; width: 100%; height: auto; }
+/* Clipes: o vídeo em cima; embaixo, a legenda e os dois arquivos */
+.clipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.clipes figure { margin: 0; }
+.clipes video { display: block; width: 100%; height: auto; background: #000; }
+.clipes .info { font-size: 15px; }
+.clipes .arquivos { display: block; margin-top: 8px; }
 .paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
 .cor { border: 1px solid var(--linha); background: var(--carvao); font: 600 13.5px/1.3 "Barlow Condensed", sans-serif; }
 .cor span { display: block; height: 52px; }
@@ -181,6 +187,7 @@ dialog.visor::backdrop { background: rgba(0,0,0,.94); }
   .mosaico figure.m, .mosaico figure.p { grid-column: span 6; }
   .mosaico figcaption { position: static; background: none; padding: 6px 2px 0; color: var(--osso-2); }
   .grade, .galeria { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .clipes { grid-template-columns: 1fr; }
   .frase { font-size: 17px; }
   .capa-conteudo { padding-top: 58px; }
   .capa-conteudo img.logo { width: min(82vw, 380px); }
@@ -250,7 +257,7 @@ dialog.visor::backdrop { background: rgba(0,0,0,.94); }
       <li><a href="#imagens"><span data-l="pt">Imagens</span><span data-l="en">Images</span></a></li>
       <li><a href="#poderes"><span data-l="pt">Partidas com poderes</span><span data-l="en">Power matches</span></a></li>
       <li><a href="#modos"><span data-l="pt">Modos de jogo</span><span data-l="en">Game modes</span></a></li>
-      <li><a href="#video"><span data-l="pt">Vídeo</span><span data-l="en">Video</span></a></li>
+      <li><a href="#video"><span data-l="pt">Vídeos e GIFs</span><span data-l="en">Videos & GIFs</span></a></li>
       <li><a href="#marca"><span data-l="pt">Logo e key art</span><span data-l="en">Logo & key art</span></a></li>
       <li><a href="#historia"><span data-l="pt">História</span><span data-l="en">History</span></a></li>
       <li><a href="#equipe"><span data-l="pt">Equipe e créditos</span><span data-l="en">Team & credits</span></a></li>
@@ -492,7 +499,16 @@ dialog.visor::backdrop { background: rgba(0,0,0,.94); }
     </section>
 
     <section id="video" aria-labelledby="t-video">
-      <h2 id="t-video" class="secao"><span data-l="pt">Vídeo</span><span data-l="en">Video</span></h2>
+      <h2 id="t-video" class="secao"><span data-l="pt">Vídeos e GIFs</span><span data-l="en">Videos & GIFs</span></h2>
+      <p class="nota" data-l="pt">Quatro clipes curtos, sem som e em loop, montados com cenas gravadas no jogo rodando. Vários planos usam câmera livre, e a interface está em inglês. O MP4 tem a melhor imagem; o GIF é menor e serve onde não dá para pôr vídeo.</p>
+      <p class="nota" data-l="en">Four short clips, silent and looping, cut from footage of the running game. Several shots use a free camera, and the interface is in English. The MP4 looks best; the GIF is smaller, for places where you can't use video.</p>
+      <div class="clipes">
+        <figure class="cartao"><video autoplay muted loop playsinline controls preload="none" width="1170" height="658" poster="web/04_trailers_and_gifs/1_bar_and_hell_880.webp" data-src="04_trailers_and_gifs/1_bar_and_hell_1170.mp4" aria-labelledby="clipe-1"></video><figcaption class="info"><strong id="clipe-1"><span data-l="pt">Do bar ao inferno</span><span data-l="en">From the bar to hell</span></strong><span data-l="pt">Uma volta pelo boteco de 2002, um gole no caminho e um cigarro na beira da mesa. Aí a luz falha, e a partida desce ao inferno.</span><span data-l="en">A walk through the 2002 dive bar, a drink on the way and a smoke at the foosball table. Then the lights flicker, and the match goes down to hell.</span><span class="arquivos"><a href="04_trailers_and_gifs/1_bar_and_hell_1170.mp4" download="rod_hand_1_bar_and_hell.mp4">MP4</a> 1170x658 · <a href="04_trailers_and_gifs/1_bar_and_hell.gif" download="rod_hand_1_bar_and_hell.gif">GIF</a> 440x248</span></figcaption></figure>
+        <figure class="cartao"><video autoplay muted loop playsinline controls preload="none" width="1170" height="658" poster="web/04_trailers_and_gifs/2_trap_shot_spin_save_880.webp" data-src="04_trailers_and_gifs/2_trap_shot_spin_save_1170.mp4" aria-labelledby="clipe-2"></video><figcaption class="info"><strong id="clipe-2"><span data-l="pt">Chute, giro e defesa</span><span data-l="en">Shot, spin and save</span></strong><span data-l="pt">Dominar a bola, armar o chute, girar a haste 360° e defender em câmera lenta, no último segundo.</span><span data-l="en">Trapping the ball, winding up a power shot, spinning the rod 360° and making a slow-motion save at the last second.</span><span class="arquivos"><a href="04_trailers_and_gifs/2_trap_shot_spin_save_1170.mp4" download="rod_hand_2_trap_shot_spin_save.mp4">MP4</a> 1170x658 · <a href="04_trailers_and_gifs/2_trap_shot_spin_save.gif" download="rod_hand_2_trap_shot_spin_save.gif">GIF</a> 520x292</span></figcaption></figure>
+        <figure class="cartao"><video autoplay muted loop playsinline controls preload="none" width="1170" height="658" poster="web/04_trailers_and_gifs/3_steel_box_and_boss_880.webp" data-src="04_trailers_and_gifs/3_steel_box_and_boss_1170.mp4" aria-labelledby="clipe-3"></video><figcaption class="info"><strong id="clipe-3"><span data-l="pt">A caixa de aço e o chefe</span><span data-l="en">The steel box and the boss</span></strong><span data-l="pt">A caixa de aço estoura e chama a mão de osso. No inferno, o chefe sabota as hastes, e a bola vira um olho.</span><span data-l="en">The steel box bursts and calls up the bony hand. In hell, the boss sabotages the rods, and the ball turns into an eyeball.</span><span class="arquivos"><a href="04_trailers_and_gifs/3_steel_box_and_boss_1170.mp4" download="rod_hand_3_steel_box_and_boss.mp4">MP4</a> 1170x658 · <a href="04_trailers_and_gifs/3_steel_box_and_boss.gif" download="rod_hand_3_steel_box_and_boss.gif">GIF</a> 520x292</span></figcaption></figure>
+        <figure class="cartao"><video autoplay muted loop playsinline controls preload="none" width="1170" height="658" poster="web/04_trailers_and_gifs/4_crossroads_run_880.webp" data-src="04_trailers_and_gifs/4_crossroads_run_1170.mp4" aria-labelledby="clipe-4"></video><figcaption class="info"><strong id="clipe-4"><span data-l="pt">Encruzilhada Infinita</span><span data-l="en">Endless Crossroads</span></strong><span data-l="pt">Você escolhe uma das três ruas, acende um cigarro no meio da partida para tirar um ponto do rival e abre o cooler do prêmio.</span><span data-l="en">You pick one of three roads, light a cigarette mid-match to strip a point from the rival and open the prize cooler.</span><span class="arquivos"><a href="04_trailers_and_gifs/4_crossroads_run_1170.mp4" download="rod_hand_4_crossroads_run.mp4">MP4</a> 1170x658 · <a href="04_trailers_and_gifs/4_crossroads_run.gif" download="rod_hand_4_crossroads_run.gif">GIF</a> 560x316</span></figcaption></figure>
+      </div>
+      <h3 class="sub">Trailer</h3>
       <p class="nota" data-l="pt">Há um trailer de 4min22, narrado em inglês (versão de 23/12/2026), ainda sem link público: peça pelo e-mail de contato.</p>
       <p class="nota" data-l="en">There is a 4:22 trailer, narrated in English (December 23, 2026 cut), with no public link yet: request it through the contact e-mail.</p>
     </section>
@@ -707,6 +723,23 @@ var REDES = [
   artes("lista-keyart", KEYART, "amostra foto");
   artes("lista-capsulas", CAPSULAS, "");
   artes("lista-redes", REDES, "");
+
+  // Clipes: o MP4 só é pedido quando o cartão chega perto da tela, e o vídeo para quando sai dela. O autoplay guarda se ele volta a
+  // tocar: fica desligado para quem pausou e para quem pediu menos movimento ao sistema, que vê o pôster e dá o play se quiser.
+  var calma = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var vigia = "IntersectionObserver" in window && new IntersectionObserver(function (mudancas) {
+    mudancas.forEach(function (m) {
+      var v = m.target;
+      if (m.isIntersecting) {
+        if (!v.src) v.src = v.getAttribute("data-src");
+        if (v.autoplay) v.play().catch(function () {});
+      } else if (v.src) { v.autoplay = !v.paused; v.pause(); }
+    });
+  }, { rootMargin: "200px 0px" });
+  document.querySelectorAll("video[data-src]").forEach(function (v) {
+    if (calma) v.autoplay = false;
+    if (vigia) vigia.observe(v); else v.src = v.getAttribute("data-src");
+  });
 
   // Além dos textos (data-l, no CSS), cada idioma tem as próprias capturas (data-traduz) e o próprio texto alternativo (data-alt-en).
   function usar(idioma) {

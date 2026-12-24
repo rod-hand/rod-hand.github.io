@@ -12,7 +12,7 @@ Press kit de ROD HAND, terror psicológico em primeira pessoa jogado numa mesa d
 | `01_screenshots/` | 40 capturas em 1920x1080, PNG sem perda, em português (`pt_br/`) e em inglês (`en/`); legendas em `shot_list.md` |
 | `02_logos_and_branding/` | Logo horizontal e empilhada, a bola, ícones, paleta, fontes e a assinatura do desenvolvedor |
 | `03_key_art_and_thumbnails/` | Key art com a logo, a capa sem o nome, cápsulas da Steam e artes para redes sociais |
-| `04_trailers_and_gifs/` | Trailer e vídeos |
+| `04_trailers_and_gifs/` | Quatro clipes curtos do jogo, em MP4 e em GIF, e a nota do trailer |
 | `web/` | Prévias leves (WebP) que a página mostra; os originais ficam nas pastas acima |
 
 Uso dos materiais: veja o `LICENSE`. Contato: joaoanisiomn@gmail.com
