@@ -1,9 +1,19 @@
-# Trailer e vídeos
+# Clipes e GIFs
 
-Há um trailer de 1 minuto (versão de 24/11/2026), ainda sem link público. Para pedir o trailer ou clipes da build, escreva para joaoanisiomn@gmail.com. O link entra aqui e na página do press kit quando o trailer for publicado.
+Curtos, em loop e prontos para postar. A lista, com legenda e mês de gravação, está em `clipes.json`, e a página mostra todos: https://rod-hand.github.io/#video
+
+- `rod_hand_clip_...`: gravado do jogo, que ainda está em desenvolvimento.
+- `rod_hand_key_art_animated_...`: a key art animada. É arte, não é cena do jogo.
+
+O trailer ainda não tem link público. Para receber o trailer, clipes de jogo ou uma build, escreva para joaoanisiomn@gmail.com.
 
 ---
 
-# Trailer and videos
+# Clips and GIFs
 
-There is a one-minute trailer (November 24, 2026 cut), with no public link yet. To request the trailer or clips from the build, write to joaoanisiomn@gmail.com. The link will be added here and on the press kit page once the trailer is published.
+Short, looping and ready to post. The list, with captions and recording month, is in `clipes.json`, and the page shows them all: https://rod-hand.github.io/en/#video
+
+- `rod_hand_clip_...`: recorded from the game, which is still in development.
+- `rod_hand_key_art_animated_...`: the animated key art. It is artwork, not gameplay.
+
+The trailer has no public link yet. To get the trailer, gameplay clips or a build, write to joaoanisiomn@gmail.com.

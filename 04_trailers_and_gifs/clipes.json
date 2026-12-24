@@ -1,0 +1,177 @@
+[
+ {
+  "id": "goal_from_midfield",
+  "tipo": "jogo",
+  "legenda": [
+   "Bola na mesa, chute do meio, gol",
+   "Ball on the table, a shot from midfield, goal"
+  ],
+  "data": "2026-11",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 3.9,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_goal_from_midfield_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_goal_from_midfield_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "into_the_bar",
+  "tipo": "jogo",
+  "legenda": [
+   "Da rua para dentro do Ponto Final",
+   "From the street into Ponto Final"
+  ],
+  "data": "2026-11",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 4.5,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_into_the_bar_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_into_the_bar_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "goal_off_the_rebound",
+  "tipo": "jogo",
+  "legenda": [
+   "O rival afasta, a bola volta, e é gol",
+   "The rival clears, the ball comes back, and it's a goal"
+  ],
+  "data": "2026-11",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 3.1,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_goal_off_the_rebound_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_goal_off_the_rebound_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "street_at_night",
+  "tipo": "jogo",
+  "legenda": [
+   "A rua do Ponto Final, de noite",
+   "The street outside Ponto Final, at night"
+  ],
+  "data": "2026-11",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 3.6,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_street_at_night_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_street_at_night_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "someone_in_the_street",
+  "tipo": "jogo",
+  "legenda": [
+   "A luz falha, e tem alguém na rua",
+   "The light fails, and someone is out on the street"
+  ],
+  "data": "2026-10",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 4.6,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_someone_in_the_street_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_someone_in_the_street_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "key_art",
+  "tipo": "arte",
+  "legenda": [
+   "Key art animada",
+   "Animated key art"
+  ],
+  "data": "",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 7.2,
+  "som": false,
+  "arquivos": [
+   [
+    "Com a logo",
+    "With logo",
+    "rod_hand_key_art_animated_1920x1080.mp4"
+   ],
+   [
+    "Sem a logo",
+    "No logo",
+    "rod_hand_key_art_animated_no_logo_1920x1080.mp4"
+   ],
+   [
+    "Com a logo",
+    "With logo",
+    "rod_hand_key_art_animated_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "key_art_vertical",
+  "tipo": "arte",
+  "legenda": [
+   "Key art animada, em pé",
+   "Animated key art, vertical"
+  ],
+  "data": "",
+  "largura": 1080,
+  "altura": 1920,
+  "segundos": 7.2,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_key_art_animated_vertical_1080x1920.mp4"
+   ]
+  ]
+ }
+]

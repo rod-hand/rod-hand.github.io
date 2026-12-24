@@ -1,84 +1,92 @@
-# Lista de capturas
+# Capturas / Screenshots
 
-58 capturas do ROD HAND, em onze grupos: o bar e a rua, a mesa, o sonho, a madrugada, o inferno, os poderes, as placas dos poderes, os menus, o multijogador local, o chaveamento e a Encruzilhada Infinita. Os modos novos (chaveamento e Encruzilhada Infinita) estão nas capturas 34 a 58.
+Tiradas do jogo em novembro e dezembro de 2026, com o filtro de tela do próprio jogo e sem marca d'água. O jogo ainda está em desenvolvimento.
 
-- **De duas datas.** As capturas 01 a 18 e 21 a 27 (25 arquivos) são do estado do jogo de 25 e 26/11/2026, em 1920x1080, PNG sem perda. As capturas 19, 20 e 28 a 58 (33 arquivos) são do estado de 14/12/2026 e estão em JPEG, de 866x486 a 1280x720. Para trocar uma delas por um original maior, ponha o arquivo na pasta com o mesmo nome e a extensão `.jpg`, e gere de novo a prévia em `web/01_screenshots/`.
-- **Como saíram:** todas vêm da janela do jogo, com o filtro de tela ligado (pontilhado, poucas cores, vinheta e grão). As 25 de novembro não têm interface nem caixa de fala, e mostram os poderes só pelo efeito na mesa. As de 14/12 mostram a interface do jogo de propósito (menus, chave do torneio, placas dos poderes, caminhada), porque são essas telas que elas documentam. Nada foi ampliado, recortado ou refiltrado na preparação do press kit.
-- **Sobre nomes e rostos:** as telas do chaveamento (41 a 50) mostram os nomes e os retratos dos oito personagens, como o jogo mostra. As legendas dos grupos da história (sonho, madrugada, inferno e chefes) não dizem quem é a criatura: falam em "criatura" e "rival".
+Taken from the game in November and December 2026, with the game's own screen filter and no watermark. The game is still in development.
 
-## Diferenciais (USPs)
+## As doze principais / The main twelve
 
-| Código | Diferencial |
-|---|---|
-| D1 | Terror em primeira pessoa numa mesa de pebolim |
-| D2 | A partida desce ao inferno |
-| D3 | Visual retrô de PS1, com filtro de tela |
-| D4 | Um boteco brasileiro de 2002, numa rua de casario colorido |
-| D5 | Pebolim com física de verdade e poderes com cara de Brasil |
-| D6 | Uma noite que vira pesadelo, aos poucos |
-| D7 | 1 contra 1 local, na mesma mesa |
-| D8 | Chaveamento de bar: oito personagens, quartas, semifinal e final, com chave desenhada no feltro |
-| D9 | Encruzilhada Infinita: uma caminhada roguelike sem fim, com poderes, cigarros, altar das trocas e chefes |
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_screenshot_01_first_person_match.png`](rod_hand_screenshot_01_first_person_match.png) | 1920x1080 | Uma partida em primeira pessoa no Ponto Final | A first-person match at Ponto Final |
+| [`rod_hand_screenshot_02_inside_the_bar.png`](rod_hand_screenshot_02_inside_the_bar.png) | 1920x1080 | O Bar Ponto Final por dentro | Inside Bar Ponto Final |
+| [`rod_hand_screenshot_03_bar_front_at_night.png`](rod_hand_screenshot_03_bar_front_at_night.png) | 1920x1080 | A fachada, de noite | The bar front at night |
+| [`rod_hand_screenshot_04_cigarette_on_the_sidewalk.png`](rod_hand_screenshot_04_cigarette_on_the_sidewalk.png) | 1920x1080 | Um cigarro na calçada, de frente para o bar | A cigarette on the sidewalk, facing the bar |
+| [`rod_hand_screenshot_05_goal_on_the_felt.png`](rod_hand_screenshot_05_goal_on_the_felt.png) | 1920x1080 | Sem placar na tela: o gol vem carimbado no feltro | No score on screen: the goal is stamped on the felt |
+| [`rod_hand_screenshot_06_corner_table.png`](rod_hand_screenshot_06_corner_table.png) | 1920x1080 | Damião, um dos fregueses, na mesa do canto | Damião, one of the regulars, at the corner table |
+| [`rod_hand_screenshot_07_ball_on_fire.png`](rod_hand_screenshot_07_ball_on_fire.png) | 1920x1080 | Fogo na bola: por seis segundos, ninguém segura | Ball on fire: for six seconds, nobody can hold it |
+| [`rod_hand_screenshot_08_following_the_soul.png`](rod_hand_screenshot_08_following_the_soul.png) | 1920x1080 | A rua vazia, e uma alma para seguir | The empty street, and a soul to follow |
+| [`rod_hand_screenshot_09_red_hot_chains.png`](rod_hand_screenshot_09_red_hot_chains.png) | 1920x1080 | Correntes em brasa tomam o bar | Red-hot chains take over the bar |
+| [`rod_hand_screenshot_10_the_table_in_hell.jpg`](rod_hand_screenshot_10_the_table_in_hell.jpg) | 1280x720 | 3:33. A mesa no inferno | 3:33 a.m. The table in hell |
+| [`rod_hand_screenshot_11_claw_at_the_crossroads.png`](rod_hand_screenshot_11_claw_at_the_crossroads.png) | 1920x1080 | Encruzilhada Infinita: a garra vem buscar o rival que perdeu | Endless Crossroads: the claw comes for the rival who lost |
+| [`rod_hand_screenshot_12_tournament_at_the_bar.jpg`](rod_hand_screenshot_12_tournament_at_the_bar.jpg) | 1920x1080 | O campeonato, com a chave pregada na parede | The tournament, with the bracket pinned to the wall |
 
-## As capturas
+## O bar e a rua / The bar and the street
 
-| # | Arquivo | Grupo | Diferenciais | Legenda (PT) | Caption (EN) |
-|---|---|---|---|---|---|
-| 01 | `01_bar_fachada_do_ponto_final.png` | O bar e a rua | D4, D3 | A fachada do Bar Ponto Final, de noite: o toldo listrado, a mesa de pebolim lá dentro e a rua de paralelepípedo. | The front of Bar Ponto Final at night: the striped awning, the foosball table inside and the cobblestone street. |
-| 02 | `02_bar_cigarro_na_calcada.png` | O bar e a rua | D4, D1 | Um cigarro na calçada, de frente para o bar. | A cigarette on the sidewalk, facing the bar. |
-| 03 | `03_bar_rua_de_casario.png` | O bar e a rua | D4 | A rua do bar: casario colorido, um carro parado e a luz do poste. | The bar's street: colorful row houses, a parked car and the streetlight. |
-| 04 | `04_bar_esquina_do_bar.png` | O bar e a rua | D4 | A esquina do bar, com o toldo listrado e os fregueses chegando. | The bar's corner, with the striped awning and regulars walking in. |
-| 05 | `05_bar_por_dentro.png` | O bar e a rua | D4, D3 | O Bar Ponto Final por dentro, com a reprise da final da Copa de 2002 na TV: bandeirinhas, a mesa de pebolim e os fregueses. | Bar Ponto Final inside, with a rerun of the 2002 World Cup final on TV: bunting, the foosball table and the regulars. |
-| 06 | `06_bar_seu_bira_no_balcao.png` | O bar e a rua | D4 | O Seu Bira atrás do balcão, entre as prateleiras de garrafas. | Mr. Bira behind the counter, among the bottle shelves. |
-| 07 | `07_mesa_primeira_pessoa.png` | A mesa | D1, D5 | A partida em primeira pessoa: você de um lado da mesa, o Seu Damião do outro. | Foosball in first person: you on one side of the table, Mr. Damião on the other. |
-| 08 | `08_mesa_damiao_na_diagonal.png` | A mesa | D1 | O Seu Damião na mesa do canto, com a rua atrás. | Mr. Damião at the corner table, with the street behind him. |
-| 09 | `09_mesa_rente_ao_feltro.png` | A mesa | D5, D3 | Rente ao feltro: a bola passa entre os bonecos. | At felt level: the ball slips between the players. |
-| 10 | `10_mesa_gol_no_feltro.png` | A mesa | D5 | Sem placar na tela: o gol vem carimbado no feltro. | No score on screen: the goal is stamped onto the felt. |
-| 11 | `11_sonho_alma_na_porta_do_bar.png` | O sonho | D6 | No sonho, o bar está vazio, e uma alma de branco aparece na porta. | In the dream, the bar is empty, and a soul in white appears at the door. |
-| 12 | `12_sonho_alma_sob_o_poste.png` | O sonho | D6 | A alma passa debaixo do poste, do outro lado da rua. | The soul passes under the streetlight across the street. |
-| 13 | `13_sonho_seguindo_a_alma.png` | O sonho | D6 | Você vai atrás da alma pela travessa escura. | You follow the soul down the dark alley. |
-| 14 | `14_sonho_eco_na_mesa.png` | O sonho | D6 | De volta ao bar, no sonho, um eco da noite conversa sentado à mesa. | Back at the bar, in the dream, an echo of the night talks while sitting at the table. |
-| 15 | `15_madrugada_homem_de_preto_vira_a_cabeca.png` | A madrugada | D6 | O Homem de Preto, na mesa do meio, vira a cabeça para o Seu Bira. | The Man in Black, at the middle table, turns his head toward Mr. Bira. |
-| 16 | `16_madrugada_mancha_na_parede.png` | A madrugada | D6, D4 | De madrugada, a luz esfria, e uma mancha de sangue escorre na parede, debaixo da bandeira. | Late at night, the light turns cold, and a bloodstain runs down the wall under the flag. |
-| 17 | `17_madrugada_correntes.png` | A madrugada | D6 | Correntes em brasa saem da parede e arrastam você para o pesadelo. | Red-hot chains burst from the wall and drag you into the nightmare. |
-| 18 | `18_madrugada_dona_maria.png` | A madrugada | D6 | Caído no chão do bar, você vê a Dona Maria com o pano sujo de sangue. | Lying on the bar floor, you see Mrs. Maria holding a bloodied cloth. |
-| 19 | `19_inferno_a_mesa_diante_da_criatura.jpg` | O inferno | D2, D3 | A mesa no inferno: a criatura encapuzada do outro lado e o eclipse no céu | The table in hell: the hooded creature across from you and the eclipse in the sky |
-| 20 | `20_inferno_caixas_de_poder_nas_hastes.jpg` | O inferno | D2, D5 | As caixas de poder nascem sobre as hastes, na mesa do inferno. | Power boxes spawn over the rods, on the table in hell. |
-| 21 | `21_poderes_caixa_de_aco.png` | Poderes | D5 | A caixa de aço com o ponto de interrogação: o boneco que encosta nela leva o poder. | The steel box with the question mark: the player that touches it takes the power. |
-| 22 | `22_poderes_congela.png` | Poderes | D5 | O gelo do isopor congela a haste do rival. | Ice from the cooler freezes the rival's rod. |
-| 23 | `23_poderes_devolve.png` | Poderes | D5 | A mão que devolve sobe do feltro e entrega a bola. | The giving hand rises from the felt and hands over the ball. |
-| 24 | `24_poderes_homem_do_saco.png` | Poderes | D5 | O saco do homem do saco sobe da mesa e leva um boneco. | The Sack Man's sack rises from the table and takes a player. |
-| 25 | `25_poderes_e_minha.png` | Poderes | D5 | A haste tomada: a haste do rival, agora na cor de quem joga. | The taken rod: the rival's rod, now in the player's color. |
-| 26 | `26_poderes_bola_em_chamas.png` | Poderes | D5 | A bola em chamas cruza o meio de campo; a caixa de aço guarda o próximo poder. | The ball in flames crosses midfield; the steel box holds the next power. |
-| 27 | `27_poderes_enferruja.png` | Poderes | D5 | ENFERRUJA: as hastes do rival enferrujam e giram devagar, soltando flocos, enquanto a bola risca o feltro. | Rust: the rival's rods rust over and spin slowly, shedding flakes, while the ball streaks across the felt. |
-| 28 | `28_placas_devolve.jpg` | Placas dos poderes | D5 | A placa da mão que devolve: na primeira vez em que cada poder é usado, o desenho e o grito dele voam até a tela. | The giving hand's plaque: the first time each power is used, its drawing and its cry fly onto the screen. |
-| 29 | `29_placas_e_minha.jpg` | Placas dos poderes | D5 | A placa da haste tomada: a haste do rival mais perto da bola passa para a sua mão. | The taken rod's plaque: the rival's rod nearest the ball is yours. |
-| 30 | `30_placas_congela.jpg` | Placas dos poderes | D5 | A placa do gelo do isopor, que congela a haste do rival por quatro segundos. | The ice-from-the-cooler plaque, which freezes the rival's rod for four seconds. |
-| 31 | `31_placas_fecha_o_gol.jpg` | Placas dos poderes | D5 | A placa do gole pro santo: uma trave fantasma fecha o seu gol. | The sip-for-the-saint plaque: a ghost bar shuts your goal. |
-| 32 | `32_placas_homem_do_saco.jpg` | Placas dos poderes | D5 | A placa do saco do homem do saco, que leva um boneco do rival. | The Sack Man's plaque: his sack carries off one of the rival's players. |
-| 33 | `33_placas_protegido.jpg` | Placas dos poderes | D5 | A placa do patuá, que barra o próximo ataque do rival. | The charm's plaque, which blocks the rival's next attack. |
-| 34 | `34_menu_principal.jpg` | Menus | D1, D3 | O menu é uma mesa de pebolim em 3D, com o título em letras de ferro enferrujado: escolher desliza a haste, e confirmar chuta a bola no gol. | The menu is a 3D foosball table with the title in rusty iron letters: choosing slides the rod, and confirming kicks the ball into the goal. |
-| 35 | `35_menu_jogar_os_quatro_modos.jpg` | Menus | D7, D8, D9 | A tela JOGAR é um balcão de bar com uma peça para cada modo: a comanda da história, o pebolinho do multijogador, a taça do chaveamento e a maquete da Encruzilhada Infinita. | The PLAY screen is a bar counter with one piece for each mode: the story's tab, multiplayer's little foosball table, the tournament's trophy and the Infinite Crossroads model. |
-| 36 | `36_menu_jogar_modos_trancados.jpg` | Menus | D8, D9 | Antes de algum final, o chaveamento e a Encruzilhada Infinita ficam em preto e branco, presos por correntes com cadeado. | Before an ending, the tournament and the Infinite Crossroads stay in black and white, held by chained padlocks. |
-| 37 | `37_menu_tres_comandas_de_save.jpg` | Menus | D6 | As três comandas de save: uma vazia começa um jogo novo, e uma com save leva direto à partida do último chefe alcançado. | The three save tabs: an empty one starts a new game, and a used one takes you straight to the match of the last boss you reached. |
-| 38 | `38_multijogador_duas_placas.jpg` | Multijogador local | D7 | O multijogador abre duas placas: NA MESMA MESA, com duas garrafas brindando, e PELA INTERNET, com um orelhão, trancada até o online existir. | Multiplayer opens two plaques: SAME TABLE, with two clinking bottles, and ONLINE, with a payphone, locked until online play exists. |
-| 39 | `39_multijogador_escolha_dos_aparelhos.jpg` | Multijogador local | D7 | Cada aparelho, um controle ou o teclado com o mouse, vira um cartão, e cada jogador empurra o seu para um lado e confirma. | Each device, a controller or the keyboard and mouse, becomes a card, and each player pushes theirs to one side and confirms. |
-| 40 | `40_multijogador_personagens_arena_gols_poderes.jpg` | Multijogador local | D7 | No 1 contra 1, cada jogador troca o próprio personagem e marca PRONTO; a arena, os gols e os poderes ficam no meio. | In 1v1, each player swaps their own character and marks READY; the arena, the goal count and the powers sit in the middle. |
-| 41 | `41_chaveamento_preparo.jpg` | Chaveamento | D8 | O preparo do chaveamento: o jogador escolhe o personagem entre oito tampinhas de garrafa e acerta nível, poderes, caixa diabólica e gols. | Tournament setup: pick a character among eight bottle caps and set the level, powers, devil box and goal count. |
-| 42 | `42_chaveamento_vs_das_quartas.jpg` | Chaveamento | D8 | A tela de VS: a tampinha laranja do jogador e a de aço do rival entram pelos lados, e um VS dourado bate no meio. | The VS screen: the player's orange cap and the rival's steel one slide in from the sides, and a golden VS stamps in the middle. |
-| 43 | `43_chaveamento_rodoviaria.jpg` | Chaveamento | D8, D3 | Partida na rodoviária: a mesa acesa no saguão escuro, com a plateia em volta. | A match at the bus station: the table lit up in the dark hall, spectators around it. |
-| 44 | `44_chaveamento_folha_na_parede_do_bar.jpg` | Chaveamento | D8, D4 | No bar, a câmera abre na folha do 2º Campeonato de Pebolim pregada na parede, com a chave do momento. | At the bar, the camera opens on the 2nd Foosball Championship sheet pinned to the wall, showing the bracket as it stands. |
-| 45 | `45_chaveamento_abatedouro_do_pesadelo.jpg` | Chaveamento | D8, D6 | A arena do pesadelo, no abatedouro: a semifinal é jogada numa sala em cruz, sob lâmpadas nuas. | The nightmare arena, in the slaughterhouse: the semifinal is played in a cross-shaped room under bare bulbs. |
-| 46 | `46_chaveamento_final_na_encruzilhada.jpg` | Chaveamento | D8, D2 | Abertura da final, na Encruzilhada: um outdoor de carne e caveiras mostra a fase e os dois nomes. | The final's opening, at the Crossroads: a billboard of flesh and skulls shows the round and the two names. |
-| 47 | `47_chaveamento_fase_concluida.jpg` | Chaveamento | D8 | Fase concluída: a chave completa, com os resultados e o caminho do jogador em laranja, e a taça no centro. | Round complete: the full bracket, with the results and the player's path in orange, and the trophy at the center. |
-| 48 | `48_chaveamento_eliminado.jpg` | Chaveamento | D8 | Quem perde vê a chave com quem seguiu em frente e só pode voltar ao menu. | Whoever loses sees the bracket with who moved on, and can only go back to the menu. |
-| 49 | `49_chaveamento_campeao_ergue_a_taca.jpg` | Chaveamento | D8, D4 | Vitória do campeão: sob uma placa com o nome dele, o Seu Bira ergue a taça de 2001 do bar. | The champion's victory: under a plaque with his name, Mr. Bira lifts the bar's 2001 trophy. |
-| 50 | `50_chaveamento_campeao_a_chave_completa.jpg` | Chaveamento | D8 | A tela de campeão: a chave completa, com o vencedor no meio e o caminho dele em laranja. | The champion screen: the full bracket, with the winner in the middle and his path in orange. |
-| 51 | `51_infinita_as_tres_ruas.jpg` | Encruzilhada Infinita | D9 | As três ruas de uma encruzilhada: cada placa mostra o rival, a dificuldade em caveiras e o prêmio pendurado. | A crossroads' three roads: each sign shows the rival, the difficulty in skulls and the prize hanging from it. |
-| 52 | `52_infinita_partida_de_chefe_contra_dupla.jpg` | Encruzilhada Infinita | D9, D2 | Partida de chefe contra uma dupla, com o inferno à mostra | A boss match against a pair, with hell on display |
-| 53 | `53_infinita_pagina_de_itens.jpg` | Encruzilhada Infinita | D9 | A página ITENS, na pausa da Encruzilhada Infinita: bebidas, poderes, melhorias e rival, em abas, e o selo com os cigarros do maço. | The ITEMS page, on the Infinite Crossroads' pause screen: drinks, powers, upgrades and rival in tabs, and the seal with the pack's cigarettes. |
-| 54 | `54_infinita_a_garra.jpg` | Encruzilhada Infinita | D9 | Depois de cada vitória, uma garra gigante sobe do chão, pega o rival e afunda com ele e com a mesa. | After every win, a giant claw rises from the ground, grabs the rival and sinks with him and the table. |
-| 55 | `55_infinita_a_vitrine_do_premio.jpg` | Encruzilhada Infinita | D9 | A vitrine do cooler: duas ou três opções, com o nome e a frase de cada uma embaixo. Levar uma é obrigatório. | The cooler's showcase: two or three options, each with its name and a line below. Taking one is mandatory. |
-| 56 | `56_infinita_o_altar_das_trocas.jpg` | Encruzilhada Infinita | D9 | O altar das trocas: uma capelinha de beira de estrada, com olhos vermelhos no nicho e duas almofadas, DEIXE e LEVE. | The trading altar: a roadside chapel, with red eyes in the niche and two cushions, DEIXE (leave) and LEVE (take). |
-| 57 | `57_infinita_o_chefe_sob_o_eclipse.jpg` | Encruzilhada Infinita | D9, D2 | O chefe da Encruzilhada, sob o eclipse: a cada cinco encruzilhadas, o inferno aparece e o rival volta mais forte. | The Crossroads boss, under the eclipse: every five crossroads, hell shows up and the rival comes back stronger. |
-| 58 | `58_infinita_fim_da_caminhada.jpg` | Encruzilhada Infinita | D9 | FIM DA CAMINHADA: a encruzilhada a que o jogador chegou, as vencidas, o recorde e o código da caminhada. | END OF THE WALK: the crossroads you reached, the ones you won, your record and the walk's code. |
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_bar_street.png`](more/rod_hand_bar_street.png) | 1920x1080 | A rua de casario colorido, com um carro parado | The street of colorful row houses, with a parked car |
+| [`rod_hand_bar_payphone.jpg`](more/rod_hand_bar_payphone.jpg) | 1920x1080 | O orelhão da rua, debaixo do poste | The payphone on the street, under the streetlight |
+| [`rod_hand_bar_corner.png`](more/rod_hand_bar_corner.png) | 1920x1080 | A esquina do bar, com o toldo listrado | The corner of the bar, with its striped awning |
+| [`rod_hand_bar_table_and_rival.jpg`](more/rod_hand_bar_table_and_rival.jpg) | 1920x1080 | A mesa, com um rival à espera do outro lado | The table, with a rival waiting on the other side |
+| [`rod_hand_bar_counter.png`](more/rod_hand_bar_counter.png) | 1920x1080 | Seu Bira no balcão | Mr. Bira at the counter |
+| [`rod_hand_bar_felt_level.png`](more/rod_hand_bar_felt_level.png) | 1920x1080 | Rente ao feltro, com a bola em jogo | Down at felt level, with the ball in play |
+
+## A madrugada / The small hours
+
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_night_soul_at_the_door.png`](more/rod_hand_night_soul_at_the_door.png) | 1920x1080 | Uma alma na porta do bar vazio | A soul at the door of the empty bar |
+| [`rod_hand_night_soul_under_the_streetlight.png`](more/rod_hand_night_soul_under_the_streetlight.png) | 1920x1080 | Do outro lado da rua, debaixo do poste | Across the street, under the streetlight |
+| [`rod_hand_night_echo_at_the_table.png`](more/rod_hand_night_echo_at_the_table.png) | 1920x1080 | Um eco sentado à mesa | An echo sitting at a table |
+| [`rod_hand_night_stain_on_the_wall.png`](more/rod_hand_night_stain_on_the_wall.png) | 1920x1080 | A mancha debaixo da bandeira | The stain under the flag |
+| [`rod_hand_night_dona_maria.png`](more/rod_hand_night_dona_maria.png) | 1920x1080 | Dona Maria mostra o pano | Mrs. Maria holds up the cloth |
+
+## Partidas com poderes / Power matches
+
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_powers_steel_box.png`](more/rod_hand_powers_steel_box.png) | 1920x1080 | A caixa de aço: encoste um boneco nela e o poder é seu | The steel box: touch it with a player and the power is yours |
+| [`rod_hand_powers_frozen_rod.png`](more/rod_hand_powers_frozen_rod.png) | 1920x1080 | A haste do rival, congelada | The rival's rod, frozen solid |
+| [`rod_hand_powers_bony_hand.png`](more/rod_hand_powers_bony_hand.png) | 1920x1080 | A mão de osso sobe do feltro para devolver a bola | A bony hand rises from the felt to give the ball back |
+| [`rod_hand_powers_bogeyman_sack.png`](more/rod_hand_powers_bogeyman_sack.png) | 1920x1080 | O saco do homem do saco sobe da mesa | The Bogeyman's sack rises from the table |
+| [`rod_hand_powers_stolen_rod.png`](more/rod_hand_powers_stolen_rod.png) | 1920x1080 | A haste do rival, agora na cor de quem joga | The rival's rod, now in the player's color |
+| [`rod_hand_powers_rusted_rods.png`](more/rod_hand_powers_rusted_rods.png) | 1920x1080 | As hastes do rival, enferrujadas | The rival's rods, rusted over |
+| [`rod_hand_powers_boxes_in_hell.jpg`](more/rod_hand_powers_boxes_in_hell.jpg) | 1280x720 | As caixas de poder na mesa do inferno | Power boxes on the table in hell |
+| [`rod_hand_powers_fireball_plate.jpg`](more/rod_hand_powers_fireball_plate.jpg) | 1920x1080 | A placa de FOGO NA BOLA! | The FIREBALL! plate, in the Portuguese version |
+
+## Chaveamento e multijogador / Tournament and multiplayer
+
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_tournament_setup.jpg`](more/rod_hand_tournament_setup.jpg) | 1280x720 | O preparo, com os personagens em tampinhas de garrafa | The setup, with the characters on bottle caps |
+| [`rod_hand_tournament_bracket_sheet.jpg`](more/rod_hand_tournament_bracket_sheet.jpg) | 944x531 | A chave preenchida a caneta: quem perder paga a rodada | The bracket, filled in by pen: the loser buys the round |
+| [`rod_hand_tournament_bus_station.jpg`](more/rod_hand_tournament_bus_station.jpg) | 944x531 | Quartas de final na rodoviária | Quarterfinal at the bus station |
+| [`rod_hand_tournament_slaughterhouse.jpg`](more/rod_hand_tournament_slaughterhouse.jpg) | 1280x720 | Semifinal no abatedouro do pesadelo | Semifinal at the nightmare slaughterhouse |
+| [`rod_hand_tournament_final_billboard.jpg`](more/rod_hand_tournament_final_billboard.jpg) | 1280x720 | Final na encruzilhada do inferno, anunciada num outdoor | The final at the crossroads of hell, announced on a billboard |
+| [`rod_hand_tournament_champion.jpg`](more/rod_hand_tournament_champion.jpg) | 1280x720 | Seu Bira ergue a taça | Mr. Bira lifts the trophy |
+| [`rod_hand_modes_four_modes.jpg`](more/rod_hand_modes_four_modes.jpg) | 1280x720 | Uma peça no balcão para cada modo | One piece on the counter for each mode |
+| [`rod_hand_modes_local_1v1.jpg`](more/rod_hand_modes_local_1v1.jpg) | 944x531 | 1 contra 1: personagem, arena, gols e poderes | 1 vs 1: character, arena, goals and powers |
+
+## Encruzilhada Infinita / Endless Crossroads
+
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_crossroads_three_roads.jpg`](more/rod_hand_crossroads_three_roads.jpg) | 944x531 | Três ruas, três rivais, três prêmios | Three roads, three rivals, three prizes |
+| [`rod_hand_crossroads_table.png`](more/rod_hand_crossroads_table.png) | 1920x1080 | A mesa no meio da encruzilhada | The table in the middle of the crossroads |
+| [`rod_hand_crossroads_claw_from_the_portal.jpg`](more/rod_hand_crossroads_claw_from_the_portal.jpg) | 1920x1080 | A partida acaba, e o chão se abre | The match ends, and the ground opens |
+| [`rod_hand_crossroads_claw_takes_the_rival.png`](more/rod_hand_crossroads_claw_takes_the_rival.png) | 1920x1080 | A garra leva o rival que perdeu | The claw takes the rival who lost |
+| [`rod_hand_crossroads_prize.jpg`](more/rod_hand_crossroads_prize.jpg) | 944x531 | O prêmio: três à mostra, leve um | The prize: three on display, take one |
+| [`rod_hand_crossroads_trading_altar.jpg`](more/rod_hand_crossroads_trading_altar.jpg) | 944x531 | O altar das trocas | The trading altar |
+| [`rod_hand_crossroads_boss_pair.jpg`](more/rod_hand_crossroads_boss_pair.jpg) | 944x531 | Partida de chefe contra uma dupla | A boss match against a pair |
+
+## Placas dos poderes / Power plates
+
+| Arquivo / File | Tamanho / Size | Legenda | Caption |
+|---|---|---|---|
+| [`rod_hand_plate_give_it_back.jpg`](more/rod_hand_plate_give_it_back.jpg) | 866x486 | Placa de DEVOLVE! | The DEVOLVE! plate (GIVE IT BACK! in English) |
+| [`rod_hand_plate_mine.jpg`](more/rod_hand_plate_mine.jpg) | 866x486 | Placa de É MINHA! | The É MINHA! plate (MINE! in English) |
+| [`rod_hand_plate_freeze.jpg`](more/rod_hand_plate_freeze.jpg) | 866x486 | Placa de CONGELA! | The CONGELA! plate (FREEZE! in English) |
+| [`rod_hand_plate_shutout.jpg`](more/rod_hand_plate_shutout.jpg) | 866x486 | Placa de FECHA O GOL! | The FECHA O GOL! plate (SHUTOUT! in English) |
+| [`rod_hand_plate_bogeyman.jpg`](more/rod_hand_plate_bogeyman.jpg) | 866x486 | Placa de HOMEM DO SACO! | The HOMEM DO SACO! plate (BOGEYMAN! in English) |
+| [`rod_hand_plate_protected.jpg`](more/rod_hand_plate_protected.jpg) | 866x486 | Placa de PROTEGIDO! | The PROTEGIDO! plate (PROTECTED! in English) |
