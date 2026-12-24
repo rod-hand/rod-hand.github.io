@@ -1,4 +1,4 @@
-"""Monta os PDFs do press kit: A4, oito páginas, um por idioma. Quem chama é gerar_site.py.
+"""Monta os PDFs do press kit: A4, dez páginas, um por idioma. Quem chama é gerar_site.py.
 
 A página é escrita em HTML e impressa pelo Chrome, pelo Chromium ou pelo Edge. Se nenhum for encontrado,
 aponte a variável CHROME para o executável.
@@ -28,28 +28,27 @@ body{background:#040305;color:#cdc8d4;font:400 9.5pt/1.5 Barlow,Arial,sans-serif
 .pag:last-child{break-after:auto}
 .corpo + i{display:block}
 .pe{position:absolute;left:15mm;right:15mm;bottom:8.5mm;display:flex;justify-content:space-between;font-size:8pt;line-height:1.2;color:#a29aac}
-h1,h2,h3,.frase{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;color:#dddae1}
+h1,h2,h3,.frase{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;color:#dcd9e1}
 h2{font-size:29pt;line-height:1;margin-bottom:6mm}
 h3{font-size:14pt;line-height:1.12}
-a{color:#dddae1;text-decoration-color:#6b6376;text-underline-offset:.2em}
-b{color:#dddae1;font-weight:600}
+a{color:#dcd9e1;text-decoration-color:#6b6376;text-underline-offset:.2em}
+b{color:#dcd9e1;font-weight:600}
 img{display:block;width:100%;height:auto}
 ul{list-style:none}
 small{font-size:8.2pt;color:#a29aac}
 .sub{margin:8mm 0 4mm}
 .capa{padding:0;background:#020202}
-.capa .arte{position:absolute;left:-49mm;top:75mm;width:355mm;height:199.7mm}
-.capa .veu{position:absolute;left:0;right:0;top:200mm;bottom:0;background:linear-gradient(rgba(2,2,2,0),#020202 34mm)}
-.capa .logo{position:absolute;left:13mm;top:12mm;width:112mm}
+.capa .arte{position:absolute;left:-72.8mm;top:0;width:355.6mm;height:200mm}
+.capa .veu{position:absolute;left:0;right:0;top:158mm;bottom:0;background:linear-gradient(rgba(2,2,2,0),#020202 42mm)}
 .capa .fim{position:absolute;left:15mm;right:15mm;bottom:15mm}
-.capa .frase{font-size:27pt;line-height:1.06}
+.capa .frase{font-size:32pt;line-height:1.06}
 .capa .risco{margin:5mm 0 4mm;border-top:.25mm solid #4a4356}
 .fatos{display:flex;flex-wrap:wrap;gap:.6mm 0;margin-left:-4mm;clip-path:inset(0 0 0 4mm);color:#a29aac}
 .fatos li{position:relative;padding-left:4mm}
 .fatos li::before{content:"·";position:absolute;left:0;width:4mm;text-align:center}
 .capa .onde{margin-top:3mm}
 .dois{display:grid;grid-template-columns:78mm 1fr;gap:10mm;align-items:start}
-.comanda{background:#dddae1;color:#141118;padding:7mm 6.5mm 6mm}
+.comanda{background:#dcd9e1;color:#141118;padding:7mm 6.5mm 6mm}
 .comanda h2{color:#141118;font-size:24pt;margin:0 0 3mm;padding-bottom:3.4mm;border-bottom:.5mm solid #141118}
 .comanda dl div{display:grid;grid-template-columns:22mm 1fr;gap:3mm;padding:1.75mm 0 1.85mm;border-bottom:.2mm dashed #7d7785;font-size:8.7pt;line-height:1.36}
 .comanda dt{color:#4b4453}
@@ -59,26 +58,28 @@ small{font-size:8.2pt;color:#a29aac}
 .texto + .texto{margin-top:4.6mm;padding-top:4.2mm;border-top:.2mm solid #2a2532}
 .texto h3{margin-bottom:1.2mm}
 .texto p + p{margin-top:1.9mm}
-.destaques{display:grid;grid-template-columns:1fr 1fr;gap:3.8mm 9mm}
-.destaques li{border-top:.25mm solid #4a4356;padding-top:2.6mm}
-.destaques h3{margin-bottom:.8mm}
-.poderes{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm 6mm;margin-top:3.6mm}
+.destaques{display:grid;grid-template-columns:1fr 1fr;gap:9mm 9mm}
+.destaques li{border-top:.25mm solid #4a4356;padding-top:3.4mm;font-size:10.5pt}
+.destaques h3{margin-bottom:1.4mm;font-size:16pt}
+.larga{width:210mm;margin:14mm 0 0 -15mm}
+.poderes{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:7mm}
 .poderes img{margin-bottom:1.6mm}
-.poderes h3{font-size:12pt}
-.poderes p,.ataques p{font-size:8.8pt;line-height:1.42}
-.ataques{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;margin-top:4.4mm}
+.poderes h3{font-size:13pt;margin-bottom:.6mm}
+.poderes p,.ataques p{font-size:9.2pt;line-height:1.42}
+.ataques{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;margin-top:7mm}
 .ataques li{border-top:.25mm solid #4a4356;padding-top:2mm}
 .ataques h3{font-size:11.5pt}
 h3 small{font:400 8.2pt/1.25 Barlow,Arial,sans-serif;color:#a29aac}
 .poderes h3 small{margin-left:1.2mm}
 .ataques h3 small{display:block}
+.caixa{margin-top:6mm;padding-top:3mm;border-top:.25mm solid #4a4356}
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:5.4mm 7mm;margin-top:5mm}
 .fotos p{margin-top:1.5mm;font-size:8.8pt;line-height:1.35}
 .fotos .grande{grid-column:1/-1}
-.fotos.tres{grid-template-columns:repeat(6,1fr);gap:5.4mm 5mm}
+.fotos.tres{grid-template-columns:repeat(6,1fr);gap:7mm 5mm}
 .fotos.tres > div{grid-column:span 2}
 .fotos.tres .grande{grid-column:1/-1}
-.modo{display:grid;grid-template-columns:57mm 1fr;gap:7mm;align-items:start;padding:4.6mm 0;border-top:.2mm solid #2a2532}
+.modo{display:grid;grid-template-columns:66mm 1fr;gap:7mm;align-items:start;padding:4.6mm 0;border-top:.2mm solid #2a2532}
 .modo:first-of-type{border-top:0;padding-top:0}
 .modo a.f + a.f{display:block;margin-top:2mm}
 .modo .fatos{font-size:8.6pt;margin-top:.6mm;margin-bottom:1.8mm}
@@ -89,14 +90,12 @@ h3 small{font:400 8.2pt/1.25 Barlow,Arial,sans-serif;color:#a29aac}
 .logos div{display:grid;place-items:center;height:30mm;padding:4mm;background:#020202;border:.2mm solid #2a2532}
 .logos img{max-height:22mm;width:auto;max-width:100%}
 .logos .claro{background:#eceaf0}
-.logos .vermelho{background:#8b0b04}
-.logos .papel{background:#dddae1}
 .regras{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:7mm}
 .regras li{padding:1.5mm 0;border-top:.2mm solid #2a2532;font-size:9pt;line-height:1.4}
 .regras ul{margin-top:2.4mm}
-.cores{display:grid;grid-template-columns:repeat(5,1fr);gap:2.6mm;margin:2.4mm 0 3mm}
+.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:2.4mm 0 3mm}
 .regras .cores li{border:0;padding:0;font-size:7.4pt;line-height:1.3;color:#a29aac}
-.cores i{display:block;height:10mm;margin-bottom:1mm;border:.2mm solid #2a2532}
+.cores i{display:block;height:7.6mm;margin-bottom:1mm;border:.2mm solid #2a2532}
 .uso{display:grid;grid-template-columns:repeat(2,1fr);gap:4.6mm 9mm}
 .uso > div{border-top:.25mm solid #4a4356;padding-top:2.4mm}
 .uso h3{margin-bottom:.8mm}
@@ -159,27 +158,24 @@ def monta(L, img):
     t = lambda par: par[L]
     e, md = S.e, S.md
     site = C.SITE + ("" if L == 0 else "en/")
-    legendas = {a: leg for a, leg, _ in C.CAPTURAS}
-    for _, fotos in C.MAIS_CAPTURAS:
-        legendas.update(dict(fotos))
-    onde = {a: f"{S.FOTO}/{a}" for a, _, _ in C.CAPTURAS}
-    onde.update({a: f"{S.FOTO}/more/{a}" for _, fotos in C.MAIS_CAPTURAS for a, _ in fotos})
-    n = [0]
+    folha = [0]
 
     def pe():
-        n[0] += 1
-        return f'</div><i></i><div class="pe"><span>ROD HAND, press kit</span><a href="{site}">{re.sub("^https://|/$", "", site)}</a><span>{n[0] + 1}</span></div>'
+        folha[0] += 1
+        return f'</div><i></i><div class="pe"><span>ROD HAND, press kit</span><a href="{site}">{re.sub("^https://|/$", "", site)}</a><span>{folha[0] + 1}</span></div>'
 
-    def foto(arq, larg=1100):
-        return f'<a class="f" href="{C.SITE}{onde[arq]}"><img src="{img(onde[arq], larg)}" alt="{e(t(legendas[arq]))}"></a>'
+    def figura(arq, larg, alt):
+        return f'<a class="f" href="{C.SITE}{arq}"><img src="{img(arq, larg)}" alt="{e(t(alt))}"></a>'
+
+    def foto(n, larg=1100):
+        return figura(S.captura(n, L), larg, C.CAPTURAS[n][2])
 
     H = [f'<!DOCTYPE html><html lang="{("pt-BR", "en")[L]}"><head><meta charset="utf-8"><title>ROD HAND, press kit</title><style>{S.css_fontes()}{ESTILO}</style></head><body>']
     a = H.append
 
     # ---- 1. capa
     um, dois = t(C.FRASE).split(". ", 1)
-    a(f'''<section class="pag capa"><img class="arte" src="{img(f"{S.ARTE}/rod_hand_key_art_no_logo_1920x1080.png", 1920, q=80)}" alt=""><div class="veu"></div>
-<img class="logo" src="{img(f"{S.LOGO}/rod_hand_logo_stacked.png", 1100)}" alt="ROD HAND">
+    a(f'''<section class="pag capa"><img class="arte" src="{img(f"{S.ARTE}/rod_hand_key_art_1920x1080.png", 1920, q=86)}" alt="ROD HAND"><div class="veu"></div>
 <div class="fim"><p class="frase">{e(um)}.<br>{e(dois)}</p>
 <div class="risco"></div><ul class="fatos">{"".join(f"<li>{e(t(f))}</li>" for f in C.FATOS_CAPA)}<li>{md(t(C.FICHA[-1][1]))}</li></ul>
 <p class="onde"><a href="{site}">{re.sub("^https://|/$", "", site)}</a> &nbsp; <a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p></div></section>''')
@@ -193,51 +189,58 @@ def monta(L, img):
         a(f'<div class="texto"><h3>{e(t(nome))}</h3>' + "".join(f"<p>{e(p)}</p>" for p in pars) + "</div>")
     a(f"</div></div>{pe()}</section>")
 
-    # ---- 3. destaques e poderes
+    # ---- 3. destaques
     a(f'<section class="pag"><div class="corpo"><h2>{t(("Destaques", "Features"))}</h2><ul class="destaques">')
     a("".join(f"<li><h3>{e(t(nome))}</h3><p>{e(t(x))}</p></li>" for nome, x in C.DESTAQUES))
-    a(f'</ul><h2 class="sub" style="margin-top:7.5mm">{t(("Poderes e ataques", "Powers and attacks"))}</h2><p>{e(t(C.SOBRE_PODERES))}</p><ul class="poderes">')
+    a(f'</ul><img class="larga" src="{img(S.LARGA, 1900)}" alt="">{pe()}</section>')
+
+    # ---- 4. poderes
+    a(f'<section class="pag"><div class="corpo"><h2>{t(("Poderes e ataques", "Powers and attacks"))}</h2><p>{e(t(C.SOBRE_PODERES))}</p><div class="fotos tres">')
+    a("".join(f"<div>{foto(n, 800)}<p>{e(t(C.CAPTURAS[n][1]))}</p></div>" for n in C.FOTOS_PODERES) + '</div><ul class="poderes">')
     nome = lambda pt, en: e(pt) if L == 0 else f"{e(en)}<small>{e(pt)}</small>"
     for pt, en, placa, x in C.PODERES:
-        a(f'<li><img src="{img(f"{S.FOTO}/more/{placa}", 440, (208, 138, 440, 200), 86)}" alt=""><h3>{nome(pt, en)}</h3><p>{e(t(x))}</p></li>')
-    a('</ul><ul class="ataques">' + "".join(f"<li><h3>{nome(pt, en)}</h3><p>{e(t(x))}</p></li>" for pt, en, x in C.ATAQUES) + f"</ul>{pe()}</section>")
+        a(f'<li><img src="{img(f"ferramentas/placas/{placa}.jpg", 440, (208, 138, 440, 200), 86)}" alt=""><h3>{nome(pt, en)}</h3><p>{e(t(x))}</p></li>')
+    a('</ul><ul class="ataques">' + "".join(f"<li><h3>{nome(pt, en)}</h3><p>{e(t(x))}</p></li>" for pt, en, x in C.ATAQUES)
+      + f'</ul><p class="caixa"><b>{t(("A caixa diabólica.", "The Devil\'s Box."))}</b> {e(t(C.CAIXA_DIABOLICA))}</p>{pe()}</section>')
 
-    # ---- 4 e 5. capturas: uma grande em cada página
-    um_a_cinco, seis_a_doze = [0, 1, 2, 3, 4], [5, 6, 7, 9, 8, 10, 11]
-    for parte, ordem, grande in ((0, um_a_cinco, 0), (1, seis_a_doze, 9)):
+    # ---- 5 e 6. capturas: a primeira de cada página sai grande
+    escolha = (2, 17, 33, 35, 22), (1, 37, 11, 5, 40, 6, 4)
+    for parte, fotos in enumerate(escolha):
         a(f'<section class="pag"><div class="corpo"><h2>{t(("Capturas", "Screenshots"))}</h2>')
         if parte == 0:
             a(f'<p>{e(t(C.SOBRE_CAPTURAS))} {t(("Clique numa imagem para abrir o original.", "Click an image to open the original."))}</p>')
         else:
-            mais = sum(len(f) for _, f in C.MAIS_CAPTURAS)
+            mais = len(C.CAPTURAS) - sum(map(len, escolha))
             a(f'<p>{t((f"Outras {mais}, separadas por assunto, e os clipes estão em", f"Another {mais}, sorted by subject, and the clips are at"))} <a href="{site}#imagens">{re.sub("^https://|/$", "", site)}</a>.</p>')
         a(f'<div class="fotos{" tres" if parte else ""}">')
-        for k in ordem:
-            arq, leg, _ = C.CAPTURAS[k]
-            a(f'<div{" class=grande" if k == grande else ""}>{foto(arq, 1600 if k == grande else 1000)}<p>{e(t(leg))}</p></div>')
+        for i, n in enumerate(fotos):
+            a(f'<div{"" if i else " class=grande"}>{foto(n, 1000 if i else 1600)}<p>{e(t(C.CAPTURAS[n][1]))}</p></div>')
         a(f"</div>{pe()}</section>")
 
-    # ---- 6. modos
-    a(f'<section class="pag"><div class="corpo"><h2>{t(("Modos de jogo", "Game modes"))}</h2>')
+    # ---- 7. modos
+    a(f'<section class="pag"><div class="corpo"><h2>{t(("Modos de jogo", "Game modes"))}</h2><p style="margin:-2mm 0 6mm">{e(t(C.ABRE_MODOS))}</p>')
     for m in C.MODOS:
-        fotos = m["fotos"][:2] if len(t(m["texto"])) > 1 else m["fotos"][:1]
+        fotos = m["fotos"][:2 if len(t(m["texto"])) > 2 else 1]
         a(f'<article class="modo"><div>{"".join(foto(f, 820) for f in fotos)}</div><div><h3>{e(t(m["nome"]))}</h3><ul class="fatos">'
           + "".join(f"<li>{e(t(f))}</li>" for f in m["fatos"]) + "</ul>" + "".join(f"<p>{e(p)}</p>" for p in t(m["texto"])) + "</div></article>")
     a(f"{pe()}</section>")
 
-    # ---- 7. key art e logo
+    # ---- 8 e 9. key art, os outros ângulos e a logo
     G, K = f"{S.LOGO}/rod_hand_logo", f"{S.ARTE}/rod_hand_key_art"
+    em_pe = f"{S.ARTE}/{C.nome_arte(4, '1080x1920')}"
     a(f'''<section class="pag"><div class="corpo"><h2>{t(("Key art e logo", "Key art & logo"))}</h2><p style="margin:-2mm 0 5mm">{e(t(C.SOBRE_KEYART))}</p>
-<div class="artes"><a href="{C.SITE}{K}_3840x2160.png"><img src="{img(f"{K}_1920x1080.png", 1400)}" alt="{t(("Key art principal", "Main key art"))}"></a>
-<a href="{C.SITE}{K}_vertical_1080x1920.png"><img src="{img(f"{K}_vertical_1080x1920.png", 520)}" alt="{t(("Key art vertical", "Vertical key art"))}"></a></div>
+<div class="artes"><a href="{C.SITE}{K}_1920x1080.png"><img src="{img(f"{K}_1920x1080.png", 1400)}" alt="{e(t(C.ARTES[1][2]))}"></a>{figura(em_pe, 520, C.ARTES[4][2])}</div>
 <h3 class="sub">Logo</h3><p style="margin:-2mm 0 4mm">{e(t(C.SOBRE_LOGO))}</p>
 <div class="logos"><div><img src="{img(f"{G}_horizontal.png", 700)}" alt=""></div><div><img src="{img(f"{G}_stacked.png", 520)}" alt=""></div>
-<div class="claro"><img src="{img(f"{G}_horizontal_black.png", 700)}" alt=""></div><div class="papel"><img src="{img(f"{S.LOGO}/rod_hand_icon_512.png", 260)}" alt=""></div></div>
+<div class="claro"><img src="{img(f"{G}_horizontal_dark.png", 700)}" alt=""></div><div><img src="{img(f"{S.LOGO}/rod_hand_icon_512.png", 260)}" alt=""></div></div>
 <div class="regras"><div><h3>{t(("Como usar a logo", "How to use the logo"))}</h3><ul>{"".join(f"<li>{e(t(r))}</li>" for r in C.REGRAS_LOGO)}</ul></div>
 <div><h3>{t(("Cores", "Colors"))}</h3><ul class="cores">{"".join(f'<li><i style="background:#{c}"></i><b>#{c}</b><br>{e(t((pt, en)))}</li>' for c, pt, en in C.CORES)}</ul>
 <h3>{t(("Fontes", "Fonts"))}</h3><p style="font-size:8.8pt;margin-top:1mm">{e(t(C.FONTES))}</p></div></div>{pe()}</section>''')
+    a(f'<section class="pag"><div class="corpo"><h2>{t(("Os outros ângulos", "The other angles"))}</h2><p style="margin:-2mm 0 0">{e(t(C.SOBRE_ANGULOS))}</p><div class="fotos tres">')
+    a("".join(f"<div>{figura(f'{S.ARTE}/{C.nome_arte(n)}', 800, C.ARTES[n][2])}<p>{e(t(C.ARTES[n][1]))}</p></div>" for n in C.ANGULOS))
+    a(f"</div>{pe()}</section>")
 
-    # ---- 8. imprensa, equipe e contato
+    # ---- 10. imprensa, equipe e contato
     trailer = t(C.COM_TRAILER if C.LINK_TRAILER else C.SEM_TRAILER).replace("{link}", C.LINK_TRAILER)
     a(f'<section class="pag"><div class="corpo"><h2>{t(("Para imprensa e criadores", "For press and creators"))}</h2><div class="uso">')
     a("".join(f"<div><h3>{e(t(nm))}</h3><p>{md(t(x) if x else trailer)}</p></div>" for nm, x in C.USO))

@@ -7,12 +7,12 @@ Press kit de ROD HAND, terror psicológico em primeira pessoa jogado numa mesa d
 | Pasta ou arquivo | O que tem |
 |---|---|
 | `index.html`, `en/index.html` | As páginas do press kit |
-| `ROD_HAND_press_kit.pdf`, `ROD_HAND_press_kit_EN.pdf` | O kit em PDF, A4, 8 páginas |
+| `ROD_HAND_press_kit.pdf`, `ROD_HAND_press_kit_EN.pdf` | O kit em PDF, A4, 10 páginas |
 | `presskit_copy.md` | Todos os textos, prontos para copiar |
-| `01_screenshots/` | As 12 capturas principais; em `more/`, outras 38. Legendas em `shot_list.md` |
-| `02_logos_and_branding/` | Logo colorida, branca, preta e em SVG, ícone, avatar, paleta, fontes e as logos do desenvolvedor e da publicadora |
-| `03_key_art_and_thumbnails/` | Key art, banners, cápsulas da Steam e miniaturas para vídeo |
-| `04_trailers_and_gifs/` | Clipes em MP4 e GIF |
+| `01_screenshots/` | 40 capturas em 1920x1080, com o jogo em português (`pt_br/`) e em inglês (`en/`). Legendas em `shot_list.md` |
+| `02_logos_and_branding/` | Logo pintada, branca, escura, preta e em SVG, ícone, perfil, paleta, fontes e as logos do desenvolvedor e da publicadora |
+| `03_key_art_and_thumbnails/` | Key art, os outros ângulos, versões leves em JPG (`thumbnails/`), cápsulas da Steam em duas versões (`steam_capsules/`) e artes para redes (`social/`) |
+| `04_trailers_and_gifs/` | Clipes do jogo e key arts animadas, em MP4 e GIF |
 | `web/` | Prévias leves que a página mostra |
 | `ferramentas/` | O que gera a página, os PDFs, as artes e os clipes. Comece pelo `ferramentas/README.md` |
 

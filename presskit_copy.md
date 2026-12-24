@@ -20,11 +20,12 @@ Português primeiro, inglês depois. / Portuguese first, English below.
 - Plataforma: PC (Windows), na Steam
 - Lançamento: A anunciar. O jogo fica pronto em dezembro de 2026
 - Preço previsto: R$ 15 no Brasil, US$ 4 lá fora
+- Modos: História, 1 contra 1 local, chaveamento e Encruzilhada Infinita (roguelike)
 - Jogadores: 1, ou 2 na mesma tela. Online nos planos, sem data
 - Duração: Cerca de 1 hora e 20 minutos de história. Uma partida a 7 gols dura uns 3 minutos
 - Controles: Teclado e mouse, Xbox, PlayStation e Switch, com os ícones certos na tela
 - Idiomas: Português do Brasil e inglês, em textos e interface
-- Motor: Godot 4.7
+- Motor: Godot 4.8
 - Avisos de conteúdo: Sangue, corpos feridos, álcool e cigarro
 - Reconhecimento: Semifinalista do Brasil Direct 2027 (https://www.controlesvoadores.com.br/post/brasil-direct-2027)
 - Tags: Terror psicológico, Esportes, Estratégia, Tabletop, Arcade
@@ -44,13 +45,13 @@ Madrugada de 2002, num botequim de bairro. O campeão de pebolim da casa aceita 
 
 ## Completa
 
-Uma noite de 2002 no Bar Ponto Final. A TV passa a reprise da final da Copa, e você é o Mão de Haste, campeão de pebolim da casa no ano anterior. Anda pelo bar, conversa com os fregueses, toma cerveja e fuma por conta, e aceita os desafios na mesa do canto. A noite avança, e o bar, claro e colorido, fica mais estranho a cada hora: a TV vira chuvisco, a rua esvazia e a luz esfria e falha. De madrugada, um homem de preto senta na mesa do meio e oferece uma partida. Ele sabe o seu nome de batismo.
+Uma noite de 2002 no Bar Ponto Final. A TV passa a reprise da final da Copa, e você é o Mão de Haste, campeão de pebolim da casa no ano anterior. Anda pelo bar, conversa com os fregueses, toma cerveja e fuma por conta, e aceita os desafios na mesa do canto. A noite avança, e o bar, claro e colorido, fica mais estranho a cada hora: a TV vira chuvisco, a rua esvazia e a luz esfria e falha. De madrugada, um homem de preto senta na mesa do meio e oferece uma partida. Ele sabe o seu nome de batismo, e o adversário de verdade ainda nem chegou.
 
-Metade do jogo é pebolim normal, com física de verdade: a bola nunca gruda no pé do boneco, e você corre as hastes, domina, arma o chute, passa de lado e gira a manopla. A outra metade é com poderes. Uma caixa de aço surge sobre as hastes e traz gelo do isopor, gole pro santo, o saco do homem do saco e a bola em chamas. Os lances de perigo ficam em câmera lenta, e não há placar na tela: os gols ficam nas bolinhas do varal da mesa.
+Metade do jogo é pebolim normal, com física de verdade: a bola nunca gruda no pé do boneco, e você corre as hastes, domina, arma o chute, passa de lado e gira a manopla. A outra metade é com poderes. Uma caixa de aço surge sobre as hastes e traz gelo do isopor, gole pro santo, o saco do homem do saco e a bola em chamas. E o diabo tem os poderes dele, e não vai ter pena de usar. Os lances de perigo ficam em câmera lenta, e não há placar na tela: os gols ficam nas bolinhas do varal da mesa.
 
-Às 3:33, a partida desce ao inferno. Lá, você enfrenta uma criatura encapuzada de quatro braços, que joga com as quatro hastes de uma vez e tem gente no lugar dos bonecos.
+Às 3:33, a partida desce ao inferno. Lá, você enfrenta uma criatura encapuzada de quatro braços, que joga com as quatro hastes de uma vez e tem gente no lugar dos bonecos. O resto da noite fica para quem jogar.
 
-Terminar a história abre mais dois modos. O chaveamento é um campeonato de oito personagens, com a chave pregada na parede do bar e uma arena para cada fase. A Encruzilhada Infinita é uma caminhada roguelike: três ruas e três rivais por encruzilhada, partidas a 3 gols e um chefe a cada cinco, até você perder. E a mesa também recebe dois jogadores, na mesma tela.
+Terminar a história abre mais dois modos. O chaveamento é um campeonato de oito personagens, com a chave pregada na parede do bar, confrontos em tampinhas de garrafa e uma arena para cada fase. A Encruzilhada Infinita é uma caminhada roguelike: três ruas e três rivais por encruzilhada, partidas a 3 gols e um chefe a cada cinco. A meta é vencer vinte, e dá para seguir até a primeira derrota. E a mesa também recebe dois jogadores, na mesma tela.
 
 ## Destaques
 
@@ -58,56 +59,64 @@ Terminar a história abre mais dois modos. O chaveamento é um campeonato de oit
 - Nada de placar na tela. Os gols ficam nas bolinhas do varal da mesa, e o aviso de gol é um carimbo no feltro.
 - Um boteco brasileiro de 2002. A reprise da final da Copa na TV, cerveja e cigarro na conta, orelhão na calçada e casario colorido na rua.
 - Às 3:33, a partida desce. O bar muda aos poucos: a TV vira chuvisco, a rua esvazia, a luz falha. Depois vem o inferno, e uma criatura de quatro braços que joga com gente no lugar dos bonecos.
-- Metade pebolim, metade poderes. Seis poderes e cinco ataques saem de uma caixa de aço: gelo na haste, fogo na bola, uma mão de osso, o saco do homem do saco.
-- Dois modos depois da história. Um campeonato de oito personagens, com a chave pregada na parede, e a Encruzilhada Infinita, uma caminhada roguelike que vai até você perder.
+- Metade pebolim, metade poderes. Seis poderes e cinco ataques saem de uma caixa de aço: gelo na haste, fogo na bola, uma mão de osso, o saco do homem do saco. E o diabo tem os poderes dele.
+- Dois modos depois da história. Um campeonato de oito personagens, com a chave na parede do bar, e a Encruzilhada Infinita, uma caminhada roguelike de vinte encruzilhadas que pode seguir até a primeira derrota.
 - Dois jogadores, uma tela. 1 contra 1 na mesma mesa, com personagem, arena, gols e poderes à escolha.
 - Cara de PS1, som próprio. Filtro de tela com pontilhado, poucas cores e grão de filme. Trilha original, com sons gravados de mesa e de bola.
 
 ## Modos de jogo
 
+A opção JOGAR do menu é um balcão de bar com uma peça para cada modo: a comanda é a história; o pebolinho, o 1 contra 1; a taça de 2001, o chaveamento; e a maquete, a Encruzilhada Infinita. As duas últimas ficam presas por correntes e cadeado até você terminar a história.
+
 ### História
 
-1 jogador · Cerca de 1h20 · Quatro níveis, de “Jogo quase nunca” a “Mão de Haste”
+1 jogador · Cerca de 1h20 · Quatro níveis de dificuldade
 
-Uma noite inteira, das 21:30 às 3:33, com o relógio da parede marcando a hora. Entre uma partida e outra, dá para andar pelo bar, puxar conversa, tomar cerveja e fumar na calçada. O progresso fica em três comandas, e o papel vai ficando mais surrado e manchado conforme a noite avança.
+Uma noite inteira, das 21:30 às 3:33, com o relógio da parede marcando a hora. Entre uma partida e outra, dá para andar pelo bar, puxar conversa, tomar cerveja e fumar na calçada.
+
+O progresso fica em três comandas, e o papel vai ficando mais surrado e manchado conforme a noite avança. A dificuldade vai de “Jogo quase nunca” a “Mão de Haste”, cada nível numa manopla. A última vem enrolada em correntes.
 
 ### Chaveamento
 
 8 personagens · Quartas, semifinal e final · De 1 a 10 gols · Abre depois da história
 
-O 2º Campeonato de Pebolim do Ponto Final: oito personagens, mata-mata, contra o computador. O seu lugar na chave é sorteado, e o nível sobe um degrau a cada fase. A folha fica pregada na parede do bar, preenchida a caneta, com um aviso no rodapé: quem perder paga a rodada.
+O campeonato do Ponto Final: oito personagens, mata-mata, contra o computador. O seu lugar na chave é sorteado, e o nível sobe um degrau a cada fase. As telas são feitas do que se acha num boteco: tampinhas de garrafa sobre o feltro e, entre uma fase e outra, a chave inteira, com a taça de 2001 girando no meio.
 
-Cada fase tem a sua arena. As quartas são na rodoviária ou no próprio bar; a semifinal, no abatedouro do pesadelo; a final, na encruzilhada do inferno, sob um outdoor de carne. E, para quem quer sofrer, existe a caixa diabólica, com ataques bem mais fortes que os outros.
+Cada fase tem a sua arena. As quartas são na rodoviária ou no próprio bar; a semifinal, no abatedouro do pesadelo; a final, na encruzilhada do inferno, onde um outdoor de carne mostra os dois nomes. E, para quem quer sofrer, dá para ligar a caixa diabólica.
 
 ### Encruzilhada Infinita
 
-Roguelike, sem fim · Partidas a 3 gols · 17 itens · Chefe a cada 5 encruzilhadas · Abre depois da história
+Roguelike · Vinte encruzilhadas, e dá para seguir · Partidas a 3 gols · Chefe a cada cinco · Abre depois da história
 
-Uma estrada que só acaba quando você perde. A cada encruzilhada, três ruas: uma fácil, uma média e uma difícil, com o nome do rival e o prêmio pendurados na placa. Quanto pior a rua, melhor o prêmio. O rival que perde é levado por uma garra que sai do chão. Quando quem perde é você, a caminhada acaba, e só o recorde fica gravado.
+Em cada encruzilhada, três ruas: uma fácil, uma média e uma difícil, com o nome do rival e o prêmio pendurados na placa. Quanto pior a rua, melhor o prêmio. Você começa com dois poderes sorteados e um cigarro, e joga com o próprio baralho. Uma vez por partida, um cigarro aceso tira um ponto do rival.
 
-Você começa com dois poderes sorteados e nenhum cigarro, e joga com o próprio baralho. Vencer abre um cooler com poderes, melhorias e bebidas, e rende cigarros, que valem troco no altar das trocas, uma capelinha de beira de estrada. Mais adiante aparecem rivais corrompidos, duplas e, a cada cinco encruzilhadas, um chefe mais forte que o anterior.
+O rival que perde é levado por uma garra que sai do chão, e no lugar dele fica um cooler, com poderes, melhorias e bebidas. Vencer também rende cigarros, que valem troco no altar das trocas, uma capelinha de beira de estrada. Mais adiante aparecem duplas, rivais corrompidos, um chefe a cada cinco encruzilhadas e, com sorte, um vira-lata caramelo que late antes de cada ataque.
+
+A estrada começa no asfalto, vira terra e mato e termina no inferno. A meta são vinte encruzilhadas, e quem chega lá pode seguir viagem. A primeira derrota encerra a caminhada, e só o recorde fica gravado.
 
 ### 1 contra 1 local
 
-2 jogadores, mesma tela · 5, 7 ou 10 gols · Poderes ligados ou não
+2 jogadores, mesma tela · 4 arenas · 5, 7 ou 10 gols · Poderes ligados ou não
 
-Cada um com o seu aparelho: um controle, ou o teclado com o mouse. Os dois escolhem personagem, arena, gols e poderes. Três personagens vêm abertos, e terminar a história libera os outros cinco. O multijogador online, pela Steam, está nos planos, sem data.
+Cada um com o seu aparelho: um controle, ou o teclado com o mouse. Os dois escolhem personagem, arena, gols e poderes: o jogador 1 é o verde, e o 2, o azul. Três personagens vêm abertos, e terminar a história libera os outros cinco. O multijogador online, pela Steam, está nos planos, sem data.
 
 ## Poderes e ataques
 
-A caixa de aço nasce num ponto que nenhum boneco cobre. Quem desliza a haste até encostar nela leva o que tem dentro e escolhe a hora de usar. Quem está perdendo tira ataque com mais frequência.
+A caixa de aço nasce num ponto que nenhum boneco cobre. Quem desliza a haste até encostar nela leva o que tem dentro e escolhe a hora de usar. Poder ajuda quem usa, ataque atrapalha o outro lado, e quem está perdendo tira ataque com mais frequência. Na primeira vez, cada um chega com uma placa como estas.
 
-- DEVOLVE! Uma mão de osso pega a bola e a entrega no pé do seu boneco do meio.
+- DEVOLVE! Uma mão de osso sobe do feltro, pega a bola e a entrega parada no pé do seu boneco do meio.
 - É MINHA! A haste do rival mais perto da bola é sua por seis segundos.
-- CONGELA! O gelo do isopor trava uma haste do rival por quatro segundos.
-- FECHA O GOL! Um gole pro santo põe uma trave fantasma na boca do seu gol.
-- HOMEM DO SACO! Um saco sobe da mesa e leva um boneco do rival por quinze segundos.
-- PROTEGIDO! O patuá fica de guarda e barra o próximo ataque.
-- TRAVA! Uma haste do rival para de deslizar.
-- ENFERRUJA! Duas hastes do rival ficam lentas.
-- CHUMBO! O chute do rival sai fraco.
-- FOGO NA BOLA! A bola pega fogo e ninguém segura.
-- AO CONTRÁRIO! As hastes do rival vão para o lado errado.
+- CONGELA! O gelo do isopor prende a haste do rival mais perto da bola por quatro segundos: ela não desliza nem chuta.
+- FECHA O GOL! Um gole pro santo põe uma trave fantasma na boca do seu gol, até a primeira bola bater nela ou por doze segundos.
+- HOMEM DO SACO! Um saco sobe da mesa e leva um boneco do rival por quinze segundos, nunca o goleiro. Um gol traz o boneco de volta.
+- PROTEGIDO! O patuá fica de guarda e barra o próximo ataque antes que ele pegue.
+- TRAVA! Uma haste do rival para de deslizar por seis segundos.
+- ENFERRUJA! Duas hastes do rival ficam lentas por seis segundos.
+- CHUMBO! O chute do rival sai fraco por seis segundos.
+- FOGO NA BOLA! A bola pega fogo, e por seis segundos ninguém segura.
+- AO CONTRÁRIO! Por quatro segundos, as hastes do rival vão para o lado errado.
+
+E o diabo tem os poderes dele, e não vai ter pena de usar. No chaveamento e na Encruzilhada Infinita, algumas caixas nascem vestidas de diabo e trazem efeitos bem mais fortes. No mais raro, BOCA!, o gol do rival vira uma boca com dentes, muito mais larga.
 
 ## Como surgiu
 
@@ -121,8 +130,8 @@ ROD HAND começou em agosto de 2026 como um protótipo de pebolim: uma mesa, a f
 
 ## Para imprensa e criadores
 
-- Pode usar: As capturas, os clipes, a logo, a key art e os textos são livres para matérias, análises, vídeos, transmissões e outras divulgações do ROD HAND. Só não podem ser vendidos, usados em outro produto nem alterados de um jeito que engane sobre o jogo.
-- Trailer, clipes e build: O trailer ainda não tem link público. Para receber o trailer, clipes de jogo ou uma build, escreva para joaoanisiomn@gmail.com.
+- Pode usar: As capturas, os clipes, a logo, as key arts e os textos são livres para matérias, análises, vídeos, transmissões e outras divulgações do ROD HAND. Só não podem ser vendidos, usados em outro produto nem alterados de um jeito que engane sobre o jogo.
+- Trailer, clipes e build: O trailer tem 4min22, narrado em inglês, e ainda não tem link público. Para receber o trailer, clipes de jogo ou uma build, escreva para joaoanisiomn@gmail.com.
 - Como citar: Nome do jogo: ROD HAND. Crédito das imagens: CaduceusJ / ACTSAN Games.
 - Avisos de conteúdo: Sangue, corpos feridos, álcool e cigarro. As capturas do inferno e da madrugada são as mais fortes.
 - O fim da história: Se você jogou uma build, deixe o fim da história fora da matéria ou do vídeo até o lançamento. Ele é de quem joga.
@@ -151,11 +160,12 @@ LinkedIn: João Anisio Marinho da Nobrega, https://www.linkedin.com/in/jo%C3%A3o
 - Platform: PC (Windows), on Steam
 - Release: To be announced. The game will be complete in December 2026
 - Expected price: US$ 4, and R$ 15 in Brazil
+- Modes: Story, local 1v1, tournament and Endless Crossroads (roguelike)
 - Players: 1, or 2 on the same screen. Online play is planned, with no date
 - Length: About 1 hour 20 minutes of story. A first-to-7 match takes about 3 minutes
 - Controls: Keyboard and mouse, Xbox, PlayStation and Switch controllers, with matching button prompts
 - Languages: English and Brazilian Portuguese, text and interface
-- Engine: Godot 4.7
+- Engine: Godot 4.8
 - Content warnings: Blood, wounded bodies, alcohol and smoking
 - Recognition: Semifinalist, Brasil Direct 2027 (https://www.controlesvoadores.com.br/post/brasil-direct-2027)
 - Tags: Psychological Horror, Sports, Strategy, Tabletop, Arcade
@@ -175,13 +185,13 @@ Brazil, 2002, late at night in a neighborhood bar. The bar's foosball champion a
 
 ## Full
 
-One night in 2002 at Bar Ponto Final. The TV is showing a rerun of the World Cup final, and you are Rod Hand, the bar's foosball champion from the year before. You walk around the bar, talk to the regulars, drink beer and smoke on your tab, and take on challenges at the table in the corner. As the night goes on, the bright, colorful bar gets stranger every hour: the TV turns to static, the street empties out, and the lights go cold and start to flicker. Late at night, a man in black sits down at the middle table and offers you a match. He knows your given name.
+One night in 2002 at Bar Ponto Final. The TV is showing a rerun of the World Cup final, and you are Rod Hand, the bar's foosball champion from the year before. You walk around the bar, talk to the regulars, drink beer and smoke on your tab, and take on challenges at the table in the corner. As the night goes on, the bright, colorful bar gets stranger every hour: the TV turns to static, the street empties out, and the lights go cold and start to flicker. Late at night, a man in black sits down at the middle table and offers you a match. He knows your given name, and your real opponent hasn't even arrived yet.
 
-Half of the game is plain foosball with real physics: the ball never snaps to a player's foot, and you slide the rods, trap the ball, wind up the shot, pass it sideways and spin the handle. The other half has powers. A steel box appears over the rods and brings ice from the cooler, a sip for the saint, the Bogeyman's sack and a ball on fire. Dangerous plays drop into slow motion, and there is no score on screen: goals are counted on the beads of the table's scoring wire.
+Half of the game is plain foosball with real physics: the ball never snaps to a player's foot, and you slide the rods, trap the ball, wind up the shot, pass it sideways and spin the handle. The other half has powers. A steel box appears over the rods and brings ice from the cooler, a sip for the saint, the Bogeyman's sack and a ball on fire. And the devil has powers of his own, and he won't hesitate to use them. Dangerous plays drop into slow motion, and there is no score on screen: goals are counted on the beads of the table's scoring wire.
 
-At 3:33 a.m., the match goes down to hell. There you face a hooded, four-armed creature that plays all four of its rods at once, with people where the plastic players should be.
+At 3:33 a.m., the match goes down to hell. There you face a hooded, four-armed creature that plays all four of its rods at once, with people where the plastic players should be. The rest of the night is for you to find out.
 
-Finishing the story opens two more modes. The tournament is an eight-character championship, with the bracket pinned to the bar wall and an arena for each round. The Endless Crossroads is a roguelike walk: three roads and three rivals at every crossroads, matches to 3 goals and a boss every five, until you lose. And the table also takes two players, on the same screen.
+Finishing the story opens two more modes. The tournament is an eight-character championship, with the bracket pinned to the bar wall, matchups in bottle caps and an arena for each round. The Endless Crossroads is a roguelike walk: three roads and three rivals at every crossroads, matches to 3 goals and a boss every five. The goal is to win twenty, and you can keep walking until your first defeat. And the table also takes two players, on the same screen.
 
 ## Features
 
@@ -189,56 +199,64 @@ Finishing the story opens two more modes. The tournament is an eight-character c
 - No score on screen. Goals are counted on the beads of the table's scoring wire, and a goal is stamped onto the felt.
 - A Brazilian corner bar in 2002. A rerun of the World Cup final on TV, beer and cigarettes on your tab, a payphone on the sidewalk and colorful row houses down the street.
 - At 3:33 a.m., the match goes down. The bar changes bit by bit: the TV turns to static, the street empties out, the lights flicker. Then comes hell, and a four-armed creature that plays with people instead of plastic players.
-- Half foosball, half powers. Six powers and five attacks come out of a steel box: a frozen rod, a ball on fire, a bony hand, the Bogeyman's sack.
-- Two modes after the story. An eight-character tournament, with the bracket pinned to the wall, and the Endless Crossroads, a roguelike walk that goes on until you lose.
-- Two players, one screen. 1 vs 1 at the same table, with your choice of character, arena, goals and powers.
+- Half foosball, half powers. Six powers and five attacks come out of a steel box: a frozen rod, a ball on fire, a bony hand, the Bogeyman's sack. And the devil has powers of his own.
+- Two modes after the story. An eight-character tournament, with the bracket on the bar wall, and the Endless Crossroads, a roguelike walk of twenty crossroads that can go on until your first defeat.
+- Two players, one screen. 1v1 at the same table, with your choice of character, arena, goals and powers.
 - PS1 looks, its own sound. A screen filter with dithering, a short palette and film grain. An original soundtrack, with recorded table and ball sounds.
 
 ## Game modes
 
+PLAY, in the menu, is a bar counter with one piece for each mode: the tab is the story; the little foosball table, local 1v1; the 2001 trophy, the tournament; and the scale model, the Endless Crossroads. The last two stay chained and padlocked until you finish the story.
+
 ### Story
 
-1 player · About 1h20 · Four levels, from “I almost never play” to “Rod Hand”
+1 player · About 1h20 · Four difficulty levels
 
-One whole night, from 9:30 p.m. to 3:33 a.m., with the clock on the wall keeping the hour. Between matches, you can walk around the bar, strike up a conversation, have a beer and smoke on the sidewalk. Progress is kept on three bar tabs, and the paper gets more worn and stained as the night goes on.
+One whole night, from 9:30 p.m. to 3:33 a.m., with the clock on the wall keeping the hour. Between matches, you can walk around the bar, strike up a conversation, have a beer and smoke on the sidewalk.
+
+Progress is kept on three bar tabs, and the paper gets more worn and stained as the night goes on. The difficulty runs from “I almost never play” to “Rod Hand”, each level on a rod handle. The last one comes wrapped in chains.
 
 ### Tournament
 
 8 characters · Quarterfinals, semifinal and final · 1 to 10 goals · Opens after the story
 
-Ponto Final's 2nd Foosball Championship: eight characters, single elimination, against the computer. Your spot in the bracket is drawn, and the level goes up a step each round. The sheet stays pinned to the bar wall, filled in by pen, with a note at the bottom: the loser buys the round.
+Ponto Final's championship: eight characters, single elimination, against the computer. Your spot in the bracket is drawn, and the level goes up a step each round. The screens are built from what you find in a corner bar: bottle caps on the felt and, between rounds, the whole bracket, with the 2001 trophy spinning in the middle.
 
-Each round has its own arena. The quarterfinals are at the bus station or at the bar itself; the semifinal, at the nightmare slaughterhouse; the final, at the crossroads of hell, under a billboard of flesh. And for those who want to suffer there is the devil box, with attacks far stronger than the rest.
+Each round has its own arena. The quarterfinals are at the bus station or at the bar itself; the semifinal, at the nightmare slaughterhouse; the final, at the crossroads of hell, where a billboard of flesh shows the two names. And for those who want to suffer, the Devil's Box can be switched on.
 
 ### Endless Crossroads
 
-Roguelike, no end · Matches to 3 goals · 17 items · A boss every 5 crossroads · Opens after the story
+Roguelike · Twenty crossroads, and you can keep going · Matches to 3 goals · A boss every five · Opens after the story
 
-A road that only ends when you lose. At every crossroads, three roads: one easy, one medium and one hard, with the rival's name and the prize hanging from the sign. The worse the road, the better the prize. A rival who loses is dragged away by a claw that comes out of the ground. When you lose, the walk is over, and only your record is saved.
+At every crossroads, three roads: one easy, one medium and one hard, with the rival's name and the prize hanging from the sign. The worse the road, the better the prize. You start with two random powers and one cigarette, and you play with your own deck. Once per match, lighting a cigarette takes a point off the rival.
 
-You start with two random powers and no cigarettes, and you play with your own deck. Winning opens a cooler with powers, upgrades and drinks, and pays cigarettes, which are good for trades at the altar, a little roadside chapel. Further on come corrupted rivals, pairs and, every five crossroads, a boss stronger than the last.
+A rival who loses is dragged away by a claw that comes out of the ground, and a cooler is left behind, with powers, upgrades and drinks. Winning also pays cigarettes, good for trades at the altar, a little roadside chapel. Further on come pairs, corrupted rivals, a boss every five crossroads and, with some luck, a caramel stray dog that barks before each attack.
 
-### Local 1 vs 1
+The road starts on asphalt, turns to dirt and scrub, and ends in hell. The goal is twenty crossroads, and whoever gets there can keep walking. The first defeat ends the walk, and only your record is saved.
 
-2 players, same screen · 5, 7 or 10 goals · Powers on or off
+### Local 1v1
 
-Each player on their own device: a controller, or the keyboard with the mouse. Both pick character, arena, goals and powers. Three characters come unlocked, and finishing the story opens the other five. Online multiplayer through Steam is planned, with no date.
+2 players, same screen · 4 arenas · 5, 7 or 10 goals · Powers on or off
+
+Each player on their own device: a controller, or the keyboard with the mouse. Both pick character, arena, goals and powers: player 1 is green, and player 2 is blue. Three characters come unlocked, and finishing the story opens the other five. Online multiplayer through Steam is planned, with no date.
 
 ## Powers and attacks
 
-The steel box shows up at a spot no player covers. Slide a rod until it touches the box and you take what's inside, to use whenever you want. Whoever is losing draws attacks more often.
+The steel box shows up at a spot no player covers. Slide a rod until it touches the box and you take what's inside, to use whenever you want. Powers help whoever uses them, attacks hamper the other side, and whoever is losing draws attacks more often. The first time, each one arrives with a sign like these, shown here in the Portuguese version.
 
-- GIVE IT BACK! (DEVOLVE!) A bony hand takes the ball and hands it to your midfield player.
+- GIVE IT BACK! (DEVOLVE!) A bony hand rises from the felt, takes the ball and sets it down at your midfield player's foot.
 - MINE! (É MINHA!) The rival's rod nearest the ball is yours for six seconds.
-- FREEZE! (CONGELA!) Ice from the cooler locks one of the rival's rods for four seconds.
-- SHUTOUT! (FECHA O GOL!) A sip for the saint puts a ghost bar across your goal.
-- BOGEYMAN! (HOMEM DO SACO!) A sack rises from the table and takes a rival player for fifteen seconds.
-- PROTECTED! (PROTEGIDO!) The charm stands guard and blocks the next attack.
-- LOCKED! (TRAVA!) One of the rival's rods stops sliding.
-- RUST! (ENFERRUJA!) Two of the rival's rods turn slow.
-- HEAVY! (CHUMBO!) The rival's kick comes out weak.
-- FIREBALL! (FOGO NA BOLA!) The ball catches fire and nobody can hold it.
-- BACKWARDS! (AO CONTRÁRIO!) The rival's rods go the wrong way.
+- FREEZE! (CONGELA!) Ice from the cooler locks the rival's rod nearest the ball for four seconds: it neither slides nor kicks.
+- SHUTOUT! (FECHA O GOL!) A sip for the saint puts a ghost bar across your goal, until the first ball hits it or for twelve seconds.
+- BOGEYMAN! (HOMEM DO SACO!) A sack rises from the table and takes a rival player for fifteen seconds, never the goalkeeper. A goal brings the player back.
+- PROTECTED! (PROTEGIDO!) The charm stands guard and blocks the next attack before it lands.
+- LOCKED! (TRAVA!) One of the rival's rods stops sliding for six seconds.
+- RUST! (ENFERRUJA!) Two of the rival's rods turn slow for six seconds.
+- HEAVY! (CHUMBO!) The rival's kick comes out weak for six seconds.
+- FIREBALL! (FOGO NA BOLA!) The ball catches fire, and for six seconds nobody can hold it.
+- BACKWARDS! (AO CONTRÁRIO!) For four seconds, the rival's rods go the wrong way.
+
+And the devil has powers of his own, and he won't hesitate to use them. In the tournament and in the Endless Crossroads, some boxes spawn dressed as the devil and carry far stronger effects. In the rarest, MOUTH!, the rival's goal turns into a toothed mouth, much wider than before.
 
 ## How it started
 
@@ -253,7 +271,7 @@ ROD HAND started in August 2026 as a foosball prototype: one table, the ball phy
 ## For press and creators
 
 - Free to use: The screenshots, clips, logo, key art and texts are free to use in articles, reviews, videos, streams and other coverage of ROD HAND. They just can't be sold, used in another product or altered in a way that misrepresents the game.
-- Trailer, clips and build: The trailer has no public link yet. To get the trailer, gameplay clips or a build, write to joaoanisiomn@gmail.com.
+- Trailer, clips and build: The trailer runs 4:22, narrated in English, and has no public link yet. To get the trailer, gameplay clips or a build, write to joaoanisiomn@gmail.com.
 - How to credit: Name of the game: ROD HAND. Image credit: CaduceusJ / ACTSAN Games.
 - Content warnings: Blood, wounded bodies, alcohol and smoking. The hell and small-hours screenshots are the strongest.
 - The ending: If you played a build, please leave the end of the story out of your article or video until release. It belongs to the players.

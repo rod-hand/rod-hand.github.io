@@ -5,21 +5,20 @@
   const guarda = (onde, k, v) => { try { return v === undefined ? onde.getItem(k) : onde.setItem(k, v); } catch { return null; } };
 
   // Aberto com duplo clique, "../" mostraria a pasta em vez da página.
-  if (location.protocol === 'file:') $$('a[data-pagina]').forEach(a => a.setAttribute('href', a.getAttribute('href') + 'index.html'));
+  if (location.protocol === 'file:') $$('a[data-pagina]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/#|$/, 'index.html$&')));
 
   // ---------------------------------------------------------------- idioma
   $$('a[data-idioma]').forEach(a => a.addEventListener('click', () => {
     guarda(localStorage, 'rodhand-presskit-idioma', a.dataset.idioma);
-    a.hash = location.hash;
+    if (a.dataset.ancora === undefined) a.hash = location.hash;
   }));
 
-  // ---------------------------------------------------------------- capa: a luz falha e as correntes aparecem
+  // ---------------------------------------------------------------- capa: a luz falha, e só os olhos continuam acesos
   const capa = $('.capa');
-  if (parado || guarda(sessionStorage, 'rodhand-capa')) capa.classList.add('pronta');
-  else Promise.all($$('.capa-arte img').map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => {
+  if (!parado && !guarda(sessionStorage, 'rodhand-capa')) Promise.all($$('img', capa).map(i => i.decode().catch(() => {}))).then(() => {
     capa.classList.add('abre');
     guarda(sessionStorage, 'rodhand-capa', '1');
-    setTimeout(() => { capa.classList.add('pronta'); capa.classList.remove('abre'); }, 2100);
+    setTimeout(() => capa.classList.remove('abre'), 4000);
   });
 
   // ---------------------------------------------------------------- barra: o boneco corre na haste até a seção
@@ -77,9 +76,8 @@
   $$('.clipe').forEach(c => {
     const v = $('video', c), b = $('.tocar', c), diz = () => {
       c.classList.toggle('toca', !v.paused);
-      b.setAttribute('aria-label', `${v.paused ? T.tocar : T.pausar}: ${v.getAttribute('aria-label')}`);
+      b.setAttribute('aria-label', `${v.paused ? T.tocar : T.pausar}: ${b.dataset.nome}`);
     };
-    v.controls = false;
     v.quieto = poupa;
     v.addEventListener('play', diz);
     v.addEventListener('pause', diz);

@@ -19,12 +19,31 @@ Não edite `index.html`, `en/index.html` nem os textos gerados à mão: a próxi
 | Pôr o link do trailer | `LINK_TRAILER`, no começo do `conteudo.py` |
 | Pôr a página da Steam | `LINK_STEAM`, logo abaixo |
 | Trocar a data de atualização | `ATUALIZADO` e `ATUALIZADO_ISO`; conte a mudança em `NOVIDADES` |
-| Trocar ou pôr uma captura | Ponha o arquivo em `01_screenshots/` ou `01_screenshots/more/` e a legenda em `CAPTURAS` ou `MAIS_CAPTURAS` |
+| Trocar ou pôr capturas, logo ou key arts | `trazer_imagens.py`, abaixo |
 | Pôr clipes e GIFs do jogo | `cortar_clipes.py`, abaixo |
-| Trocar a logo ou a key art | Troque o original e rode `gerar_artes.py`; os originais estão listados no começo dele |
-| Refazer a key art animada | `animar_key_art.py` |
+| Refazer as key arts animadas | `animar_key_art.py` |
 
 O site publica o que estiver na `main`.
+
+## Capturas, logo e key arts
+
+As imagens prontas ficam no acervo do jogo, com nomes curtos e numerados. Este comando traz todas para cá, já com os nomes do kit:
+
+```bash
+python ferramentas/trazer_imagens.py "C:\pasta\do\acervo"
+```
+
+Imagem nova precisa de uma linha no `conteudo.py`, com o número dela: `CAPTURAS` (nome, legenda e descrição) ou `ARTES`. As capturas da página são as de `PRINCIPAIS`; as outras ficam em `GRUPOS`, por assunto. Enquanto a linha não existir, o comando avisa e deixa a imagem de fora.
+
+Se a logo ou a capa mudou, refaça o que sai delas (versão preta, SVG, ícones, faixa, versões leves em JPG, cápsula pequena, paleta e a imagem que aparece quando alguém compartilha o link) e gere a página:
+
+```bash
+python ferramentas/gerar_artes.py
+```
+
+```bash
+python ferramentas/gerar_site.py
+```
 
 ## Clipes e GIFs
 

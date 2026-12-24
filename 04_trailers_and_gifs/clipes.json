@@ -128,13 +128,13 @@
   "id": "key_art",
   "tipo": "arte",
   "legenda": [
-   "Key art animada",
-   "Animated key art"
+   "A luz falha, e só os olhos continuam acesos",
+   "The light fails, and only the eyes stay lit"
   ],
   "data": "",
   "largura": 1920,
   "altura": 1080,
-  "segundos": 7.2,
+  "segundos": 8.0,
   "som": false,
   "arquivos": [
    [
@@ -150,7 +150,32 @@
    [
     "Com a logo",
     "With logo",
-    "rod_hand_key_art_animated_1280x720.gif"
+    "rod_hand_key_art_animated_960x540.gif"
+   ]
+  ]
+ },
+ {
+  "id": "key_arts_sequence",
+  "tipo": "arte",
+  "legenda": [
+   "As key arts em sequência",
+   "The key arts in sequence"
+  ],
+  "data": "",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 16.8,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_key_arts_sequence_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_key_arts_sequence_960x540.gif"
    ]
   ]
  },
@@ -158,13 +183,13 @@
   "id": "key_art_vertical",
   "tipo": "arte",
   "legenda": [
-   "Key art animada, em pé",
-   "Animated key art, vertical"
+   "Em pé, para Shorts, Reels e TikTok",
+   "Vertical, for Shorts, Reels and TikTok"
   ],
   "data": "",
   "largura": 1080,
   "altura": 1920,
-  "segundos": 7.2,
+  "segundos": 5.4,
   "som": false,
   "arquivos": [
    [

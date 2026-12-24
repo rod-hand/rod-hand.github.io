@@ -32,6 +32,12 @@ FOTO, LOGO, ARTE, CLIPE = "01_screenshots", "02_logos_and_branding", "03_key_art
 GITHUB = "https://github.com/rod-hand/rod-hand.github.io"
 PDFS = ("ROD_HAND_press_kit.pdf", "ROD_HAND_press_kit_EN.pdf")
 REGISTRO = AQUI / "gerado.json"
+PASTA_FOTO = ("pt_br", "en")
+LARGA = f"{ARTE}/steam_capsules/rod_hand_library_hero_3840x1240.png"
+OLHOS = (1786, 414, 1920, 472)  # onde ficam os olhos nessa arte: no topo da página, são o que não apaga
+CELULAR = (960, 0, 1536, 1240)  # o pedaço dela que aparece no celular
+DESCREVE_CAPA = ("Um homem de chapéu, com o rosto na sombra e os olhos acesos, do outro lado de uma mesa de pebolim, e a logo do ROD HAND",
+                 "A man in a hat, his face in shadow and his eyes lit, across a foosball table, with the ROD HAND logo")
 
 
 # ================================================================ medidas e formatos
@@ -73,8 +79,9 @@ PREVIAS = {}  # caminho em web/ -> (original, função que prepara a imagem, qua
 def previa(arq, larg, pasta, q=76, corta=None):
     """Registra uma prévia e devolve o caminho dela, relativo à raiz."""
     w = min(larg, corta[2] if corta else dims(arq)[0])
-    nome = f"web/{pasta}/{Path(arq).stem}_{w}.webp"
-    PREVIAS[nome] = (arq, w, corta, q)
+    nome = f"web/{pasta}/{Path(arq).stem}{'_crop' if corta and pasta == 'capa' else ''}_{w}.webp"
+    if PREVIAS.setdefault(nome, (arq, w, corta, q))[:3] != (arq, w, corta):
+        sys.exit(f"duas prévias diferentes com o mesmo nome: {nome}")
     return nome
 
 
@@ -108,6 +115,13 @@ def faz_previas():
     print(f"prévias: {feitas} novas, {len(sobra)} velhas apagadas, {total / 1e6:.1f} MB em web/")
 
 
+def sem_margem(arq):
+    """O retângulo que o desenho ocupa dentro do arquivo: x, y, largura, altura."""
+    with Image.open(RAIZ / arq) as im:
+        x0, y0, x1, y1 = im.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    return x0, y0, x1 - x0, y1 - y0
+
+
 # ================================================================ clipes e pacotes
 def clipes():
     """Os clipes de clipes.json que têm todos os arquivos no lugar: primeiro os do jogo, depois as artes animadas."""
@@ -123,16 +137,20 @@ def clipes():
     return sorted(bons, key=lambda c: c["tipo"] != "jogo")
 
 
-def pacotes():
-    """O que entra em cada ZIP: {nome do pacote: [(arquivo, nome dentro do ZIP)]}."""
+def captura(n, L):
+    return f"{FOTO}/{PASTA_FOTO[L]}/{C.nome_captura(n, L)}"
+
+
+def pacotes(L):
+    """O que entra em cada ZIP da página: {nome do pacote: [(arquivo, nome dentro do ZIP)]}. As capturas vão no idioma dela."""
     def pasta(p):
         return [(a.relative_to(RAIZ).as_posix(),) * 2 for a in sorted((RAIZ / p).rglob("*")) if a.is_file() and a.suffix not in (".md", ".json")]
-    capturas = [(f"{FOTO}/{a}",) * 2 for a, _, _ in C.CAPTURAS]
+    todas = [(captura(n, L),) * 2 for n in C.CAPTURAS]
     videos = [(f"{CLIPE}/{a}",) * 2 for c in clipes() for *_, a in c["arquivos"]]
     return {
-        "press_kit": [("LICENSE", "LICENSE.txt"), ("presskit_copy.md", "rod_hand_texts.txt")] + [(p, p) for p in PDFS]
-                     + capturas + pasta(f"{FOTO}/more") + pasta(LOGO) + pasta(ARTE) + videos,
-        "screenshots": capturas, "logos": pasta(LOGO), "key_art": pasta(ARTE), "clips": videos,
+        "press_kit": [("LICENSE", "LICENSE.txt"), ("presskit_copy.md", "rod_hand_texts.txt"), (PDFS[L],) * 2] + todas + pasta(LOGO) + pasta(ARTE) + videos,
+        "screenshots": [(captura(n, L),) * 2 for n in C.PRINCIPAIS], "all_screenshots": todas,
+        "logos": pasta(LOGO), "key_art": pasta(ARTE), "clips": videos,
     }
 
 
@@ -151,12 +169,7 @@ class Pagina:
     def __init__(self, L):
         self.L = L
         self.base = "" if L == 0 else "../"
-        self.legendas = {a: leg for a, leg, _ in C.CAPTURAS}
-        self.alts = {a: alt for a, _, alt in C.CAPTURAS}
-        for _, fotos in C.MAIS_CAPTURAS:
-            self.legendas.update(dict(fotos))
-        self.onde = {a: f"{FOTO}/{a}" for a, _, _ in C.CAPTURAS}
-        self.onde.update({a: f"{FOTO}/more/{a}" for _, fotos in C.MAIS_CAPTURAS for a, _ in fotos})
+        self.pacotes = pacotes(L)
 
     def t(self, par):
         return par[self.L]
@@ -169,34 +182,38 @@ class Pagina:
         return f"{Path(arq).suffix[1:].upper()}, {w}x{h}, {tamanho(arq, self.L)}"
 
     # ---- fotos
-    def foto(self, arq, sizes, baixar=True, larguras=(640, 1280)):
-        cam = self.onde[arq]
+    def foto(self, n, sizes, legenda=True, baixar=True, larguras=(640, 1280)):
+        cam = captura(n, self.L)
         w, h = dims(cam)
-        leg = self.t(self.legendas[arq])
-        alt = self.t(self.alts[arq]) if arq in self.alts else leg
-        nomes = list(dict.fromkeys(previa(cam, x, "capturas") for x in larguras))
-        grande = previa(cam, 1920, "capturas", 80) if w > 1280 else nomes[-1]
+        leg, alt = (self.t(par) for par in C.CAPTURAS[n][1:])
+        nomes = [previa(cam, x, "capturas") for x in larguras]
+        grande = previa(cam, 1920, "capturas", 72)
         conj = ", ".join(f"{self.u(n)} {n.rsplit('_', 1)[1][:-5]}w" for n in nomes)
-        cap = (f'<figcaption>{e(leg)}<a class="baixar" href="{self.u(cam)}" download>{self.t(("Baixar", "Download"))} {self.dados(cam)}</a></figcaption>'
-               if baixar else "")
+        link = f'<a class="baixar" href="{self.u(cam)}" download>{self.t(("Baixar", "Download"))} {self.dados(cam)}</a>' if baixar else ""
+        cap = f"<figcaption>{e(leg)}{link}</figcaption>" if legenda else ""
         return (f'<figure class="foto"><a class="ver" href="{self.u(cam)}" data-visor="{self.u(grande)}" data-legenda="{e(leg)}" '
                 f'data-dados="{self.dados(cam)}"><img src="{self.u(nomes[0])}" srcset="{conj}" sizes="{sizes}" width="{w}" '
                 f'height="{h}" loading="lazy" decoding="async" alt="{e(alt)}"></a>{cap}</figure>')
 
     # ---- artes
-    def arte(self, arq, titulo, links, classe="", sizes=ocupa(90, 33, 435), larg=(640, 1280), pasta="arte", estilo=""):
+    def arte(self, arq, titulo, links, classe="", sizes=ocupa(90, 33, 435), larg=(640, 1280), pasta="arte", estilo="", alt=None):
         w, h = dims(arq)
         nomes = list(dict.fromkeys(previa(arq, x, pasta, 78) for x in larg))
         conj = ", ".join(f"{self.u(n)} {n.rsplit('_', 1)[1][:-5]}w" for n in nomes)
         tit = self.t(titulo)
         return (f'<figure class="arte {classe}"{estilo}><a class="ver" href="{self.u(arq)}" data-visor="{self.u(nomes[-1])}" '
                 f'data-legenda="{e(tit)}" data-dados="{self.dados(arq)}"><img src="{self.u(nomes[0])}" srcset="{conj}" '
-                f'sizes="{sizes}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(tit)}"></a>'
+                f'sizes="{sizes}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(self.t(alt) if alt else tit)}"></a>'
                 f'<figcaption><b>{e(tit)}</b>{self.links(links)}</figcaption></figure>')
 
     def links(self, links):
+        """Cada link é (rótulo, arquivo) e mostra as medidas; um arquivo sozinho mostra só o formato e o peso."""
         itens = []
-        for rotulo, arq in links:
+        for link in links:
+            if isinstance(link, str):
+                itens.append(f'<a href="{self.u(link)}" download>{Path(link).suffix[1:].upper()}, {tamanho(link, self.L)}</a>')
+                continue
+            rotulo, arq = link
             r = self.t(rotulo) if rotulo else ""
             if arq.endswith(".svg"):
                 info = "SVG"
@@ -208,8 +225,9 @@ class Pagina:
         return f'<span class="links">{"".join(itens)}</span>'
 
     def marca(self, arq, titulo, links, chao="", larga=False, larg=900, alt=None):
-        w, h = dims(arq)
-        n = previa(arq, larg, "logo", 88)
+        corte = sem_margem(arq)
+        w, h = corte[2:]
+        n = previa(arq, larg, "logo", 88, corte)
         tit = self.t(titulo)
         return (f'<figure class="marca{" larga" if larga else ""}"><div class="chao {chao}"><img src="{self.u(n)}" width="{w}" height="{h}" '
                 f'loading="lazy" decoding="async" alt="{e(self.t(alt) if alt else tit)}"></div><figcaption><b class="nome-arte">{e(tit)}</b>'
@@ -217,9 +235,10 @@ class Pagina:
 
     def zip(self, nome, rotulo, cheio=False):
         """Com JavaScript, o navegador junta os arquivos; sem ele, o link leva ao ZIP ou à pasta no GitHub."""
-        arqs = PACOTES[nome]
+        arqs = self.pacotes[nome]
         total = peso(sum((RAIZ / a).stat().st_size for a, _ in arqs if (RAIZ / a).exists()), self.L)
-        plano_b = {"press_kit": f"{GITHUB}/archive/refs/heads/main.zip", "screenshots": f"{GITHUB}/tree/main/{FOTO}", "logos": f"{GITHUB}/tree/main/{LOGO}",
+        plano_b = {"press_kit": f"{GITHUB}/archive/refs/heads/main.zip", "screenshots": f"{GITHUB}/tree/main/{FOTO}/{PASTA_FOTO[self.L]}",
+                   "all_screenshots": f"{GITHUB}/tree/main/{FOTO}/{PASTA_FOTO[self.L]}", "logos": f"{GITHUB}/tree/main/{LOGO}",
                    "key_art": f"{GITHUB}/tree/main/{ARTE}", "clips": f"{GITHUB}/tree/main/{CLIPE}"}[nome]
         return (f'<a class="botao{" cheio" if cheio else ""}" href="{plano_b}" data-zip="{nome}"><span>{e(self.t(rotulo))}</span> '
                 f"<small>ZIP, {total}</small></a>")
@@ -230,6 +249,8 @@ class Pagina:
         if c["tipo"] == "jogo":
             ano, mes = c["data"].split("-")
             nota = tuple(n.format(mes=C.MESES[i][int(mes) - 1] + (" de ", " ")[i] + ano) for i, n in enumerate(C.NOTA_JOGO))
+            if not c["som"]:
+                nota = tuple(a + b for a, b in zip(nota, C.NOTA_MUDO))
         w, h, leg = c["largura"], c["altura"], self.t(c["legenda"])
         itens = []
         for pt, en, a in c["arquivos"]:
@@ -237,9 +258,13 @@ class Pagina:
             info = f'{Path(a).suffix[1:].upper()} {med[1] if med else ""}, {tamanho(f"{CLIPE}/{a}", self.L)}'
             rot = self.t((pt, en))
             itens.append(f'<a href="{self.u(f"{CLIPE}/{a}")}" download>{e(f"{rot}: {info}" if rot else info)}</a>')
-        return (f'<figure class="clipe{" maior" if maior else ""}" style="--r:{w / h:.3f}"><div class="tela"><video src="{self.u("web/clipes/" + c["id"] + ".mp4")}" poster="{self.u("web/clipes/" + c["id"] + ".webp")}" '
-                f'width="{w}" height="{h}" muted loop playsinline controls preload="none" aria-label="{e(leg)}"></video>'
-                f'<button class="tocar" type="button" aria-label="{e(self.t(("Tocar", "Play")))}: {e(leg)}"></button></div>'
+        video, quadro = (self.u(f"web/clipes/{c['id']}.{x}") for x in ("mp4", "webp"))
+        atributos = f'src="{video}" width="{w}" height="{h}" muted loop playsinline preload="none"'
+        # o quadro parado é uma imagem à parte: o poster do vídeo o navegador baixaria já na abertura. Sem JavaScript, vale o de <noscript>.
+        return (f'<figure class="clipe{" maior" if maior else ""}" style="--r:{w / h:.3f}"><div class="tela">'
+                f'<img src="{quadro}" width="{w}" height="{h}" loading="lazy" decoding="async" alt=""><video {atributos}></video>'
+                f'<noscript><video {atributos} poster="{quadro}" controls aria-label="{e(leg)}"></video></noscript>'
+                f'<button class="tocar" type="button" data-nome="{e(leg)}" aria-label="{e(self.t(("Tocar", "Play")))}: {e(leg)}"></button></div>'
                 f'<figcaption><b>{e(leg)}</b><small>{e(self.t(nota))}</small><span class="links">{"".join(itens)}</span></figcaption></figure>')
 
     def copia(self, alvo, quem):
@@ -287,15 +312,19 @@ def monta(L):
         "key art, logo e contato.",
         "ROD HAND press kit, first-person psychological horror on a foosball table: fact sheet, texts, full-size screenshots, "
         "key art, logo and contact."))
-    correntes = f"{ARTE}/rod_hand_key_art_no_logo_3840x2160.png"
-    limpa = f"{ARTE}/rod_hand_key_art_no_chains_no_logo_3840x2160.png"
-    capa = [previa(correntes, w, "capa", 72) for w in (1280, 1920, 2880)]
-    capa0 = [previa(limpa, w, "capa", 70) for w in (1280, 1920, 2880)]
+    capa = [previa(LARGA, w, "capa", 74) for w in (1280, 1920, 2880, 3840)]
+    capa_cel = [previa(LARGA, w, "capa", 74, CELULAR) for w in (800, 1536)]
     conj = lambda ns: ", ".join(f"{u(n)} {n.rsplit('_', 1)[1][:-5]}w" for n in ns)
-    tam_capa = "(max-width:760px) 157vw, 100vw"  # no celular a arte é recortada: aparece 1,57 vez mais larga que a tela
-    logo_capa = [previa(f"{LOGO}/rod_hand_logo_stacked.png", w, "logo", 86) for w in (600, 900, 1200)]
-    logo_barra = previa(f"{LOGO}/rod_hand_logo_horizontal_white.png", 360, "logo", 90)
-    icone = f"{LOGO}/rod_hand_icon_32.png"
+    tam_capa = "max(100vw, 127vh)"  # em tela alta, a arte passa da largura e as pontas ficam de fora
+    empilhada, branca = f"{LOGO}/rod_hand_logo_stacked.png", f"{LOGO}/rod_hand_logo_horizontal_white.png"
+    corte_e, corte_b = sem_margem(empilhada), sem_margem(branca)
+    logo_capa = [previa(empilhada, w, "logo", 88, corte_e) for w in (600, 900, 1200)]
+    logo_barra = previa(branca, 360, "logo", 88, corte_b)
+    # a mesma imagem duas vezes: a de cima, recortada nos olhos, continua acesa quando a luz falha
+    recorte = lambda x, y, w, h: "inset(" + " ".join(f"{100 * v:.2f}%" for v in (
+        (OLHOS[1] - y) / h, 1 - (OLHOS[2] - x) / w, 1 - (OLHOS[3] - y) / h, (OLHOS[0] - x) / w)) + ")"
+    cena = lambda classe, extra="": (f'<picture><source media="(max-width:760px)" srcset="{conj(capa_cel)}" sizes="100vw">'
+                                     f'<img class="{classe}" src="{u(capa[1])}" srcset="{conj(capa)}" sizes="{tam_capa}" width="3840" height="1240" alt=""{extra}></picture>')
     trailer = C.COM_TRAILER if C.LINK_TRAILER else C.SEM_TRAILER
     trailer_txt = t(trailer).replace("{link}", C.LINK_TRAILER)
 
@@ -313,8 +342,9 @@ def monta(L):
     falas = {"idioma": ("pt", "en")[L], "raiz": P.base, "copiado": t(("Copiado", "Copied")), "falhou": t(("Não copiou", "Copy failed")),
              "tocar": t(("Tocar", "Play")), "pausar": t(("Pausar", "Pause")), "juntando": t(("Juntando os arquivos", "Gathering the files")),
              "pronto": t(("Pronto, confira os downloads", "Done, check your downloads"))}
-    zips = {n: [[a, x] if a != x else a for a, x in arqs] for n, arqs in PACOTES.items() if n == "press_kit"}
-    zips["screenshots"], zips["logos"], zips["key_art"], zips["clips"] = (f"{FOTO}/rod_hand_screenshot_", LOGO + "/", ARTE + "/", CLIPE + "/")
+    # o ZIP inteiro vai escrito por extenso; os outros são uma pasta dele, ou uma lista curta
+    zips = {n: [[a, x] if a != x else a for a, x in P.pacotes[n]] for n in ("press_kit", "screenshots")}
+    zips.update(all_screenshots=f"{FOTO}/", logos=LOGO + "/", key_art=ARTE + "/", clips=CLIPE + "/")
     tem_clipes, id_trailer = clipes(), youtube(C.LINK_TRAILER)
 
     # No endereço principal vale a escolha guardada; ?lang= continua funcionando nos dois.
@@ -352,12 +382,15 @@ def monta(L):
 <meta property="og:image" content="{C.SITE}web/rod_hand_og_1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(t(('Um homem de chapéu, com o rosto na sombra, na cabeceira de uma mesa de pebolim, e a logo do ROD HAND', 'A man in a hat, his face in shadow, at the head of a foosball table, with the ROD HAND logo')))}">
+<meta property="og:image:alt" content="{e(t(DESCREVE_CAPA))}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="{u(icone)}">
-<link rel="icon" type="image/png" sizes="256x256" href="{u(LOGO + '/rod_hand_icon_256.png')}">
-<link rel="apple-touch-icon" href="{u(LOGO + '/rod_hand_avatar_1024.png')}">
-<link rel="preload" as="image" fetchpriority="high" href="{u(capa0[1])}" imagesrcset="{conj(capa0)}" imagesizes="{tam_capa}">
+<meta name="twitter:image" content="{C.SITE}web/rod_hand_og_1200x630.jpg">
+<meta name="twitter:image:alt" content="{e(t(DESCREVE_CAPA))}">
+<link rel="icon" type="image/png" sizes="32x32" href="{u(LOGO + '/rod_hand_icon_black_32.png')}">
+<link rel="icon" type="image/png" sizes="512x512" href="{u(LOGO + '/rod_hand_icon_black_512.png')}">
+<link rel="apple-touch-icon" href="{u(LOGO + '/rod_hand_icon_black_512.png')}">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:760px)" href="{u(capa_cel[0])}" imagesrcset="{conj(capa_cel)}" imagesizes="100vw">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:760.1px)" href="{u(capa[1])}" imagesrcset="{conj(capa)}" imagesizes="{tam_capa}">
 <style>
 {css_fontes()}
 {enxuga((AQUI / 'estilo.css').read_text(encoding='utf-8'))}
@@ -372,7 +405,7 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
 <a data-pagina data-idioma="{('en', 'pt')[L]}" href="{('en/', '../')[L]}">{('Read it in English', 'Ler em português')[L]}</a></div></aside>
 <header class="topo">
 <div class="topo-linha">
-<a class="topo-logo" href="#topo"><img src="{u(logo_barra)}" width="360" height="100" alt="ROD HAND, {t(('voltar ao topo', 'back to top'))}"></a>
+<a class="topo-logo" href="#topo"><img src="{u(logo_barra)}" width="{corte_b[2]}" height="{corte_b[3]}" alt="ROD HAND, {t(('voltar ao topo', 'back to top'))}"></a>
 <div class="topo-fim">
 <div class="idiomas" role="group" aria-label="{t(('Idioma', 'Language'))}">""")
     for i, sigla, nome, alvo in ((0, "PT", "Português", "../"), (1, "EN", "English", "en/")):
@@ -389,11 +422,11 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
 </header>
 <main>
 <section class="capa" id="topo">
-<div class="capa-arte" aria-hidden="true">
-<img class="capa-limpa" src="{u(capa0[1])}" srcset="{conj(capa0)}" sizes="{tam_capa}" width="1920" height="1080" alt="" fetchpriority="high">
-<img class="capa-correntes" src="{u(capa[1])}" srcset="{conj(capa)}" sizes="{tam_capa}" width="1920" height="1080" alt="">
-</div>
-<h1 class="capa-logo"><img src="{u(logo_capa[1])}" srcset="{conj(logo_capa)}" sizes="(max-width:760px) 74vw, 37vw" width="2272" height="1451" alt="ROD HAND"><span class="oculto"> {t(('press kit', 'press kit'))}</span></h1>
+<div class="capa-arte" aria-hidden="true" style="--olhos:{recorte(0, 0, *dims(LARGA))};--olhos-cel:{recorte(*CELULAR)}"><div class="capa-cena">
+{cena('capa-luz', ' fetchpriority="high"')}
+{cena('capa-olhos')}
+</div></div>
+<h1 class="capa-logo"><img src="{u(logo_capa[1])}" srcset="{conj(logo_capa)}" sizes="(max-width:760px) 74vw, 28vw" width="{corte_e[2]}" height="{corte_e[3]}" alt="ROD HAND"><span class="oculto"> press kit</span></h1>
 <div class="capa-texto"><div class="lar">
 <p class="frase">{quebra(t(C.FRASE))}</p>
 <div class="capa-acoes">
@@ -444,19 +477,20 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
     a("</ul></div></section>")
 
     # ---------------------------------------------------------------- capturas
-    n_mais = sum(len(f) for _, f in C.MAIS_CAPTURAS)
+    n_mais = sum(len(f) for _, f in C.GRUPOS)
+    outra_pagina = f'<a data-pagina data-idioma="{("en", "pt")[L]}" data-ancora href="{("en/", "../")[L]}#imagens">'
+    outro_idioma = re.sub(r"<a [^>]*>", outra_pagina, md(t(C.OUTRO_IDIOMA)))
     a(f"""<section class="bloco" id="imagens"><div class="lar">
-<div class="titulo"><h2>{t(('Capturas', 'Screenshots'))}</h2>{P.zip('screenshots', (f'Baixar estas {len(C.CAPTURAS)}', f'Download these {len(C.CAPTURAS)}'))}</div>
-<p class="intro">{e(t(C.SOBRE_CAPTURAS))}</p>
+<div class="titulo"><h2>{t(('Capturas', 'Screenshots'))}</h2><div class="botoes">{P.zip('screenshots', (f'Baixar estas {len(C.PRINCIPAIS)}', f'Download these {len(C.PRINCIPAIS)}'))}{P.zip('all_screenshots', (f'Baixar todas as {len(C.CAPTURAS)}', f'Download all {len(C.CAPTURAS)}'))}</div></div>
+<p class="intro">{e(t(C.SOBRE_CAPTURAS))} {outro_idioma}</p>
 <div class="grade" data-serie>""")
-    for i, (arq, _, _) in enumerate(C.CAPTURAS):
-        larga = i % 5 < 2
-        a(P.foto(arq, ocupa(90, 46, 608) if larga else ocupa(90, 33, 435)))
+    for i, n in enumerate(C.PRINCIPAIS):
+        a(P.foto(n, ocupa(90, 46, 608) if i % 5 < 2 else ocupa(90, 33, 435)))
     a(f"""</div>
 <div class="mais"><h3>{t((f'Mais {n_mais} capturas, por assunto', f'{n_mais} more, by subject'))}</h3>""")
-    for nome, fotos in C.MAIS_CAPTURAS:
+    for nome, fotos in C.GRUPOS:
         a(f'<details><summary>{e(t(nome))} <span>{len(fotos)} {t(("capturas", "screenshots"))}</span></summary><div class="grade-4" data-serie>')
-        a("".join(P.foto(arq, ocupa(44, 30, 295)) for arq, _ in fotos))
+        a("".join(P.foto(n, ocupa(44, 30, 295)) for n in fotos))
         a("</div></details>")
     a("</div></div></section>")
 
@@ -481,55 +515,59 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
     a("</div></section>")
 
     # ---------------------------------------------------------------- key art e logo
-    K, B, S, M = f"{ARTE}/rod_hand_key_art", f"{ARTE}/rod_hand_banner", f"{ARTE}/steam_capsules/rod_hand_capsule", f"{ARTE}/thumbnails/rod_hand_thumbnail"
+    K, S, R = f"{ARTE}/rod_hand_key_art", f"{ARTE}/steam_capsules/rod_hand_capsule", f"{ARTE}/social/rod_hand"
     com, sem = ("Com a logo", "With logo"), ("Sem a logo", "No logo")
+    da_arte = lambda n, tam="1920x1080": f"{ARTE}/{C.nome_arte(n, tam)}"
     a(f"""<section class="bloco" id="marca"><div class="lar">
 <div class="titulo"><h2>{t(('Key art e logo', 'Key art &amp; logo'))}</h2>{P.zip('key_art', ('Baixar as artes', 'Download the art'))}</div>
 <p class="intro">{e(t(C.SOBRE_KEYART))}</p>
 <div class="artes" data-serie>""")
-    a(P.arte(f"{K}_3840x2160.png", ("Key art principal", "Main key art"),
-             [(com, f"{K}_3840x2160.png"), (com, f"{K}_1920x1080.png"), (sem, f"{K}_no_logo_3840x2160.png"), (sem, f"{K}_no_logo_1920x1080.png")],
-             "principal", ocupa(93, 60, 781, 980), (960, 1920)))
-    a(P.arte(f"{K}_vertical_1080x1920.png", ("Vertical, para Shorts, Reels e TikTok", "Vertical, for Shorts, Reels and TikTok"),
-             [(com, f"{K}_vertical_1080x1920.png"), (sem, f"{K}_vertical_no_logo_1080x1920.png")], "em-pe", larg=(640, 1080)))
-    a(P.arte(f"{K}_no_chains_no_logo_3840x2160.png", ("Sem as correntes", "Without the chains"),
-             [(sem, f"{K}_no_chains_no_logo_3840x2160.png"), (sem, f"{K}_no_chains_no_logo_1920x1080.png")]))
-    a(P.arte(f"{K}_front_2560x1440.png", ("De frente", "Front view"),
-             [(com, f"{K}_front_2560x1440.png"), (sem, f"{K}_front_no_logo_2560x1440.png")]))
+    jpg = lambda arq: f"{ARTE}/thumbnails/{Path(arq).stem}.jpg"
+    a(P.arte(da_arte(1), C.ARTES[1][1],
+             [(com, da_arte(1)), (sem, f"{K}_no_logo_1920x1080.png"), (C.ARTES[2][1], da_arte(2)), (("Em JPG", "As JPG"), jpg(da_arte(1)))],
+             "principal", ocupa(93, 60, 775, 980), (960, 1920), alt=C.ARTES[1][2]))
+    a(P.arte(da_arte(4, "1080x1920"), ("Em pé, para capa e stories", "Vertical, for covers and stories"),
+             [(None, da_arte(4, "1080x1920")), (None, da_arte(4, "1080x1350"))], "em-pe", ocupa(93, 34, 440, 980), larg=(640, 1080), alt=C.ARTES[4][2]))
+    a(P.arte(f"{ARTE}/rod_hand_banner_1920x620.png", ("Panorâmica, para topo de site", "Wide, for site headers"),
+             [(com, f"{ARTE}/rod_hand_banner_1920x620.png"), (sem, LARGA), (C.ARTES[3][1], f"{ARTE}/steam_capsules/alternate/rod_hand_alternate_library_hero_3840x1240.png")], "faixa", ocupa(93, 60, 775, 980), (960, 1920), alt=C.ARTES[1][2]))
     a("</div>")
-    a(f'<div class="sub"><h3>{t(("Banners", "Banners"))}</h3></div><div class="fila" data-serie>')
-    for arq, nome, links in (
-            (f"{B}_1920x622.png", ("Key art", "Key art"), [(com, f"{B}_1920x622.png"), (sem, f"{B}_no_logo_3840x1240.png")]),
-            (f"{B}_bar_1920x620.png", ("O bar", "The bar"), [(sem, f"{B}_bar_1920x620.png")]),
-            (f"{B}_people_on_the_rods_1920x620.png", ("Gente nas hastes", "People on the rods"), [(sem, f"{B}_people_on_the_rods_1920x620.png")]),
-            (f"{B}_bus_station_1920x620.png", ("A rodoviária", "The bus station"), [(sem, f"{B}_bus_station_1920x620.png")])):
-        a(P.arte(arq, nome, links, sizes=ocupa(46, 23, 295, 980), estilo=' style="--r:1"'))
-    a(f'</div><div class="sub"><h3>{t(("Miniaturas para vídeo", "Video thumbnails"))}</h3><p>{t(("1280x720, com a logo num canto e o resto livre para o seu texto", "1280x720, with the logo in a corner and the rest free for your text"))}</p></div><div class="fila" data-serie>')
-    for nome, arq in ((("Em primeira pessoa", "First person"), "first_person"), (("Cigarro", "Cigarette"), "cigarette"), (("Inferno", "Hell"), "hell"),
-                      (("Garra", "Claw"), "claw"), (("Gente nas hastes", "People on the rods"), "people_on_the_rods")):
-        links = [(None, f"{M}_{arq}_1280x720.png")] + ([(sem, f"{M}_{arq}_no_logo_1280x720.png")] if arq == "people_on_the_rods" else [])
-        a(P.arte(f"{M}_{arq}_1280x720.png", nome, links, sizes=ocupa(46, 18, 232, 980), estilo=' style="--r:1"'))
-    a(f'</div><div class="sub"><h3>{t(("Cápsulas da Steam", "Steam capsules"))}</h3><p>{t(("Para lojas, curadores e listas", "For stores, curators and lists"))}</p></div><div class="fila" data-serie>')
-    for nome, arq, r in ((("Cabeçalho", "Header"), "header_920x430", 2.14), (("Pequena", "Small"), "small_462x174", 2.66), (("Principal", "Main"), "main_1232x706", 1.745),
-                         (("Vertical", "Vertical"), "vertical_748x896", .835), (("Biblioteca", "Library"), "library_600x900", .667)):
-        a(P.arte(f"{S}_{arq}.png", nome, [(None, f"{S}_{arq}.png")], sizes=ocupa(46, 29, 383, 980), estilo=f' style="--r:{r}"'))
-    a("</div>")
+    a(f'<div class="sub" id="angulos"><h3>{t(("Os outros ângulos", "The other angles"))}</h3></div><p class="intro">{e(t(C.SOBRE_ANGULOS))}</p><div class="grade angulos" data-serie>')
+    for i, n in enumerate(C.ANGULOS):
+        a(P.arte(da_arte(n), C.ARTES[n][1], [da_arte(n), jpg(da_arte(n))], sizes=ocupa(44, 46, 608) if i % 5 < 2 else ocupa(44, 33, 435), alt=C.ARTES[n][2]))
+    a(f'</div><div class="sub"><h3>{t(("Para redes", "Social media"))}</h3><p>{t(("Cada formato também sai com a chamada WISHLIST TODAY", "Each format also comes with a WISHLIST TODAY line"))}</p></div><div class="fila" data-serie>')
+    for nome, tam, r in ((("Deitada", "Landscape"), "1920x1080", 1.778), (("Quadrada", "Square"), "1080x1080", 1), (("Retrato", "Portrait"), "1080x1350", .8), (("Em pé", "Vertical"), "1080x1920", .5625)):
+        a(P.arte(f"{R}_social_{tam}.png", nome, [(None, f"{R}_social_{tam}.png"), (("Wishlist", "Wishlist"), f"{R}_wishlist_{tam}.png")], sizes=ocupa(46, 32, 400, 980), estilo=f' style="--r:{r}"'))
+    a(P.arte(f"{R}_avatar_1024x1024.png", ("Perfil e capas de canal", "Avatar and channel headers"),
+             [(("Perfil", "Avatar"), f"{R}_avatar_1024x1024.png"), (("X", "X"), f"{R}_x_header_1500x500.png"), (("YouTube", "YouTube"), f"{R}_youtube_banner_2560x1440.png")],
+             sizes=ocupa(46, 20, 226, 980), estilo=' style="--r:1"'))
+    a(f'</div><div class="sub"><h3>{t(("Cápsulas da Steam", "Steam capsules"))}</h3><p>{t(("Para lojas, curadores e listas", "For stores, curators and lists"))}</p></div>')
+    capsulas = ((("Cabeçalho", "Header"), "header_920x430", 2.14), (("Pequena", "Small"), "small_462x174", 2.66), (("Principal", "Main"), "main_1232x706", 1.745),
+                (("Vertical", "Vertical"), "vertical_748x896", .835), (("Biblioteca", "Library"), "library_600x900", .667))
+    fileira = lambda base: '<div class="fila" data-serie>' + "".join(
+        P.arte(f"{base}_{arq}.png", nome, [(None, f"{base}_{arq}.png")], sizes=ocupa(46, 29, 383, 980), estilo=f' style="--r:{r}"') for nome, arq, r in capsulas) + "</div>"
+    a(fileira(S))
+    a(f'''<details><summary>{t(("Segunda versão, na ponta da mesa", "Second version, at the head of the table"))} <span>{len(capsulas)} {t(("cápsulas", "capsules"))}</span></summary>
+{fileira(f"{ARTE}/steam_capsules/alternate/rod_hand_alternate_capsule")}</details>''')
 
     G = f"{LOGO}/rod_hand_logo"
+    em_linha, em_duas = ("Horizontal", "Horizontal"), ("Empilhada", "Stacked")
     a(f"""<div class="sub" id="logo"><h3>Logo</h3>{P.zip('logos', ('Baixar as logos', 'Download the logos'))}</div>
 <p class="intro">{e(t(C.SOBRE_LOGO))}</p>
 <div class="marcas">""")
-    a(P.marca(f"{G}_horizontal.png", ("Horizontal", "Horizontal"), [(None, f"{G}_horizontal.png"), (None, f"{G}_horizontal_1500.png")], larga=True, larg=1200, alt=("Logo do ROD HAND em uma linha", "ROD HAND logo on one line")))
-    a(P.marca(f"{G}_stacked.png", ("Empilhada", "Stacked"), [(None, f"{G}_stacked.png"), (None, f"{G}_stacked_1200.png")], larga=True, larg=900, alt=("Logo do ROD HAND em duas linhas", "ROD HAND logo on two lines")))
-    a(P.marca(f"{G}_horizontal_white.png", ("Branca, uma cor só", "White, one color"),
-              [(("Horizontal", "Horizontal"), f"{G}_horizontal_white.png"), (("Empilhada", "Stacked"), f"{G}_stacked_white.png")], "vermelho"))
-    a(P.marca(f"{G}_horizontal_black.png", ("Preta, uma cor só", "Black, one color"),
-              [(("Horizontal", "Horizontal"), f"{G}_horizontal_black.png"), (("Empilhada", "Stacked"), f"{G}_stacked_black.png"),
-               (("Horizontal", "Horizontal"), f"{G}_horizontal_one_color.svg"), (("Empilhada", "Stacked"), f"{G}_stacked_one_color.svg")], "claro"))
+    a(P.marca(f"{G}_horizontal.png", em_linha, [(None, f"{G}_horizontal.png"), (None, f"{G}_horizontal_1500.png")], larga=True, larg=1200, alt=("Logo do ROD HAND em uma linha", "ROD HAND logo on one line")))
+    a(P.marca(f"{G}_stacked.png", em_duas, [(None, f"{G}_stacked.png"), (None, f"{G}_stacked_1200.png"), (("Biblioteca da Steam", "Steam library"), f"{G}_steam_library_1280x720.png")],
+              larga=True, larg=900, alt=("Logo do ROD HAND em duas linhas", "ROD HAND logo on two lines")))
+    a(P.marca(f"{G}_horizontal_white.png", ("Branca, para fundo escuro ou uma cor", "White, for dark or one-color backgrounds"),
+              [(em_linha, f"{G}_horizontal_white.png"), (em_duas, f"{G}_stacked_white.png")], "vermelho"))
+    a(P.marca(f"{G}_horizontal_dark.png", ("Escura, para fundo claro", "Dark, for light backgrounds"),
+              [(em_linha, f"{G}_horizontal_dark.png"), (em_duas, f"{G}_stacked_dark.png")], "claro"))
+    a(P.marca(f"{G}_horizontal_black.png", ("Preta, de uma cor só, e em vetor", "Black, one color, and vector"),
+              [(em_linha, f"{G}_horizontal_black.png"), (em_duas, f"{G}_stacked_black.png"),
+               (em_linha, f"{G}_horizontal_one_color.svg"), (em_duas, f"{G}_stacked_one_color.svg")], "papel"))
     a(P.marca(f"{LOGO}/rod_hand_icon_1024.png", ("Ícone", "Icon"),
-              [(None, f"{LOGO}/rod_hand_icon_{n}.png") for n in (1024, 512, 256, 128)] + [(("Perfil", "Avatar"), f"{LOGO}/rod_hand_avatar_1024.png")], "papel", larg=512,
+              [(None, f"{LOGO}/rod_hand_icon_{n}.png") for n in (1024, 512, 256, 128)]
+              + [(("Fundo preto", "Black background"), f"{LOGO}/rod_hand_icon_black_512.png"), (("Perfil", "Avatar"), f"{LOGO}/rod_hand_avatar_1024.png")], larg=512,
               alt=("Ícone do ROD HAND: uma bola de pebolim manchada de sangue", "ROD HAND icon: a blood-stained foosball ball")))
-    a(P.marca(f"{G}_steam_library_1280x720.png", ("Para a biblioteca da Steam", "For the Steam library"), [(None, f"{G}_steam_library_1280x720.png")], larg=800))
     D = f"{LOGO}/desenvolvedor/caduceusj_logo"
     a(P.marca(f"{D}.png", ("CaduceusJ, desenvolvedor", "CaduceusJ, developer"), [(("Transparente", "Transparent"), f"{D}.png"), (("Fundo branco", "White background"), f"{D}_fundo_branco.png")], "claro", larg=882))
     A = f"{LOGO}/publicadora/actsan_games_logo"
@@ -545,19 +583,20 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
 
     # ---------------------------------------------------------------- modos e poderes
     a(f"""<section class="bloco" id="modos"><div class="lar">
-<div class="titulo"><h2>{t(('Modos de jogo', 'Game modes'))}</h2></div>""")
+<div class="abre-modos"><div class="titulo"><h2>{t(('Modos de jogo', 'Game modes'))}</h2><p>{e(t(C.ABRE_MODOS))}</p></div>{P.foto(C.FOTO_MODOS, ocupa(93, 53, 685, 980), legenda=False)}</div>""")
     for m in C.MODOS:
-        fotos = "".join(P.foto(f, ocupa(93, 53, 685, 980) if i == 0 else ocupa(46, 26, 336, 980), baixar=False) for i, f in enumerate(m["fotos"]))
+        fotos = "".join(P.foto(f, ocupa(93, 53, 685, 980) if i == 0 else ocupa(46, 26, 336, 980), legenda=False) for i, f in enumerate(m["fotos"]))
         a(f'<article class="modo" id="{m["id"]}"><div class="modo-texto"><h3>{e(t(m["nome"]))}</h3><ul class="fatos">'
           + "".join(f"<li>{e(t(f))}</li>" for f in m["fatos"]) + "</ul>" + "".join(f"<p>{e(p)}</p>" for p in t(m["texto"]))
           + f'</div><div class="mosaico" data-serie>{fotos}</div></article>')
     a(f"""</div></section>
 <section class="bloco" id="poderes"><div class="lar">
 <div class="titulo"><h2>{t(('Poderes e ataques', 'Powers and attacks'))}</h2></div>
+<div class="grade tres" data-serie>{"".join(P.foto(n, ocupa(90, 33, 435), baixar=False) for n in C.FOTOS_PODERES)}</div>
 <p class="intro">{e(t(C.SOBRE_PODERES))}</p>
 <ul class="poderes">""")
     for pt, en, placa, efeito in C.PODERES:
-        n = previa(f"{FOTO}/more/{placa}", 440, "placas", 84, (208, 138, 440, 200))
+        n = previa(f"ferramentas/placas/{placa}.jpg", 440, "placas", 84, (208, 138, 440, 200))
         nome = f"{e(pt)}" if L == 0 else f'{e(en)} <small lang="pt-BR">{e(pt)}</small>'
         a(f'<li><img src="{u(n)}" width="440" height="200" loading="lazy" decoding="async" alt="{t((f"Placa do poder {pt}", f"The {pt} plate"))}">'
           f'<h3 class="nome-poder">{nome}</h3><p>{e(t(efeito))}</p></li>')
@@ -567,7 +606,9 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
     for pt, en, efeito in C.ATAQUES:
         nome = f"{e(pt)}" if L == 0 else f'{e(en)} <small lang="pt-BR">{e(pt)}</small>'
         a(f'<li><h4 class="nome-poder">{nome}</h4><p>{e(t(efeito))}</p></li>')
-    a("</ul></div></section>")
+    a(f"""</ul>
+<div class="caixa-diabolica"><h3>{t(('A caixa diabólica', "The Devil's Box"))}</h3><p>{e(t(C.CAIXA_DIABOLICA))}</p></div>
+</div></section>""")
 
     # ---------------------------------------------------------------- uso
     a(f"""<section class="bloco" id="uso"><div class="lar">
@@ -591,7 +632,7 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
     a("</ul></div></div></section>")
 
     # ---------------------------------------------------------------- contato e rodapé
-    fundo = previa(f"{ARTE}/thumbnails/rod_hand_thumbnail_people_on_the_rods_no_logo_1280x720.png", 1280, "arte", 74)
+    fundo = previa(captura(37, L), 1280, "capturas")
     a(f"""<section class="bloco contato" id="contato"><img class="fundo" src="{u(fundo)}" width="1280" height="720" loading="lazy" decoding="async" alt="">
 <div class="lar"><h2>{t(('Contato', 'Contact'))}</h2>
 <p>{e(t(C.CONTATO))}</p>
@@ -649,12 +690,12 @@ def copia_md():
                            (("Curta, a mesma da Steam", "Short, same as on Steam"), [t(C.CURTA)]), (("Completa", "Full"), t(C.COMPLETA))):
             a(f"## {t(nome)}\n\n" + "\n\n".join(pars) + "\n")
         a(f"## {t(('Destaques', 'Features'))}\n\n" + "\n".join(f"- {t(n)}. {t(x)}" for n, x in C.DESTAQUES) + "\n")
-        a(f"## {t(('Modos de jogo', 'Game modes'))}\n")
+        a(f"## {t(('Modos de jogo', 'Game modes'))}\n\n{t(C.ABRE_MODOS)}\n")
         for m in C.MODOS:
             a(f"### {t(m['nome'])}\n\n{' · '.join(t(f) for f in m['fatos'])}\n\n" + "\n\n".join(t(m["texto"])) + "\n")
         a(f"## {t(('Poderes e ataques', 'Powers and attacks'))}\n\n{t(C.SOBRE_PODERES)}\n")
         nome = lambda pt, en: pt if L == 0 else f"{en} ({pt})"  # noqa: B023
-        a("\n".join([f"- {nome(pt, en)} {t(x)}" for pt, en, _, x in C.PODERES] + [f"- {nome(pt, en)} {t(x)}" for pt, en, x in C.ATAQUES]) + "\n")
+        a("\n".join([f"- {nome(pt, en)} {t(x)}" for pt, en, _, x in C.PODERES] + [f"- {nome(pt, en)} {t(x)}" for pt, en, x in C.ATAQUES]) + f"\n\n{t(C.CAIXA_DIABOLICA)}\n")
         a(f"## {t(('Como surgiu', 'How it started'))}\n\n{t(C.HISTORIA)}\n")
         a(f"## {t(('Quem faz', 'Who makes it'))}\n\n" + "\n".join(f"- {n}, {t(p)[0].lower() + t(p)[1:]}. {t(x)}" for n, p, x in C.EQUIPE) + "\n")
         a(f"## {t(('Para imprensa e criadores', 'For press and creators'))}\n")
@@ -666,15 +707,14 @@ def copia_md():
 
 
 def lista_md():
-    """01_screenshots/shot_list.md: o que há na pasta de capturas."""
-    linhas = ["# Capturas / Screenshots\n", C.SOBRE_CAPTURAS[0] + "\n", C.SOBRE_CAPTURAS[1] + "\n"]
-    def tabela(nome, fotos, pasta):
-        linhas.append(f"## {nome}\n\n| Arquivo / File | Tamanho / Size | Legenda | Caption |\n|---|---|---|---|\n" + "\n".join(
-            f"| [`{a}`]({pasta}{a}) | {'x'.join(map(str, dims(f'{FOTO}/{pasta}{a}')))} | {leg[0]} | {leg[1]} |" for a, leg in fotos) + "\n")
-    tabela("As doze principais / The main twelve", [(a, leg) for a, leg, _ in C.CAPTURAS], "")
-    for nome, fotos in C.MAIS_CAPTURAS:
-        tabela(" / ".join(nome), fotos, "more/")
-    tabela("Placas dos poderes / Power plates", [(p, (f"Placa de {pt}", f"The {pt} plate ({en} in English)")) for pt, en, p, _ in C.PODERES], "more/")
+    """01_screenshots/shot_list.md: o que há na pasta de capturas, com a legenda e a descrição de cada uma."""
+    linhas = ["# Capturas / Screenshots\n"]
+    for L in (0, 1):
+        t = lambda par: par[L]  # noqa: B023
+        linhas.append(f"## {t(('Português', 'English'))}\n\n{t(C.SOBRE_CAPTURAS)}\n")
+        for nome, fotos in [(("As doze principais", "The main twelve"), C.PRINCIPAIS), *C.GRUPOS]:
+            linhas.append(f"### {t(nome)}\n\n| {t(('Arquivo', 'File'))} | {t(('Legenda', 'Caption'))} | {t(('Descrição', 'Description'))} |\n|---|---|---|\n" + "\n".join(
+                f"| [`{C.nome_captura(n, L)}`]({PASTA_FOTO[L]}/{C.nome_captura(n, L)}) | {t(C.CAPTURAS[n][1])} | {t(C.CAPTURAS[n][2])} |" for n in fotos) + "\n")
     return "\n".join(linhas)
 
 
@@ -687,7 +727,7 @@ def nao_achei():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROD HAND: página não encontrada / page not found</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="32x32" href="/{LOGO}/rod_hand_icon_32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/{LOGO}/rod_hand_icon_black_32.png">
 <style>
 {css_fontes()}
 body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#040305;color:#cdc8d4;font:400 18px/1.6 Barlow,Arial,sans-serif}}
@@ -702,7 +742,7 @@ a{{color:#dddae1;text-underline-offset:.22em}}
 </head>
 <body>
 <main>
-<img src="/{LOGO}/rod_hand_logo_stacked_1200.png" width="1200" height="766" alt="ROD HAND">
+<img src="/{LOGO}/rod_hand_logo_stacked_1200.png" width="1200" height="{dims(f"{LOGO}/rod_hand_logo_stacked_1200.png")[1]}" alt="ROD HAND">
 <h1>Esta página não existe mais</h1>
 <p>O press kit foi reorganizado. <a href="/">Ir para o press kit</a></p>
 <div lang="en"><h1>This page is gone</h1>
@@ -746,7 +786,6 @@ if __name__ == "__main__":
     if "pdf" in pedidos:
         import gerar_pdf
         gerar_pdf.grava()
-    PACOTES = pacotes()
     paginas = [monta(0), monta(1)]  # também registra as prévias que a página usa
     if "paginas" in pedidos:
         faz_previas()

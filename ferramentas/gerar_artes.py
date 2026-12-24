@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Refaz todas as artes derivadas do press kit a partir dos originais.
+"""Refaz as artes derivadas do press kit a partir dos originais.
 
-Originais (não são gerados aqui; troque o arquivo e rode de novo):
-  02_logos_and_branding/rod_hand_logo_horizontal.png           logo pintada, em uma linha
-  02_logos_and_branding/rod_hand_logo_stacked.png              logo pintada, empilhada
-  03_key_art_and_thumbnails/rod_hand_key_art_no_logo_1920x1080.png            key art inclinada, com correntes
-  03_key_art_and_thumbnails/rod_hand_key_art_no_chains_no_logo_1920x1080.png  a mesma, sem correntes
-  03_key_art_and_thumbnails/rod_hand_key_art_front_no_logo_2560x1440.png      key art frontal
+Originais (não são gerados aqui; quem traz é o trazer_imagens.py):
+  02_logos_and_branding/rod_hand_logo_horizontal.png, _white, _dark   logo em uma linha
+  02_logos_and_branding/rod_hand_logo_stacked.png, _white, _dark      logo empilhada
+  03_key_art_and_thumbnails/rod_hand_key_art_1920x1080.png            capa, com a logo
+  03_key_art_and_thumbnails/rod_hand_key_art_no_logo_1920x1080.png    capa, sem a logo
+  03_key_art_and_thumbnails/steam_capsules/rod_hand_library_hero_3840x1240.png  a mesma cena, mais larga
+  03_key_art_and_thumbnails/steam_capsules/alternate/                 o segundo conjunto de cápsulas, com outra arte
+  as outras key arts, cápsulas e peças para redes
 
 Uso:  pip install pillow numpy potracer
-      python ferramentas/gerar_artes.py                 refaz tudo
-      python ferramentas/gerar_artes.py logo miniaturas  refaz só essas partes
-Partes: logo, icone, keyart, banner, capsulas, miniaturas, paleta, compartilhar
+      python ferramentas/gerar_artes.py                refaz tudo
+      python ferramentas/gerar_artes.py logo paleta    refaz só essas partes
+Partes: logo, icone, faixa, miniatura, capsula, paleta, compartilhar
 """
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -26,58 +28,45 @@ import conteudo as C  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 LOGO = RAIZ / "02_logos_and_branding"
 ARTE = RAIZ / "03_key_art_and_thumbnails"
-FOTO = RAIZ / "01_screenshots"
-PRETO = (2, 2, 2)  # o preto da própria key art
+CAPA = ARTE / "rod_hand_key_art_1920x1080.png"
+CAPA_SEM_LOGO = ARTE / "rod_hand_key_art_no_logo_1920x1080.png"
+LARGA = ARTE / "steam_capsules" / "rod_hand_library_hero_3840x1240.png"
+SEGUNDA = ARTE / "steam_capsules" / "alternate" / "rod_hand_alternate_library_hero_3840x1240.png"
+PRETO = (4, 4, 3)  # o preto da própria key art
 
 
 def abre(caminho, modo="RGB"):
     return Image.open(caminho).convert(modo)
 
 
+def logo(nome):
+    """A logo sem a margem transparente do arquivo, para posicionar pelo desenho."""
+    im = abre(LOGO / f"rod_hand_logo_{nome}.png", "RGBA")
+    return im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+
+
 FILA = ThreadPoolExecutor()  # gravar PNG é a parte lenta: vai em paralelo
 PENDENTES = []
 
 
-def salva(im, caminho):
+def salva(im, caminho, **opcoes):
     def grava():
         caminho.parent.mkdir(parents=True, exist_ok=True)
-        im.save(caminho, optimize=True)
+        im.save(caminho, optimize=True, **opcoes)
         print(f"  {caminho.relative_to(RAIZ)}  {im.width}x{im.height}  {caminho.stat().st_size / 1e6:.2f} MB")
     PENDENTES.append(FILA.submit(grava))
 
 
-def escala(im, s):
-    """A arte é feita de pixels grandes: em ampliação inteira, cada pixel só se repete."""
-    tam = (round(im.width * s), round(im.height * s))
-    inteiro = s >= 1 and abs(s - round(s)) < 1e-6
-    return im.resize(tam, Image.NEAREST if inteiro else Image.LANCZOS)
-
-
-def tela(w, h, arte, s, x, y):
-    t = Image.new("RGB", (w, h), PRETO)
-    t.paste(escala(arte, s), (round(x), round(y)))
-    return t
-
-
-def com_logo(t, logo, w, x, y):
+def com_logo(t, peca, w, x, y):
     t = t.copy()
-    peca = logo.resize((round(w), round(w * logo.height / logo.width)), Image.LANCZOS)
-    t.paste(peca, (round(x), round(y)), peca)
+    p = peca.resize((round(w), round(w * peca.height / peca.width)), Image.LANCZOS)
+    t.paste(p, (round(x), round(y)), p)
     return t
-
-
-def some(t, de, ate):
-    """Escurece a imagem até o preto, da linha `de` até a linha `ate` (nos dois sentidos)."""
-    a = np.asarray(t).astype(np.float32)
-    k = np.clip((np.arange(a.shape[0]) - de) / (ate - de), 0, 1)
-    k = (k * k * (3 - 2 * k))[:, None, None]
-    return Image.fromarray((a * (1 - k) + np.array(PRETO) * k).round().astype(np.uint8))
 
 
 # ---------------------------------------------------------------- logo
 def logos(H, E):
-    pecas = {"horizontal": 1500, "stacked": 1200}
-    for nome, leve in pecas.items():
+    for nome, leve in {"horizontal": 1500, "stacked": 1200}.items():
         original = abre(LOGO / f"rod_hand_logo_{nome}.png", "RGBA")
         salva(original.resize((leve, round(leve * original.height / original.width)), Image.LANCZOS),
               LOGO / f"rod_hand_logo_{nome}_{leve}.png")
@@ -85,20 +74,16 @@ def logos(H, E):
         a = np.asarray(original).astype(np.float32)
         claro = np.clip((a[..., :3].max(axis=2) - 42) / 40, 0, 1) * (a[..., 3] / 255)
         mascara = Image.fromarray((claro * 255).round().astype(np.uint8))
-        corte = mascara.getbbox()
-        mascara = mascara.crop(corte)
-        for cor, rgb in {"white": (255, 255, 255), "black": (0, 0, 0)}.items():
-            im = Image.new("RGBA", mascara.size, rgb + (0,))
-            im.putalpha(mascara)
-            salva(im, LOGO / f"rod_hand_logo_{nome}_{cor}.png")
+        mascara = mascara.crop(mascara.getbbox())
+        im = Image.new("RGBA", mascara.size, (0, 0, 0, 0))
+        im.putalpha(mascara)
+        salva(im, LOGO / f"rod_hand_logo_{nome}_black.png")
         vetor(mascara, LOGO / f"rod_hand_logo_{nome}_one_color.svg")
 
     # logo da biblioteca da Steam: 1280x720, fundo transparente, só o logotipo
     t = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
-    h = 720
-    w = round(h * E.width / E.height)
-    p = E.resize((w, h), Image.LANCZOS)
-    t.paste(p, ((1280 - w) // 2, 0), p)
+    p = E.resize((round(720 * E.width / E.height), 720), Image.LANCZOS)
+    t.paste(p, ((1280 - p.width) // 2, 0), p)
     salva(t, LOGO / "rod_hand_logo_steam_library_1280x720.png")
 
 
@@ -132,7 +117,7 @@ def bola(horizontal):
 
 
 def icones(H, E):
-    peca = bola(H)
+    peca = bola(abre(LOGO / "rod_hand_logo_horizontal.png", "RGBA"))
     grande = peca.resize((round(960 * peca.width / peca.height), 960), Image.LANCZOS)
     grande = grande.filter(ImageFilter.UnsharpMask(radius=2.2, percent=70, threshold=2))
     t = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
@@ -148,95 +133,57 @@ def icones(H, E):
 
 
 # ------------------------------------------------------------ key art
-def key_arts(H, E):
-    correntes, limpa = abre(ARTE / COM_CORRENTES), abre(ARTE / SEM_CORRENTES)
-    frontal = abre(ARTE / "rod_hand_key_art_front_no_logo_2560x1440.png")
-    salva(escala(correntes, 2), ARTE / "rod_hand_key_art_no_logo_3840x2160.png")
-    salva(escala(limpa, 2), ARTE / "rod_hand_key_art_no_chains_no_logo_3840x2160.png")
-    salva(com_logo(escala(correntes, 2), E, 1480, 2280, 60), ARTE / "rod_hand_key_art_3840x2160.png")
-    salva(com_logo(correntes, E, 740, 1140, 30), ARTE / "rod_hand_key_art_1920x1080.png")
-    salva(com_logo(frontal, H, 1190, 685, 536), ARTE / "rod_hand_key_art_front_2560x1440.png")
-    # vertical (Shorts, Reels, TikTok): 250 px livres em cima e 400 px embaixo, onde ficam os botões
-    v = some(em_pe(1080, 1920, correntes, .95, -268, 830), 1640, 1856)
-    salva(v, ARTE / "rod_hand_key_art_vertical_no_logo_1080x1920.png")
-    salva(com_logo(v, E, 900, 90, 282), ARTE / "rod_hand_key_art_vertical_1080x1920.png")
-
-
-def banners(H, E):
-    correntes = abre(ARTE / COM_CORRENTES)
-    salva(tela(3840, 1240, correntes, 2, 0, -52), ARTE / "rod_hand_banner_no_logo_3840x1240.png")
-    salva(com_logo(tela(1920, 622, correntes, 1, 0, -26), E, 700, 1172, 40), ARTE / "rod_hand_banner_1920x622.png")
-
-
-def capsulas(H, E):
-    c = abre(ARTE / COM_CORRENTES)
-    pasta = ARTE / "steam_capsules"
-    salva(com_logo(tela(920, 430, c, .575, -184, -22), E, 442, 466, 14), pasta / "rod_hand_capsule_header_920x430.png")
-    salva(com_logo(tela(462, 174, c, .32, -152, -14), H, 300, 156, 42), pasta / "rod_hand_capsule_small_462x174.png")
-    salva(com_logo(tela(1232, 706, c, .72, -150, -24), E, 575, 645, 18), pasta / "rod_hand_capsule_main_1232x706.png")
-    salva(com_logo(em_pe(748, 896, c, .60, -136), H, 690, 29, 48), pasta / "rod_hand_capsule_vertical_748x896.png")
-    salva(com_logo(em_pe(600, 900, c, .53, -151), E, 520, 40, 26), pasta / "rod_hand_capsule_library_600x900.png")
-
-
-def em_pe(w, h, arte, s, x, y=None):
-    """Arte encostada embaixo (ou na linha y); o preto do topo se estende para caber a logo."""
-    y = round(h - arte.height * s) if y is None else y
-    a = np.asarray(tela(w, h, arte, s, x, y)).astype(np.float32)
-    linha = np.arange(h)[:, None, None]
-    faixa = round(h * .045)
-    k = np.clip((linha - y) / faixa, 0, 1)
-    a = np.where(linha < y + faixa, a * k + 2 * (1 - k), a)
-    return Image.fromarray(a.round().astype(np.uint8))
+def faixa(H, E):
+    """Para topo de site, loja e newsletter; a versão sem a logo é a da biblioteca da Steam."""
+    salva(com_logo(abre(LARGA), E, 880, 120, 110).resize((1920, 620), Image.BOX), ARTE / "rod_hand_banner_1920x620.png")
 
 
 def miniaturas(H, E):
-    """1280x720, com a logo num canto e o resto livre para o rosto e o texto de quem faz o vídeo."""
-    pasta = ARTE / "thumbnails"
-    foto = lambda n: abre(FOTO / n).resize((1280, 720), Image.LANCZOS)
-    gente = abre(pasta / "rod_hand_thumbnail_people_on_the_rods_no_logo_1280x720.png")
-    pecas = {
-        "first_person": (foto("rod_hand_screenshot_01_first_person_match.png"), 400, 26, 20),
-        "cigarette": (foto("rod_hand_screenshot_04_cigarette_on_the_sidewalk.png"), 460, 30, 410),
-        "people_on_the_rods": (gente, 400, 22, 452),
-        "claw": (foto("rod_hand_screenshot_11_claw_at_the_crossroads.png"), 520, 735, 345),
-        "hell": (foto("rod_hand_screenshot_10_the_table_in_hell.jpg"), 470, 20, 20),
-    }
-    for nome, (base, w, x, y) in pecas.items():
-        salva(com_logo(base, E, w, x, y), pasta / f"rod_hand_thumbnail_{nome}_1280x720.png")
+    """As key arts em JPG: menos de 1 MB cada, para miniatura de vídeo e capa de matéria."""
+    for arq in sorted(ARTE.glob("rod_hand_key_art_*1920x1080.png")):
+        salva(abre(arq), ARTE / "thumbnails" / f"{arq.stem}.jpg", quality=90, subsampling=0, progressive=True)
+
+
+def capsula(H, E):
+    """A menor cápsula da Steam, nas duas artes. As outras são originais."""
+    pasta = ARTE / "steam_capsules"
+    for fonte, escala, canto, peca, (w, x, y), nome in (
+            (LARGA, .21, (-337, -20), H, (336, 116, 10), pasta / "rod_hand_capsule_small_462x174.png"),
+            (SEGUNDA, .19, (-120, -30), E, (236, 10, 10), SEGUNDA.parent / "rod_hand_alternate_capsule_small_462x174.png")):
+        t = Image.new("RGB", (462, 174), PRETO)
+        im = abre(fonte)
+        t.paste(im.resize((round(im.width * escala), round(im.height * escala)), Image.LANCZOS), canto)
+        salva(com_logo(t, peca, w, x, y), nome)
 
 
 def paleta(H, E):
-    w, h = 1600, 620
-    t = Image.new("RGB", (w, h), (14, 12, 18))
+    colunas, lado, alto, folga = 6, 250, 170, 20
+    linhas = -(-len(C.CORES) // colunas)
+    t = Image.new("RGB", (colunas * (lado + folga) + folga, linhas * (alto + 100) + folga), (14, 12, 18))
     d = ImageDraw.Draw(t)
     fonte = lambda tam: ImageFont.truetype(str(LOGO / "fontes" / "BarlowCondensed-SemiBold.ttf"), tam)
-    lado, folga = 296, 20
     for i, (cor, pt, en) in enumerate(C.CORES):
-        x, y = 20 + (i % 5) * (lado + folga), 20 + (i // 5) * 300
+        x, y = folga + (i % colunas) * (lado + folga), folga + (i // colunas) * (alto + 100)
         rgb = tuple(int(cor[j:j + 2], 16) for j in (0, 2, 4))
-        d.rectangle((x, y, x + lado, y + 190), fill=rgb, outline=(52, 48, 60))
-        d.text((x, y + 200), f"#{cor}", font=fonte(38), fill=(221, 218, 225))
-        d.text((x, y + 246), f"{pt} · {en}", font=fonte(23), fill=(162, 151, 170))
+        d.rectangle((x, y, x + lado, y + alto), fill=rgb, outline=(52, 48, 60))
+        d.text((x, y + alto + 8), f"#{cor}", font=fonte(34), fill=(220, 217, 225))
+        d.text((x, y + alto + 48), f"{pt} · {en}", font=fonte(21), fill=(162, 151, 170))
     salva(t, LOGO / "rod_hand_palette.png")
 
 
 def compartilhar(H, E):
     """A imagem que aparece quando alguém cola o endereço do site num chat ou numa rede."""
-    im = com_logo(tela(1200, 630, abre(ARTE / COM_CORRENTES), .7, -112, -26), E, 492, 692, 10)
+    im = abre(CAPA).crop((0, 44, 1920, 1052)).resize((1200, 630), Image.LANCZOS)
     destino = RAIZ / "web" / "rod_hand_og_1200x630.jpg"
     destino.parent.mkdir(exist_ok=True)
     im.save(destino, quality=88, optimize=True, progressive=True)
     print(f"  {destino.relative_to(RAIZ)}  {destino.stat().st_size / 1e3:.0f} kB")
 
 
-COM_CORRENTES = "rod_hand_key_art_no_logo_1920x1080.png"
-SEM_CORRENTES = "rod_hand_key_art_no_chains_no_logo_1920x1080.png"
-PARTES = {"logo": logos, "icone": icones, "keyart": key_arts, "banner": banners,
-          "capsulas": capsulas, "miniaturas": miniaturas, "paleta": paleta, "compartilhar": compartilhar}
+PARTES = {"logo": logos, "icone": icones, "faixa": faixa, "miniatura": miniaturas, "capsula": capsula, "paleta": paleta, "compartilhar": compartilhar}
 
 if __name__ == "__main__":
-    H = abre(LOGO / "rod_hand_logo_horizontal.png", "RGBA")
-    E = abre(LOGO / "rod_hand_logo_stacked.png", "RGBA")
+    H, E = logo("horizontal"), logo("stacked")
     for parte in sys.argv[1:] or PARTES:
         PARTES[parte](H, E)
     for p in PENDENTES:

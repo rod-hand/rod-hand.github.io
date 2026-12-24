@@ -1,10 +1,11 @@
-/* Cores medidas na logo pintada e na key art (02_logos_and_branding/rod_hand_palette.png). */
+/* Osso, sangue e amarelo são os da paleta do jogo (02_logos_and_branding/rod_hand_palette.png). */
 :root{
   --fundo:#040305; --painel:#0e0c12; --linha:#2a2532; --linha-2:#4a4356;
-  --papel:#dddae1; --texto:#cdc8d4; --texto-2:#a29aac;
+  --papel:#dcd9e1; --texto:#cdc8d4; --texto-2:#a29aac;
   --tinta:#141118; --tinta-2:#4b4453;
-  --sangue:#6f3338; --brasa:#c65a58; --amarelo:#e3a81e;
+  --sangue:#70343a; --brasa:#c65a58; --amarelo:#e3a81e;
   --barra:60px;
+  --alto:clamp(380px,calc(100svh - var(--barra) - 244px),46vw); /* a altura da arte do topo */
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barra) + 28px);background:var(--fundo);-webkit-text-size-adjust:100%}
@@ -72,26 +73,29 @@ h4{color:var(--papel);font-size:21px;line-height:1.2}
 
 /* ------------------------------------------------------------ capa */
 .capa{position:relative;background:#020202}
-.capa-arte{position:relative;height:clamp(400px,calc(100svh - var(--barra) - 252px),56.25vw);overflow:hidden}
-.capa-arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 9%}
-.capa-arte::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(4,3,5,.72) 62%,var(--fundo))}
-.capa-logo{position:absolute;top:clamp(16px,2.3vw,44px);right:2.4vw;width:36.5vw;z-index:2}
+.capa-arte{position:relative;height:var(--alto);overflow:hidden}
+/* a cena guarda a proporção da arte, para o recorte dos olhos cair sempre no lugar; o que sobra sai pelas pontas e por cima.
+   Quando sobra dos lados, ela vai um pouco para a direita e abre espaço para a logo. */
+.capa-cena{--larg:max(100vw,calc(var(--alto)*96/31));position:absolute;left:calc(50% + min(4.5vw,(var(--larg) - 100vw)/2));top:calc((var(--alto) - var(--larg)*31/96)*.75);width:var(--larg);aspect-ratio:96/31;transform:translateX(-50%)}
+.capa-cena img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.capa-olhos{clip-path:var(--olhos)}
+.capa-arte::after{content:"";position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(transparent,var(--fundo))}
+.capa-logo{position:absolute;z-index:2;top:calc(var(--alto)*.075);left:4vw;width:min(28vw,calc(var(--alto)*.68))}
 .capa-logo img{width:100%}
-.capa-texto{position:relative;z-index:3;background:var(--fundo)}
-.capa-texto .lar{display:flex;flex-wrap:wrap;gap:22px 44px;align-items:flex-end;justify-content:space-between;margin-top:-58px;padding-bottom:46px}
+.capa-texto{position:relative;z-index:3}
+.capa-texto .lar{display:flex;flex-wrap:wrap;gap:22px 44px;align-items:flex-end;justify-content:space-between;padding-top:26px;padding-bottom:46px}
 .frase{color:var(--papel);font-size:clamp(32px,2.7vw,40px);line-height:1.08;max-width:100%}
 .capa-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .capa-fatos{flex:1 1 100%;padding-top:18px;border-top:1px solid var(--linha);color:var(--texto-2);overflow:hidden}
 .capa-fatos ul{display:flex;flex-wrap:wrap;gap:6px 0;margin-left:-19px}
 .capa-fatos li{padding:0 18px;border-left:1px solid var(--linha-2);line-height:1.35}
-.js .capa-correntes{opacity:0}
-.js .capa.pronta .capa-correntes{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-  .capa.abre .capa-arte{animation:luz 1.5s linear .45s both}
-  .js .capa.abre .capa-correntes{animation:correntes 1.5s linear .45s both}
+  .abre .capa-luz{animation:luz 2.9s linear .7s}
+  .abre .capa-olhos{animation:pisca 2.9s linear .7s}
 }
-@keyframes luz{0%,18%{filter:brightness(1)}21%,28%{filter:brightness(.16)}32%,46%{filter:brightness(.88)}49%,62%{filter:brightness(.05)}68%{filter:brightness(1.14)}100%{filter:brightness(1)}}
-@keyframes correntes{0%,55%{opacity:0}56%,100%{opacity:1}}
+/* degraus, como lâmpada com mau contato */
+@keyframes luz{0%,3%{opacity:.35}4%,8%{opacity:.9}9%,12%{opacity:.14}13%,16%{opacity:.6}17%,82%{opacity:0}83%,86%{opacity:.5}87%,90%{opacity:.25}91%,100%{opacity:1}}
+@keyframes pisca{0%,36%{opacity:1}37%,41%{opacity:0}42%,100%{opacity:1}}
 
 /* ------------------------------------------------------------ seções */
 .bloco{padding-block:clamp(64px,7.4vw,108px);scroll-margin-top:calc(-1 * clamp(30px,4.2vw,60px))}
@@ -100,6 +104,7 @@ h4{color:var(--papel);font-size:21px;line-height:1.2}
 .titulo + .intro{margin-top:-16px}
 .intro{max-width:66ch;margin-bottom:34px}
 .intro + .intro{margin-top:-20px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
 .sub{margin:64px 0 24px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;justify-content:space-between}
 
 /* ------------------------------------------------------------ ficha e textos */
@@ -136,8 +141,9 @@ h4{color:var(--papel);font-size:21px;line-height:1.2}
 
 /* ------------------------------------------------------------ fotos */
 .grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px}
-.grade .foto{grid-column:span 2}
-.grade .foto:nth-child(5n+1),.grade .foto:nth-child(5n+2){grid-column:span 3}
+.grade > *{grid-column:span 2}
+.grade:not(.tres) > :nth-child(5n+1),.grade:not(.tres) > :nth-child(5n+2){grid-column:span 3}
+.grade.tres{margin-bottom:44px}
 .grade-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
 .foto a.ver,.arte a.ver{display:block;overflow:hidden;background:#0a080d;cursor:zoom-in}
 .foto img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:filter .2s}
@@ -157,8 +163,9 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:11px;height:11px;margin-left:auto;margin-right:5px;border:solid var(--texto-2);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
 details[open] > summary::after{transform:translateY(3px) rotate(225deg)}
 summary:hover::after{border-color:var(--papel)}
-summary span{font:400 16px/1.2 Barlow,Arial,sans-serif;color:var(--texto-2)}
-details > .grade-4{padding:8px 0 36px}
+summary span{font:400 16px/1.2 Barlow,Arial,sans-serif;color:var(--texto-2);white-space:nowrap}
+details > .grade-4,details > .fila{padding:8px 0 36px}
+.fila + details{margin-top:34px}
 
 /* ------------------------------------------------------------ trailer e clipes: cada fileira com uma altura só */
 .trailer{position:relative;display:grid;place-items:center;text-decoration:none;margin-bottom:56px;overflow:hidden;background:#020202;aspect-ratio:16/9}
@@ -176,7 +183,9 @@ details > .grade-4{padding:8px 0 36px}
   .clipes:not(.animada) .clipe:first-child:nth-last-child(odd){flex-basis:100%;max-width:100%}
 }
 .tela{position:relative;background:#020202}
-.tela video{display:block;width:100%;height:auto}
+.tela img{position:absolute;inset:0;width:100%;height:100%}
+.tela video{position:relative;display:block;width:100%;height:auto}
+html:not(.js) .tela > video{display:none}
 .tocar{display:none;position:absolute;inset:0;width:100%}
 .js .tocar{display:block}
 .tocar::before{content:"";position:absolute;left:0;bottom:0;width:44px;height:44px;background:rgba(4,3,5,.78)}
@@ -191,8 +200,8 @@ details > .grade-4{padding:8px 0 36px}
 .sem-trailer{margin:40px 0 0}
 
 /* ------------------------------------------------------------ key art e logo */
-.artes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:34px 24px;align-items:start}
-.arte.principal{grid-column:span 2}
+.artes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.17fr);gap:34px 24px;align-items:start}
+.arte.principal,.arte.faixa{grid-column:span 2}
 .arte.em-pe{grid-row:span 2}
 .arte img{width:100%}
 .arte figcaption b{display:block;color:var(--papel);font-weight:600}
@@ -216,15 +225,19 @@ details > .grade-4{padding:8px 0 36px}
 .regras li:last-child{border-bottom:1px solid var(--linha)}
 .regras h3{margin-bottom:16px}
 .regras .cores li{padding:0;border:0}
-.cores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px;margin-bottom:22px}
+.cores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px;margin-bottom:22px}
 .cores button{display:block;width:100%;text-align:left;font-size:14px;line-height:1.3;color:var(--texto-2)}
 .cores i{display:block;height:58px;margin-bottom:7px;border:1px solid rgba(221,218,225,.14)}
 .cores b{display:block;font-weight:600;color:var(--papel)}
 .cores button:hover i{border-color:var(--papel)}
 
 /* ------------------------------------------------------------ modos e poderes */
+.abre-modos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4.6vw,72px);align-items:center;margin-bottom:56px}
+.abre-modos .titulo{display:block;margin:0}
+.abre-modos .titulo p{margin-top:20px}
+.caixa-diabolica{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px;margin-top:48px;padding-top:22px;border-top:1px solid var(--linha-2)}
+.caixa-diabolica p{max-width:66ch}
 .modo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4.6vw,72px);align-items:start;padding-block:48px;border-top:1px solid var(--linha)}
-.modo:first-of-type{border-top:0;padding-top:6px}
 .modo:last-of-type{padding-bottom:0}
 .modo h3{font-size:clamp(30px,3vw,40px);line-height:1.02}
 .fatos{display:flex;flex-wrap:wrap;margin:10px 0 18px -18px;clip-path:inset(0 0 0 18px);font-size:16px;line-height:1.5;color:var(--texto-2)}
@@ -234,7 +247,6 @@ details > .grade-4{padding:8px 0 36px}
 .modo-texto p + p{margin-top:.9em}
 .mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mosaico .foto:first-child{grid-column:1/-1}
-.mosaico .foto:not(:first-child) img{aspect-ratio:2/1;object-position:50% 0}
 .poderes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
 .poderes img{width:100%;margin-bottom:12px;background:#0a080d}
 .nome-poder{display:block;color:var(--papel);font-size:23px;line-height:1.15;margin-bottom:2px}
@@ -258,7 +270,7 @@ details > .grade-4{padding:8px 0 36px}
 .pessoas .selo b{font:600 44px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--papel)}
 .pessoas em{display:block;font-style:normal;color:var(--texto-2);margin-bottom:4px}
 .contato{position:relative;background:#020202;overflow:hidden}
-.contato .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.62}
+.contato .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.8}
 .contato::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,5,.94),rgba(4,3,5,.72) 46%,rgba(4,3,5,.1) 82%)}
 .contato .lar{position:relative;z-index:1}
 .contato p{max-width:44ch;margin:18px 0 26px;color:var(--papel)}
@@ -306,7 +318,8 @@ html:has(#visor[open]){overflow:hidden}
   .haste ul::-webkit-scrollbar{display:none}
 }
 @media (max-width:980px){
-  .ficha-e-textos,.modo,.gente,.regras{grid-template-columns:minmax(0,1fr)}
+  .ficha-e-textos,.modo,.gente,.regras,.abre-modos,.caixa-diabolica{grid-template-columns:minmax(0,1fr)}
+  .caixa-diabolica{gap:8px}
   .artes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .arte.em-pe{grid-row:auto;grid-column:1}
   .marca{grid-column:span 6}
@@ -318,19 +331,23 @@ html:has(#visor[open]){overflow:hidden}
 }
 @media (max-width:760px){
   body{font-size:16.5px}
-  .capa-arte{height:auto;aspect-ratio:1/.88;margin-top:-10vw}
-  .capa-arte img{object-position:36% 0}
-  .capa-logo{position:relative;top:auto;right:auto;width:74%;margin:0 auto;padding-top:34px}
+  :root{--alto:calc(100vw*155/192)} /* outro recorte da mesma arte */
+  .capa-arte{margin-top:-9vw}
+  .capa-cena{--larg:100vw;left:50%;top:0;aspect-ratio:192/155;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+  .capa-olhos{clip-path:var(--olhos-cel)}
+  .capa-logo{position:relative;top:auto;left:auto;width:74%;margin:0 auto;padding-top:34px}
   .capa{display:flex;flex-direction:column}
   .capa-logo{order:-1}
-  .capa-texto .lar{margin-top:-44px;padding-bottom:36px;row-gap:20px}
+  .capa-texto .lar{padding-top:14px;padding-bottom:36px;row-gap:20px}
   .frase{font-size:31px;text-wrap:balance}
   .frase br{display:none}
   .capa-acoes{flex:1 1 100%;flex-direction:column;align-items:stretch}
   .capa-acoes .botao{justify-content:center}
   .grade,.grade-4,.destaques,.uso,.artes{grid-template-columns:minmax(0,1fr)}
-  .grade .foto,.grade .foto:nth-child(5n+1),.grade .foto:nth-child(5n+2),.arte.principal{grid-column:auto}
-  .grade-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .grade > *,.grade:not(.tres) > :nth-child(5n+1),.grade:not(.tres) > :nth-child(5n+2),.arte.principal,.arte.faixa{grid-column:auto}
+  .grade-4,.grade.angulos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .grade.angulos figcaption{font-size:15px;padding-top:8px}
+  .poderes .nome-poder small{display:block;margin:2px 0 4px}
   .poderes,.ataques{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
   .clipe{flex-basis:100%;max-width:min(100%,calc(var(--r) * 460px))}
   .marcas{grid-template-columns:minmax(0,1fr)}
