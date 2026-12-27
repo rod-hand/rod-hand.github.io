@@ -27,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -136,10 +137,10 @@ def grava_previa(video, ident, quadro):
         Image.open(Path(t) / "q.png").save(WEB / f"{ident}.webp", "WEBP", quality=80, method=6)
 
 
-def registra(ident, tipo, legenda, arquivos, data=""):
+def registra(ident, legenda, arquivos, data=""):
     """arquivos: [(rótulo em português, em inglês, caminho)]; o rótulo pode ficar vazio. O primeiro é o vídeo da página."""
     w, h, s, som, *_ = le(arquivos[0][2])
-    novo = {"id": ident, "tipo": tipo, "legenda": list(legenda), "data": data, "largura": w, "altura": h, "segundos": round(s, 1), "som": som,
+    novo = {"id": ident, "legenda": list(legenda), "data": data, "largura": w, "altura": h, "segundos": round(s, 1), "som": som,
             "arquivos": [[pt, en, Path(a).name] for pt, en, a in arquivos]}
     lista = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else []
     onde = next((i for i, x in enumerate(lista) if x["id"] == ident), None)
@@ -185,8 +186,8 @@ def corta(linha, pastas):
     if "sem_gif" not in op:
         arquivos.append(("", "", grava_gif(mp4, base, 0, float(op["gif"]) if op.get("gif") else None)))
     grava_previa(mp4, nome, float(op.get("quadro") or dur / 2))
-    registra(nome, "jogo", (pt, en), arquivos, data)
     print(f"  {nome}: " + ", ".join(f"{a.name} ({a.stat().st_size / 1e6:.1f} MB)" for _, _, a in arquivos))
+    return nome, (pt, en), arquivos, data
 
 
 if __name__ == "__main__":
@@ -198,12 +199,14 @@ if __name__ == "__main__":
     so = {x.strip() for x in a.so.split(",") if x.strip()}
     pastas = a.pasta or [Path.cwd(), a.lista.resolve().parent]
     erros = 0
-    for n, linha in enumerate(a.lista.read_text(encoding="utf-8-sig").splitlines(), 1):
-        if not linha.strip() or linha.lstrip().startswith("#") or (so and linha.split("|")[0].strip() not in so):
-            continue
-        try:
-            corta(linha, pastas)
-        except (RuntimeError, ValueError) as erro:
-            erros += 1
-            print(f"  linha {n}, {linha.split('|')[0].strip()}: {erro}", file=sys.stderr)
+    linhas = [(n, x) for n, x in enumerate(a.lista.read_text(encoding="utf-8-sig").splitlines(), 1)
+              if x.strip() and not x.lstrip().startswith("#") and (not so or x.split("|")[0].strip() in so)]
+    with ThreadPoolExecutor(3) as fila:  # o ffmpeg já usa vários núcleos: mais que isto não anda mais depressa
+        trabalhos = [(n, x, fila.submit(corta, x, pastas)) for n, x in linhas]
+        for n, linha, trabalho in trabalhos:
+            try:
+                registra(*trabalho.result())  # na ordem da lista, que é a da página
+            except (RuntimeError, ValueError) as erro:
+                erros += 1
+                print(f"  linha {n}, {linha.split('|')[0].strip()}: {erro}", file=sys.stderr)
     sys.exit(f"{erros} trecho(s) não saíram." if erros else 0)

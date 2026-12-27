@@ -1,12 +1,251 @@
 [
  {
-  "id": "goal_from_midfield",
-  "tipo": "jogo",
+  "id": "bar_and_hell",
   "legenda": [
-   "Bola na mesa, chute do meio, gol",
-   "Ball on the table, a shot from midfield, goal"
+   "Do boteco de 2002 ao inferno",
+   "From the 2002 dive bar down to hell"
   ],
-  "data": "2026-11",
+  "data": "2026-12",
+  "largura": 1170,
+  "altura": 658,
+  "segundos": 7.4,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_bar_and_hell_1170x658.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_bar_and_hell_640x360.gif"
+   ]
+  ]
+ },
+ {
+  "id": "trap_shot_spin_save",
+  "legenda": [
+   "Dominar, chutar, girar e defender",
+   "Trap, shoot, spin and save"
+  ],
+  "data": "2026-12",
+  "largura": 1170,
+  "altura": 658,
+  "segundos": 6.4,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_trap_shot_spin_save_1170x658.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_trap_shot_spin_save_640x360.gif"
+   ]
+  ]
+ },
+ {
+  "id": "steel_box_and_boss",
+  "legenda": [
+   "A caixa de aço, a mão de osso e a bola que vira olho",
+   "The steel box, the bony hand and the ball that becomes an eye"
+  ],
+  "data": "2026-12",
+  "largura": 1170,
+  "altura": 658,
+  "segundos": 6.2,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_steel_box_and_boss_1170x658.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_steel_box_and_boss_640x360.gif"
+   ]
+  ]
+ },
+ {
+  "id": "crossroads_run",
+  "legenda": [
+   "Uma volta pela Encruzilhada Infinita",
+   "A run through the Endless Crossroads"
+  ],
+  "data": "2026-12",
+  "largura": 1170,
+  "altura": 658,
+  "segundos": 6.1,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_crossroads_run_1170x658.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_crossroads_run_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "goal_at_the_bar",
+  "legenda": [
+   "Gol contra o Damião, no Bar Ponto Final",
+   "A goal against Damião, at Bar Ponto Final"
+  ],
+  "data": "2026-12",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 6.2,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_goal_at_the_bar_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_goal_at_the_bar_640x360.gif"
+   ]
+  ]
+ },
+ {
+  "id": "give_it_back",
+  "legenda": [
+   "DEVOLVE!: a mão de osso entrega a bola, e sai o gol",
+   "GIVE IT BACK!: the bony hand returns the ball, and it's a goal"
+  ],
+  "data": "2026-12",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 3.5,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_give_it_back_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_give_it_back_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "freeze",
+  "legenda": [
+   "CONGELA!: a haste do rival vira gelo",
+   "FREEZE!: the rival's rod turns to ice"
+  ],
+  "data": "2026-12",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 2.8,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_freeze_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_freeze_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "pair_and_the_claw",
+  "legenda": [
+   "Uma dupla de rivais, da partida até a garra",
+   "A pair of rivals, from the match to the claw"
+  ],
+  "data": "2026-12",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 5.8,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_pair_and_the_claw_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_pair_and_the_claw_640x360.gif"
+   ]
+  ]
+ },
+ {
+  "id": "three_roads",
+  "legenda": [
+   "Três ruas, três rivais: a escolha é sua",
+   "Three roads, three rivals: you choose"
+  ],
+  "data": "2026-12",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 4.2,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_three_roads_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_three_roads_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "prize_cooler",
+  "legenda": [
+   "O cooler do prêmio se abre",
+   "The prize cooler opens"
+  ],
+  "data": "2026-12",
+  "largura": 1920,
+  "altura": 1080,
+  "segundos": 4.1,
+  "som": false,
+  "arquivos": [
+   [
+    "",
+    "",
+    "rod_hand_clip_prize_cooler_1920x1080.mp4"
+   ],
+   [
+    "",
+    "",
+    "rod_hand_clip_prize_cooler_1280x720.gif"
+   ]
+  ]
+ },
+ {
+  "id": "nightmare",
+  "legenda": [
+   "O pesadelo, no meio da noite",
+   "The nightmare, in the middle of the night"
+  ],
+  "data": "2026-12",
   "largura": 1920,
   "altura": 1080,
   "segundos": 3.9,
@@ -15,187 +254,60 @@
    [
     "",
     "",
-    "rod_hand_clip_goal_from_midfield_1920x1080.mp4"
+    "rod_hand_clip_nightmare_1920x1080.mp4"
    ],
    [
     "",
     "",
-    "rod_hand_clip_goal_from_midfield_1280x720.gif"
+    "rod_hand_clip_nightmare_1280x720.gif"
    ]
   ]
  },
  {
-  "id": "into_the_bar",
-  "tipo": "jogo",
+  "id": "rivals",
   "legenda": [
-   "Da rua para dentro do Ponto Final",
-   "From the street into Ponto Final"
+   "Os rivais do chaveamento",
+   "The tournament's rivals"
   ],
-  "data": "2026-11",
+  "data": "2026-12",
   "largura": 1920,
   "altura": 1080,
-  "segundos": 4.5,
+  "segundos": 4.7,
   "som": false,
   "arquivos": [
    [
     "",
     "",
-    "rod_hand_clip_into_the_bar_1920x1080.mp4"
+    "rod_hand_clip_rivals_1920x1080.mp4"
    ],
    [
     "",
     "",
-    "rod_hand_clip_into_the_bar_1280x720.gif"
+    "rod_hand_clip_rivals_1280x720.gif"
    ]
   ]
  },
  {
-  "id": "goal_off_the_rebound",
-  "tipo": "jogo",
+  "id": "logo_reveal",
   "legenda": [
-   "O rival afasta, a bola volta, e é gol",
-   "The rival clears, the ball comes back, and it's a goal"
+   "A logo entra na tela de título",
+   "The logo lands on the title screen"
   ],
-  "data": "2026-11",
+  "data": "2026-12",
   "largura": 1920,
   "altura": 1080,
-  "segundos": 3.1,
+  "segundos": 6.0,
   "som": false,
   "arquivos": [
    [
     "",
     "",
-    "rod_hand_clip_goal_off_the_rebound_1920x1080.mp4"
+    "rod_hand_clip_logo_reveal_1920x1080.mp4"
    ],
    [
     "",
     "",
-    "rod_hand_clip_goal_off_the_rebound_1280x720.gif"
-   ]
-  ]
- },
- {
-  "id": "street_at_night",
-  "tipo": "jogo",
-  "legenda": [
-   "A rua do Ponto Final, de noite",
-   "The street outside Ponto Final, at night"
-  ],
-  "data": "2026-11",
-  "largura": 1920,
-  "altura": 1080,
-  "segundos": 3.6,
-  "som": false,
-  "arquivos": [
-   [
-    "",
-    "",
-    "rod_hand_clip_street_at_night_1920x1080.mp4"
-   ],
-   [
-    "",
-    "",
-    "rod_hand_clip_street_at_night_1280x720.gif"
-   ]
-  ]
- },
- {
-  "id": "someone_in_the_street",
-  "tipo": "jogo",
-  "legenda": [
-   "A luz falha, e tem alguém na rua",
-   "The light fails, and someone is out on the street"
-  ],
-  "data": "2026-10",
-  "largura": 1920,
-  "altura": 1080,
-  "segundos": 4.6,
-  "som": false,
-  "arquivos": [
-   [
-    "",
-    "",
-    "rod_hand_clip_someone_in_the_street_1920x1080.mp4"
-   ],
-   [
-    "",
-    "",
-    "rod_hand_clip_someone_in_the_street_1280x720.gif"
-   ]
-  ]
- },
- {
-  "id": "key_art",
-  "tipo": "arte",
-  "legenda": [
-   "A luz falha, e só os olhos continuam acesos",
-   "The light fails, and only the eyes stay lit"
-  ],
-  "data": "",
-  "largura": 1920,
-  "altura": 1080,
-  "segundos": 8.0,
-  "som": false,
-  "arquivos": [
-   [
-    "Com a logo",
-    "With logo",
-    "rod_hand_key_art_animated_1920x1080.mp4"
-   ],
-   [
-    "Sem a logo",
-    "No logo",
-    "rod_hand_key_art_animated_no_logo_1920x1080.mp4"
-   ],
-   [
-    "Com a logo",
-    "With logo",
-    "rod_hand_key_art_animated_960x540.gif"
-   ]
-  ]
- },
- {
-  "id": "key_arts_sequence",
-  "tipo": "arte",
-  "legenda": [
-   "As key arts em sequência",
-   "The key arts in sequence"
-  ],
-  "data": "",
-  "largura": 1920,
-  "altura": 1080,
-  "segundos": 16.8,
-  "som": false,
-  "arquivos": [
-   [
-    "",
-    "",
-    "rod_hand_key_arts_sequence_1920x1080.mp4"
-   ],
-   [
-    "",
-    "",
-    "rod_hand_key_arts_sequence_960x540.gif"
-   ]
-  ]
- },
- {
-  "id": "key_art_vertical",
-  "tipo": "arte",
-  "legenda": [
-   "Em pé, para Shorts, Reels e TikTok",
-   "Vertical, for Shorts, Reels and TikTok"
-  ],
-  "data": "",
-  "largura": 1080,
-  "altura": 1920,
-  "segundos": 5.4,
-  "som": false,
-  "arquivos": [
-   [
-    "",
-    "",
-    "rod_hand_key_art_animated_vertical_1080x1920.mp4"
+    "rod_hand_clip_logo_reveal_1280x720.gif"
    ]
   ]
  }

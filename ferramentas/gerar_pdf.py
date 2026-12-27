@@ -79,6 +79,7 @@ h3 small{font:400 8.2pt/1.25 Barlow,Arial,sans-serif;color:#a29aac}
 .fotos.tres{grid-template-columns:repeat(6,1fr);gap:7mm 5mm}
 .fotos.tres > div{grid-column:span 2}
 .fotos.tres .grande{grid-column:1/-1}
+.fotos.tres .meia{grid-column:span 3}
 .modo{display:grid;grid-template-columns:66mm 1fr;gap:7mm;align-items:start;padding:4.6mm 0;border-top:.2mm solid #2a2532}
 .modo:first-of-type{border-top:0;padding-top:0}
 .modo a.f + a.f{display:block;margin-top:2mm}
@@ -175,7 +176,7 @@ def monta(L, img):
 
     # ---- 1. capa
     um, dois = t(C.FRASE).split(". ", 1)
-    a(f'''<section class="pag capa"><img class="arte" src="{img(f"{S.ARTE}/rod_hand_key_art_1920x1080.png", 1920, q=86)}" alt="ROD HAND"><div class="veu"></div>
+    a(f'''<section class="pag capa"><img class="arte" src="{img(f"{S.ARTE}/{C.nome_arte(1)}", 1920, q=86)}" alt="ROD HAND"><div class="veu"></div>
 <div class="fim"><p class="frase">{e(um)}.<br>{e(dois)}</p>
 <div class="risco"></div><ul class="fatos">{"".join(f"<li>{e(t(f))}</li>" for f in C.FATOS_CAPA)}<li>{md(t(C.FICHA[-1][1]))}</li></ul>
 <p class="onde"><a href="{site}">{re.sub("^https://|/$", "", site)}</a> &nbsp; <a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p></div></section>''')
@@ -204,7 +205,7 @@ def monta(L, img):
       + f'</ul><p class="caixa"><b>{t(("A caixa diabólica.", "The Devil\'s Box."))}</b> {e(t(C.CAIXA_DIABOLICA))}</p>{pe()}</section>')
 
     # ---- 5 e 6. capturas: a primeira de cada página sai grande
-    escolha = (2, 17, 33, 35, 22), (1, 37, 11, 5, 40, 6, 4)
+    escolha = (91, 92, 93, 22, 17), (62, 33, 35, 54, 25, 21, 58)
     for parte, fotos in enumerate(escolha):
         a(f'<section class="pag"><div class="corpo"><h2>{t(("Capturas", "Screenshots"))}</h2>')
         if parte == 0:
@@ -226,22 +227,22 @@ def monta(L, img):
     a(f"{pe()}</section>")
 
     # ---- 8 e 9. key art, os outros ângulos e a logo
-    G, K = f"{S.LOGO}/rod_hand_logo", f"{S.ARTE}/rod_hand_key_art"
-    em_pe = f"{S.ARTE}/{C.nome_arte(4, '1080x1920')}"
+    G, capa = f"{S.LOGO}/rod_hand_logo", f"{S.ARTE}/{C.nome_arte(1)}"
+    em_pe = f"{S.ARTE}/social/with_logo/rod_hand_kick_1080x1920.png"
     a(f'''<section class="pag"><div class="corpo"><h2>{t(("Key art e logo", "Key art & logo"))}</h2><p style="margin:-2mm 0 5mm">{e(t(C.SOBRE_KEYART))}</p>
-<div class="artes"><a href="{C.SITE}{K}_1920x1080.png"><img src="{img(f"{K}_1920x1080.png", 1400)}" alt="{e(t(C.ARTES[1][2]))}"></a>{figura(em_pe, 520, C.ARTES[4][2])}</div>
+<div class="artes"><a href="{C.SITE}{capa}"><img src="{img(capa, 1400)}" alt="{e(t(C.ARTES[1][2]))}"></a>{figura(em_pe, 520, C.ARTES[1][2])}</div>
 <h3 class="sub">Logo</h3><p style="margin:-2mm 0 4mm">{e(t(C.SOBRE_LOGO))}</p>
 <div class="logos"><div><img src="{img(f"{G}_horizontal.png", 700)}" alt=""></div><div><img src="{img(f"{G}_stacked.png", 520)}" alt=""></div>
 <div class="claro"><img src="{img(f"{G}_horizontal_dark.png", 700)}" alt=""></div><div><img src="{img(f"{S.LOGO}/rod_hand_icon_512.png", 260)}" alt=""></div></div>
 <div class="regras"><div><h3>{t(("Como usar a logo", "How to use the logo"))}</h3><ul>{"".join(f"<li>{e(t(r))}</li>" for r in C.REGRAS_LOGO)}</ul></div>
 <div><h3>{t(("Cores", "Colors"))}</h3><ul class="cores">{"".join(f'<li><i style="background:#{c}"></i><b>#{c}</b><br>{e(t((pt, en)))}</li>' for c, pt, en in C.CORES)}</ul>
 <h3>{t(("Fontes", "Fonts"))}</h3><p style="font-size:8.8pt;margin-top:1mm">{e(t(C.FONTES))}</p></div></div>{pe()}</section>''')
-    a(f'<section class="pag"><div class="corpo"><h2>{t(("Os outros ângulos", "The other angles"))}</h2><p style="margin:-2mm 0 0">{e(t(C.SOBRE_ANGULOS))}</p><div class="fotos tres">')
-    a("".join(f"<div>{figura(f'{S.ARTE}/{C.nome_arte(n)}', 800, C.ARTES[n][2])}<p>{e(t(C.ARTES[n][1]))}</p></div>" for n in C.ANGULOS))
+    a(f'<section class="pag"><div class="corpo"><h2>{t(("Mais artes", "More art"))}</h2><p style="margin:-2mm 0 0">{t(("Outros ângulos da capa e cenas das partidas. Tudo foi fotografado dentro do jogo, com a luz e o filtro de tela dele, e cada arte vem com e sem a logo.", "Other angles of the cover and scenes from the matches. All of it was shot inside the game, with its own lighting and screen filter, and each piece comes with and without the logo."))}</p><div class="fotos tres">')
+    a("".join(f"<div{' class=meia' if i < 2 else ''}>{figura(f'{S.ARTE}/{C.nome_arte(n)}', 1000, C.ARTES[n][2])}<p>{e(t(C.ARTES[n][1]))}</p></div>" for i, n in enumerate((*C.ANGULOS, *C.CENAS))))
     a(f"</div>{pe()}</section>")
 
     # ---- 10. imprensa, equipe e contato
-    trailer = t(C.COM_TRAILER if C.LINK_TRAILER else C.SEM_TRAILER).replace("{link}", C.LINK_TRAILER)
+    trailer = t(C.SOBRE_TRAILER).replace("{link}", C.LINK_STEAM)
     a(f'<section class="pag"><div class="corpo"><h2>{t(("Para imprensa e criadores", "For press and creators"))}</h2><div class="uso">')
     a("".join(f"<div><h3>{e(t(nm))}</h3><p>{md(t(x) if x else trailer)}</p></div>" for nm, x in C.USO))
     a(f'''</div><div class="gente"><div><h2>{t(("Como surgiu", "How it started"))}</h2><p>{e(t(C.HISTORIA))}</p></div>

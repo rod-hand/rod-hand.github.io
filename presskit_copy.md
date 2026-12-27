@@ -18,13 +18,16 @@ Português primeiro, inglês depois. / Portuguese first, English below.
 - Origem: Brasil
 - Gênero: Terror psicológico em primeira pessoa, jogado no pebolim
 - Plataforma: PC (Windows), na Steam
-- Lançamento: A anunciar. O jogo fica pronto em dezembro de 2026
+- Página na Steam: Abrir na Steam (https://store.steampowered.com/app/5774480/Rod_Hand/)
+- Lançamento: A anunciar
 - Preço previsto: R$ 15 no Brasil, US$ 4 lá fora
 - Modos: História, 1 contra 1 local, chaveamento e Encruzilhada Infinita (roguelike)
-- Jogadores: 1, ou 2 na mesma tela. Online nos planos, sem data
+- Jogadores: 1, ou 2 na mesma tela, também pelo Remote Play Together
 - Duração: Cerca de 1 hora e 20 minutos de história. Uma partida a 7 gols dura uns 3 minutos
 - Controles: Teclado e mouse, Xbox, PlayStation e Switch, com os ícones certos na tela
-- Idiomas: Português do Brasil e inglês, em textos e interface
+- Idiomas: 11, em textos e interface: português do Brasil, inglês, espanhol (Espanha e América Latina), francês, alemão, russo, japonês, coreano e chinês (simplificado e tradicional)
+- Requisitos mínimos: Windows 10, processador de dois núcleos, 8 GB de memória, GTX 970 e 1 GB de espaço
+- Classificação: 16 anos no Brasil: violência extrema, linguagem imprópria e medo
 - Motor: Godot 4.8
 - Avisos de conteúdo: Sangue, corpos feridos, álcool e cigarro
 - Reconhecimento: Semifinalista do Brasil Direct 2027 (https://www.controlesvoadores.com.br/post/brasil-direct-2027)
@@ -37,11 +40,11 @@ Terror psicológico numa mesa de pebolim. Às 3:33, a partida desce ao inferno.
 
 ## Para uma notícia
 
-ROD HAND é um jogo de terror em primeira pessoa que se passa em uma noite, num bar de bairro, em 2002. As lutas são partidas de pebolim. É feito no Brasil por CaduceusJ, com modelos 3D de Ivy, e sai pela ACTSAN Games para PC.
+ROD HAND é um jogo de terror em primeira pessoa que se passa em uma noite, num bar de bairro, em 2002. As lutas são partidas de pebolim. É feito no Brasil por CaduceusJ, com modelos 3D de Ivy, e sai pela ACTSAN Games para PC, na Steam.
 
 ## Curta, a mesma da Steam
 
-Madrugada de 2002, num botequim de bairro. O campeão de pebolim da casa aceita jogar contra um homem de preto que sabe o nome de batismo dele, e o adversário de verdade ainda nem chegou. Terror psicológico em primeira pessoa, jogado numa mesa de pebolim.
+Entre num boteco de 2002, sente-se à mesa de pebolim e aposte sua alma. Segure as barras, libere poderes amaldiçoados, sobreviva à sabotagem demoníaca e enfrente as Encruzilhadas Infinitas neste jogo retrô de terror psicológico em primeira pessoa.
 
 ## Completa
 
@@ -98,7 +101,7 @@ A estrada começa no asfalto, vira terra e mato e termina no inferno. A meta sã
 
 2 jogadores, mesma tela · 4 arenas · 5, 7 ou 10 gols · Poderes ligados ou não
 
-Cada um com o seu aparelho: um controle, ou o teclado com o mouse. Os dois escolhem personagem, arena, gols e poderes: o jogador 1 é o verde, e o 2, o azul. Três personagens vêm abertos, e terminar a história libera os outros cinco. O multijogador online, pela Steam, está nos planos, sem data.
+Cada um com o seu aparelho: um controle, ou o teclado com o mouse. Os dois escolhem personagem, arena, gols e poderes: o jogador 1 é o verde, e o 2, o azul. Três personagens vêm abertos, e terminar a história libera os outros cinco.
 
 ## Poderes e ataques
 
@@ -131,7 +134,7 @@ ROD HAND começou em agosto de 2026 como um protótipo de pebolim: uma mesa, a f
 ## Para imprensa e criadores
 
 - Pode usar: As capturas, os clipes, a logo, as key arts e os textos são livres para matérias, análises, vídeos, transmissões e outras divulgações do ROD HAND. Só não podem ser vendidos, usados em outro produto nem alterados de um jeito que engane sobre o jogo.
-- Trailer, clipes e build: O trailer tem 4min22, narrado em inglês, e ainda não tem link público. Para receber o trailer, clipes de jogo ou uma build, escreva para joaoanisiomn@gmail.com.
+- Trailer, clipes e build: O trailer de gameplay, de 1 minuto, vem no press kit. O outro, de 4min22 e narrado em inglês, está na página da Steam (https://store.steampowered.com/app/5774480/Rod_Hand/). Para receber o arquivo dele, outros clipes ou uma build, escreva para joaoanisiomn@gmail.com.
 - Como citar: Nome do jogo: ROD HAND. Crédito das imagens: CaduceusJ / ACTSAN Games.
 - Avisos de conteúdo: Sangue, corpos feridos, álcool e cigarro. As capturas do inferno e da madrugada são as mais fortes.
 - O fim da história: Se você jogou uma build, deixe o fim da história fora da matéria ou do vídeo até o lançamento. Ele é de quem joga.
@@ -139,7 +142,7 @@ ROD HAND começou em agosto de 2026 como um protótipo de pebolim: uma mesa, a f
 
 ## Contato
 
-Imprensa, criadores de conteúdo de terror e parceiros de divulgação: peça a build, o trailer ou uma conversa.
+Imprensa, criadores de conteúdo de terror e parceiros de divulgação: peça uma build, clipes ou uma conversa.
 
 joaoanisiomn@gmail.com
 LinkedIn: João Anisio Marinho da Nobrega, https://www.linkedin.com/in/jo%C3%A3o-anisio-marinho-da-nobrega-096358204/
@@ -158,13 +161,16 @@ LinkedIn: João Anisio Marinho da Nobrega, https://www.linkedin.com/in/jo%C3%A3o
 - Based in: Brazil
 - Genre: First-person psychological horror, played on a foosball table
 - Platform: PC (Windows), on Steam
-- Release: To be announced. The game will be complete in December 2026
+- Steam page: Open on Steam (https://store.steampowered.com/app/5774480/Rod_Hand/)
+- Release: To be announced
 - Expected price: US$ 4, and R$ 15 in Brazil
 - Modes: Story, local 1v1, tournament and Endless Crossroads (roguelike)
-- Players: 1, or 2 on the same screen. Online play is planned, with no date
+- Players: 1, or 2 on the same screen, also through Remote Play Together
 - Length: About 1 hour 20 minutes of story. A first-to-7 match takes about 3 minutes
 - Controls: Keyboard and mouse, Xbox, PlayStation and Switch controllers, with matching button prompts
-- Languages: English and Brazilian Portuguese, text and interface
+- Languages: 11, text and interface: English, Brazilian Portuguese, Spanish (Spain and Latin America), French, German, Russian, Japanese, Korean and Chinese (Simplified and Traditional)
+- Minimum specs: Windows 10, dual-core CPU, 8 GB of RAM, GTX 970 and 1 GB of storage
+- Age rating: 16 in Brazil: extreme violence, strong language and fear
 - Engine: Godot 4.8
 - Content warnings: Blood, wounded bodies, alcohol and smoking
 - Recognition: Semifinalist, Brasil Direct 2027 (https://www.controlesvoadores.com.br/post/brasil-direct-2027)
@@ -177,11 +183,11 @@ Psychological horror on a foosball table. At 3:33 a.m., the match goes down to h
 
 ## For a news post
 
-ROD HAND is a first-person horror game set over one night in a neighborhood bar in Brazil, in 2002. The fights are foosball matches. It's made in Brazil by CaduceusJ, with 3D models by Ivy, and ACTSAN Games is publishing it on PC.
+ROD HAND is a first-person horror game set over one night in a neighborhood bar in Brazil, in 2002. The fights are foosball matches. It's made in Brazil by CaduceusJ, with 3D models by Ivy, and ACTSAN Games is publishing it on PC, through Steam.
 
 ## Short, same as on Steam
 
-Brazil, 2002, late at night in a neighborhood bar. The bar's foosball champion agrees to play a man in black who knows his given name, and the real opponent hasn't even arrived yet. First-person psychological horror, played on a foosball table.
+Step into a 2002 dive bar, take your place at the foosball table, and wager your soul. Grip the rods, unleash cursed powers, survive demonic sabotage, and face the Endless Crossroads in this retro first-person psychological horror game.
 
 ## Full
 
@@ -238,7 +244,7 @@ The road starts on asphalt, turns to dirt and scrub, and ends in hell. The goal 
 
 2 players, same screen · 4 arenas · 5, 7 or 10 goals · Powers on or off
 
-Each player on their own device: a controller, or the keyboard with the mouse. Both pick character, arena, goals and powers: player 1 is green, and player 2 is blue. Three characters come unlocked, and finishing the story opens the other five. Online multiplayer through Steam is planned, with no date.
+Each player on their own device: a controller, or the keyboard with the mouse. Both pick character, arena, goals and powers: player 1 is green, and player 2 is blue. Three characters come unlocked, and finishing the story opens the other five.
 
 ## Powers and attacks
 
@@ -271,7 +277,7 @@ ROD HAND started in August 2026 as a foosball prototype: one table, the ball phy
 ## For press and creators
 
 - Free to use: The screenshots, clips, logo, key art and texts are free to use in articles, reviews, videos, streams and other coverage of ROD HAND. They just can't be sold, used in another product or altered in a way that misrepresents the game.
-- Trailer, clips and build: The trailer runs 4:22, narrated in English, and has no public link yet. To get the trailer, gameplay clips or a build, write to joaoanisiomn@gmail.com.
+- Trailer, clips and build: The 1-minute gameplay trailer comes with the press kit. The other one, 4:22 and narrated in English, is on the Steam page (https://store.steampowered.com/app/5774480/Rod_Hand/). To get its file, more clips or a build, write to joaoanisiomn@gmail.com.
 - How to credit: Name of the game: ROD HAND. Image credit: CaduceusJ / ACTSAN Games.
 - Content warnings: Blood, wounded bodies, alcohol and smoking. The hell and small-hours screenshots are the strongest.
 - The ending: If you played a build, please leave the end of the story out of your article or video until release. It belongs to the players.
@@ -279,7 +285,7 @@ ROD HAND started in August 2026 as a foosball prototype: one table, the ball phy
 
 ## Contact
 
-Press, horror content creators and marketing partners: ask for the build, the trailer or a conversation.
+Press, horror content creators and marketing partners: ask for a build, clips or a conversation.
 
 joaoanisiomn@gmail.com
 LinkedIn: João Anisio Marinho da Nobrega, https://www.linkedin.com/in/jo%C3%A3o-anisio-marinho-da-nobrega-096358204/

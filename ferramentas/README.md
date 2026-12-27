@@ -16,12 +16,11 @@ Não edite `index.html`, `en/index.html` nem os textos gerados à mão: a próxi
 | Quero | Onde |
 |---|---|
 | Mudar um texto, em português ou inglês | `conteudo.py`: cada texto é um par (português, inglês) |
-| Pôr o link do trailer | `LINK_TRAILER`, no começo do `conteudo.py` |
-| Pôr a página da Steam | `LINK_STEAM`, logo abaixo |
+| Trocar o endereço da Steam | `LINK_STEAM`, no começo do `conteudo.py` |
+| Trocar o trailer | `TRAILER`, logo abaixo; veja a seção do trailer |
 | Trocar a data de atualização | `ATUALIZADO` e `ATUALIZADO_ISO`; conte a mudança em `NOVIDADES` |
 | Trocar ou pôr capturas, logo ou key arts | `trazer_imagens.py`, abaixo |
 | Pôr clipes e GIFs do jogo | `cortar_clipes.py`, abaixo |
-| Refazer as key arts animadas | `animar_key_art.py` |
 
 O site publica o que estiver na `main`.
 
@@ -33,9 +32,11 @@ As imagens prontas ficam no acervo do jogo, com nomes curtos e numerados. Este c
 python ferramentas/trazer_imagens.py "C:\pasta\do\acervo"
 ```
 
+Todas as imagens do kit são do jogo rodando, só com a luz e o filtro de tela dele. As 6 de `01_screenshots/steam/` são cópias das que estão na loja, e se trocam à mão.
+
 Imagem nova precisa de uma linha no `conteudo.py`, com o número dela: `CAPTURAS` (nome, legenda e descrição) ou `ARTES`. As capturas da página são as de `PRINCIPAIS`; as outras ficam em `GRUPOS`, por assunto. Enquanto a linha não existir, o comando avisa e deixa a imagem de fora.
 
-Se a logo ou a capa mudou, refaça o que sai delas (versão preta, SVG, ícones, faixa, versões leves em JPG, cápsula pequena, paleta e a imagem que aparece quando alguém compartilha o link) e gere a página:
+Se a logo ou a capa mudou, refaça o que sai delas (tamanhos menores, ícones, versões leves em JPG, paleta e a imagem que aparece quando alguém compartilha o link) e gere a página:
 
 ```bash
 python ferramentas/gerar_artes.py
@@ -65,6 +66,16 @@ python ferramentas/gerar_site.py
 ```
 
 De cada trecho saem o MP4 em alta, um GIF de até 10 MB e a prévia da página. As opções (sem som, sem GIF, GIF mais curto, quadro parado) estão explicadas no começo do `cortar_clipes.py`. Para tirar um clipe da página, apague a entrada dele em `04_trailers_and_gifs/clipes.json`.
+
+## Trailer
+
+O arquivo em alta fica em `04_trailers_and_gifs/`, com o nome que está em `TRAILER`. A página toca uma versão leve, feita dele:
+
+```bash
+ffmpeg -y -i 04_trailers_and_gifs/rod_hand_gameplay_trailer_1920x1080.mp4 -vf "scale=1280:-2:flags=area,fps=30" -c:v libx264 -crf 26 -maxrate 3500k -bufsize 7M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart web/clipes/gameplay_trailer.mp4
+```
+
+O quadro parado é `web/clipes/gameplay_trailer.webp`. O GitHub recusa arquivo acima de 100 MB, então o trailer de 4min22 fica só na Steam.
 
 ## Os botões de baixar
 

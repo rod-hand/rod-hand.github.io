@@ -85,18 +85,6 @@
     olho.observe(v);
   });
 
-  // O YouTube só é chamado depois do clique.
-  $$('.trailer[data-youtube]').forEach(a => a.addEventListener('click', e => {
-    if (!a.dataset.youtube || location.protocol === 'file:' || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    const caixa = Object.assign(document.createElement('div'), { className: 'trailer' });
-    caixa.append(Object.assign(document.createElement('iframe'), {
-      src: `https://www.youtube-nocookie.com/embed/${a.dataset.youtube}?autoplay=1&rel=0`, title: 'ROD HAND, trailer', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true,
-    }));
-    a.replaceWith(caixa);
-    caixa.firstChild.focus();
-  }));
-
   // ---------------------------------------------------------------- "Baixar tudo": o ZIP é montado aqui, com os arquivos do site
   const Z = JSON.parse($('#zips').textContent);
   const passo = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 8; k--;) n = n & 1 ? n >>> 1 ^ 0xEDB88320 : n >>> 1; return n; });

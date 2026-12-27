@@ -10,8 +10,9 @@ Uso:  python ferramentas/trazer_imagens.py "C:\\pasta\\do\\acervo"
 A pasta do acervo tem 01_screenshots/pt_br, 01_screenshots/en, 02_logos_and_branding e
 03_key_art_and_thumbnails. O que não estiver lá fica como está no kit. Depois, gere de novo:
       python ferramentas/gerar_artes.py
-      python ferramentas/animar_key_art.py      (só se a capa mudou)
       python ferramentas/gerar_site.py
+
+As capturas de 01_screenshots/steam são cópias das que estão na página da loja: mudou lá, troque aqui à mão.
 """
 import re
 import shutil
@@ -24,7 +25,7 @@ import conteudo as C  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 FOTO, LOGO, ARTE = "01_screenshots", "02_logos_and_branding", "03_key_art_and_thumbnails"
 COR = {None: "", "_branca": "_white", "_escura": "_dark"}
-SEGUNDA = ("rod_hand_", "alternate/rod_hand_alternate_")  # as cápsulas têm um segundo conjunto, com outra arte
+SEM = {"with_logo": "", "no_logo": "_no_logo", "wishlist": "_wishlist"}  # o nome diz qual é, mesmo depois de baixado
 
 
 def captura(m):
@@ -33,23 +34,19 @@ def captura(m):
 
 
 def arte(m):
-    n, tamanho = int(m[1]), m[2] or "1920x1080"
-    return n in C.ARTES and f"{ARTE}/{C.nome_arte(n, tamanho)}"
+    n = int(m[2])
+    return n in C.ARTES and f"{ARTE}/{C.nome_arte(n, m[1] == 'with_logo')}"
 
 
 REGRAS = [  # (nome no acervo, nome no kit)
     (FOTO + r"/(pt_br|en)/(\d+)_\w+\.png", captura),
-    (ARTE + r"/(\d+)_[a-z_]+?(?:_(\d+x\d+))?\.png", arte),
-    (ARTE + r"/capa_sem_titulo_(\d+x\d+)\.png", lambda m: f"{ARTE}/rod_hand_key_art_no_logo_{m[1]}.png"),
-    (ARTE + r"/capsulas_steam/(opcao_c\w+/)?library_hero_(\d+x\d+)\.png",
-     lambda m: f"{ARTE}/steam_capsules/{SEGUNDA[bool(m[1])]}library_hero_{m[2]}.png"),
-    (ARTE + r"/capsulas_steam/(opcao_c\w+/)?(\w+)_capsule_(\d+x\d+)\.png",
-     lambda m: f"{ARTE}/steam_capsules/{SEGUNDA[bool(m[1])]}capsule_{m[2]}_{m[3]}.png"),
-    (ARTE + r"/redes/arte_com_nome_(\d+x\d+)\.png", lambda m: f"{ARTE}/social/rod_hand_social_{m[1]}.png"),
-    (ARTE + r"/redes/wishlist_(\d+x\d+)\.png", lambda m: f"{ARTE}/social/rod_hand_wishlist_{m[1]}.png"),
-    (ARTE + r"/redes/avatar_\w+?_(\d+)\.png", lambda m: f"{ARTE}/social/rod_hand_avatar_{m[1]}x{m[1]}.png"),
-    (ARTE + r"/redes/capa_do_x_(\d+x\d+)\.png", lambda m: f"{ARTE}/social/rod_hand_x_header_{m[1]}.png"),
-    (ARTE + r"/redes/capa_do_youtube_(\d+x\d+)\.png", lambda m: f"{ARTE}/social/rod_hand_youtube_banner_{m[1]}.png"),
+    (ARTE + r"/(with_logo|no_logo)/(\d+)_\w+_1920x1080\.png", arte),
+    (ARTE + r"/capsulas_steam/(with_logo|no_logo)/(\w+?)_(\d+x\d+)\.png",
+     lambda m: f"{ARTE}/steam_capsules/{m[1]}/rod_hand_{m[2]}{SEM[m[1]]}_{m[3]}.png"),
+    (ARTE + r"/capsulas_steam/logo_only/library_logo_1280x720\.png",
+     lambda m: f"{ARTE}/steam_capsules/logo_only/rod_hand_library_logo_1280x720.png"),
+    (ARTE + r"/redes/(with_logo|no_logo|wishlist)/(\w+?)_(\d+x\d+)\.png",
+     lambda m: f"{ARTE}/social/{m[1]}/rod_hand_{m[2]}{SEM[m[1]]}_{m[3]}.png"),
     (LOGO + r"/rod_hand_logo_(horizontal|empilhada)(_branca|_escura)?\.png",
      lambda m: f"{LOGO}/rod_hand_logo_{'stacked' if m[1] == 'empilhada' else m[1]}{COR[m[2]]}.png"),
     (LOGO + r"/icones/icone_512\.png", lambda m: f"{LOGO}/rod_hand_icon_black_512.png"),
