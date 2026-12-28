@@ -972,6 +972,10 @@ USO = [
     (("Música", "Music"),
      ("A trilha é original, composta por CaduceusJ.", "The soundtrack is original, composed by CaduceusJ.")),
 ]
+CHAMADA_STEAM = (
+    "Coloque o jogo na lista de desejos, e a Steam avisa quando ele sair.",
+    "Add the game to your wishlist, and Steam will let you know when it comes out.",
+)
 SOBRE_TRAILER = (
     "O trailer de gameplay, de 1 minuto, vem no press kit. O outro, de 4min22 e narrado em inglês, está na "
     "[página da Steam]({link}). Para receber o arquivo dele, outros clipes ou uma build, escreva para " + EMAIL + ".",
