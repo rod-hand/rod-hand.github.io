@@ -1,6 +1,7 @@
 # ROD HAND: textos do press kit / press kit texts
 
 https://rod-hand.github.io/ · joaoanisiomn@gmail.com
+Steam: https://store.steampowered.com/app/5774480/Rod_Hand/
 
 Português primeiro, inglês depois. / Portuguese first, English below.
 

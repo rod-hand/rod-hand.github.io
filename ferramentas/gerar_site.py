@@ -257,10 +257,17 @@ class Pagina:
                 f'<button class="tocar" type="button" data-nome="{e(leg)}" aria-label="{e(self.t(("Tocar", "Play")))}: {e(leg)}"></button></div>'
                 f'<figcaption><b>{e(leg)}</b><small>{e(self.t(nota))}</small><span class="links">{"".join(itens)}</span></figcaption></figure>')
 
+    def steam(self, rotulo):
+        """O botão da página na loja: o único amarelo do site, para saltar aos olhos."""
+        return f'<a class="botao cheio steam" href="{e(C.LINK_STEAM)}">{STEAM}<span>{rotulo}</span></a>'
+
     def copia(self, alvo, quem):
         rot = self.t(("Copiar", "Copy"))
         return (f'<button class="copiar" type="button" data-copia="{e(alvo)}" aria-label="{rot}: {e(quem)}">{rot}</button>')
 
+
+# o símbolo da Steam vem do Simple Icons (CC0)
+STEAM = ("""<svg class="simbolo" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>""")
 
 BONECO = ('<span class="boneco" aria-hidden="true"><svg viewBox="0 0 19 40"><path d="M6.5 0h6l1 1.5v5L12.3 8H6.7L5.5 6.5v-5z" fill="#4a3018"/>'
           '<path d="M3 8.6 5 7.6h9l2 1 .6 9-2.4 3.4H4.8L2.4 17.6z" fill="#e3a81e"/><path d="M12.2 7.6H14l2 1 .6 9-2.4 3.4h-2.4z" fill="#a8740f"/>'
@@ -403,7 +410,7 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
         else:
             a(f'<a data-pagina data-idioma="{sigla.lower()}" lang="{("pt-BR", "en")[i]}" hreflang="{("pt-BR", "en")[i]}" href="{alvo}">{sigla}<span class="oculto">, {nome}</span></a>')
     a(f"""</div>
-{P.zip('press_kit', ('Baixar tudo', 'Download all'), True)}
+{P.steam(t(('<span class="largo">Ver na </span>Steam', '<span class="largo">View on </span>Steam')))}
 </div></div>
 <nav class="haste" aria-label="{t(('Seções', 'Sections'))}"><ul>""")
     a("".join(f'<li><a href="#{i}">{e(t(n))}</a></li>' for i, n in NAV))
@@ -419,9 +426,9 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
 <div class="capa-texto"><div class="lar">
 <p class="frase">{quebra(t(C.FRASE))}</p>
 <div class="capa-acoes">
+{P.steam(t(('Lista de desejos na Steam', 'Wishlist on Steam')))}
 {P.zip('press_kit', ('Baixar tudo', 'Download all'), True)}
 <a class="botao" href="#video">{t(("Ver o trailer", "Watch the trailer"))}</a>
-<a class="botao" href="{e(C.LINK_STEAM)}">{t(("Ver na Steam", "View on Steam"))}</a>
 <a class="botao" href="{u(PDFS[L])}">{t(('Ver em PDF', 'View as PDF'))} <small>{tamanho(PDFS[L], L)}</small></a>
 <a class="botao" href="#contato">{t(('Falar com a gente', 'Get in touch'))}</a>
 </div>
@@ -496,6 +503,16 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
     a(f'<div class="sub"><h3>{t(("Clipes e GIFs", "Clips and GIFs"))}</h3></div><p class="intro">{e(t(C.SOBRE_CLIPES))}</p>')
     a('<div class="clipes">' + "".join(P.clipe(c, n < maiores) for n, c in enumerate(tem_clipes)) + "</div>")
     a("</div></section>")
+
+    # ---------------------------------------------------------------- faixa da Steam
+    vitrine = f"{ARTE}/steam_capsules/with_logo/rod_hand_header_capsule_920x430.png"
+    a(f"""<section class="bloco na-steam" id="steam"><div class="lar">
+<a class="vitrine" href="{e(C.LINK_STEAM)}" tabindex="-1" aria-hidden="true"><img src="{u(previa(vitrine, 920, 'arte', 82))}" width="920" height="430" loading="lazy" decoding="async" alt=""></a>
+<div><h2>{t(("ROD HAND está na Steam", "ROD HAND is on Steam"))}</h2>
+<p>{e(t(C.CHAMADA_STEAM))}</p>
+{P.steam(t(("Lista de desejos na Steam", "Wishlist on Steam")))}
+<p class="endereco"><a href="{e(C.LINK_STEAM)}">store.steampowered.com/app/5774480</a>{P.copia(C.LINK_STEAM, t(("link da Steam", "Steam link")))}</p></div>
+</div></section>""")
 
     # ---------------------------------------------------------------- key art e logo
     com, sem = ("Com a logo", "With logo"), ("Sem a logo", "No logo")
@@ -630,7 +647,7 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
 <div class="lar"><h2>{t(('Contato', 'Contact'))}</h2>
 <p>{e(t(C.CONTATO))}</p>
 <a class="email" href="mailto:{C.EMAIL}">{C.EMAIL}</a>
-<div class="contato-links">{P.copia(C.EMAIL, 'e-mail')}<a href="{C.LINKEDIN}">LinkedIn: {C.LINKEDIN_NOME}</a><a href="{u('presskit_copy.md')}" download="rod_hand_texts.txt">{t(('Todos os textos num arquivo só', 'All the texts in one file'))}</a></div>
+<div class="contato-links">{P.copia(C.EMAIL, 'e-mail')}<a href="{e(C.LINK_STEAM)}">{t(('ROD HAND na Steam', 'ROD HAND on Steam'))}</a><a href="{C.LINKEDIN}">LinkedIn: {C.LINKEDIN_NOME}</a><a href="{u('presskit_copy.md')}" download="rod_hand_texts.txt">{t(('Todos os textos num arquivo só', 'All the texts in one file'))}</a></div>
 </div></section>
 </main>
 <footer class="rodape"><div class="lar">
@@ -644,7 +661,7 @@ if(document.fonts)['400 1em Barlow','600 1em Barlow','600 1em "Barlow Condensed"
     a("".join(f"<dt>{e(t(d))}</dt><dd>{e(t(x))}</dd>" for d, x in C.NOVIDADES))
     a(f"""</dl></details>
 <div class="rodape-fim"><p>ROD HAND © 2026 CaduceusJ. {t(('Publicado pela ACTSAN Games.', 'Published by ACTSAN Games.'))}</p>
-<p><a href="{GITHUB}/blob/main/LICENSE">{t(('Condições de uso', 'Terms of use'))}</a></p><p>{t(('Atualizado em', 'Updated on'))} <time datetime="{C.ATUALIZADO_ISO}">{t(C.ATUALIZADO)}</time></p></div>
+<p><a href="{e(C.LINK_STEAM)}">{t(('Página na Steam', 'Steam page'))}</a></p><p><a href="{GITHUB}/blob/main/LICENSE">{t(('Condições de uso', 'Terms of use'))}</a></p><p>{t(('Atualizado em', 'Updated on'))} <time datetime="{C.ATUALIZADO_ISO}">{t(C.ATUALIZADO)}</time></p></div>
 </div></footer>
 <dialog id="visor" aria-label="{t(('Imagem ampliada', 'Enlarged image'))}"><div class="visor-foto"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""></div>
 <div class="visor-barra"><p><span class="visor-legenda"></span><small class="visor-conta"></small></p>
@@ -672,7 +689,7 @@ def quebra(frase):
 def copia_md():
     """presskit_copy.md: todos os textos do kit, em português e depois em inglês, para colar onde precisar."""
     partes = ["# ROD HAND: textos do press kit / press kit texts\n",
-              f"{C.SITE} · {C.EMAIL}\n\nPortuguês primeiro, inglês depois. / Portuguese first, English below.\n"]
+              f"{C.SITE} · {C.EMAIL}\nSteam: {C.LINK_STEAM}\n\nPortuguês primeiro, inglês depois. / Portuguese first, English below.\n"]
     for L in (0, 1):
         t = lambda par: par[L]  # noqa: B023
         a = partes.append

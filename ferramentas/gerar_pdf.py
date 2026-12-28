@@ -47,6 +47,10 @@ small{font-size:8.2pt;color:#a29aac}
 .fatos li{position:relative;padding-left:4mm}
 .fatos li::before{content:"·";position:absolute;left:0;width:4mm;text-align:center}
 .capa .onde{margin-top:3mm}
+.steam{display:inline-flex;align-items:center;gap:2.4mm;padding:2.6mm 5mm 3mm;background:#e3a81e;color:#120c02;font:600 15pt/1.1 "Barlow Condensed",Arial,sans-serif;text-decoration:none}
+.steam svg{width:5.6mm;height:5.6mm;fill:currentColor}
+.steam + span{margin-left:4mm}
+.capa .steam{margin-top:5mm}
 .dois{display:grid;grid-template-columns:78mm 1fr;gap:10mm;align-items:start}
 .comanda{background:#dcd9e1;color:#141118;padding:7mm 6.5mm 6mm}
 .comanda h2{color:#141118;font-size:24pt;margin:0 0 3mm;padding-bottom:3.4mm;border-bottom:.5mm solid #141118}
@@ -174,10 +178,14 @@ def monta(L, img):
     H = [f'<!DOCTYPE html><html lang="{("pt-BR", "en")[L]}"><head><meta charset="utf-8"><title>ROD HAND, press kit</title><style>{S.css_fontes()}{ESTILO}</style></head><body>']
     a = H.append
 
+    loja = (f'<a class="steam" href="{C.LINK_STEAM}">{S.STEAM}{t(("Lista de desejos na Steam", "Wishlist on Steam"))}</a>'
+            f'<span><a href="{C.LINK_STEAM}">store.steampowered.com/app/5774480</a></span>')
+
     # ---- 1. capa
     um, dois = t(C.FRASE).split(". ", 1)
     a(f'''<section class="pag capa"><img class="arte" src="{img(f"{S.ARTE}/{C.nome_arte(1)}", 1920, q=86)}" alt="ROD HAND"><div class="veu"></div>
 <div class="fim"><p class="frase">{e(um)}.<br>{e(dois)}</p>
+<p>{loja}</p>
 <div class="risco"></div><ul class="fatos">{"".join(f"<li>{e(t(f))}</li>" for f in C.FATOS_CAPA)}<li>{md(t(C.FICHA[-1][1]))}</li></ul>
 <p class="onde"><a href="{site}">{re.sub("^https://|/$", "", site)}</a> &nbsp; <a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p></div></section>''')
 
@@ -247,7 +255,7 @@ def monta(L, img):
     a("".join(f"<div><h3>{e(t(nm))}</h3><p>{md(t(x) if x else trailer)}</p></div>" for nm, x in C.USO))
     a(f'''</div><div class="gente"><div><h2>{t(("Como surgiu", "How it started"))}</h2><p>{e(t(C.HISTORIA))}</p></div>
 <div><h2>{t(("Quem faz", "Who makes it"))}</h2><ul>{"".join(f"<li><b>{nm}</b>, {e(t(p)[0].lower() + t(p)[1:])}. {e(t(x))}</li>" for nm, p, x in C.EQUIPE)}</ul></div></div>
-<div class="contato"><p>{e(t(C.CONTATO))}</p><a class="email" href="mailto:{C.EMAIL}">{C.EMAIL}</a><p><a href="{C.LINKEDIN}">LinkedIn: {C.LINKEDIN_NOME}</a></p></div>
+<div class="contato"><p>{e(t(C.CONTATO))}</p><a class="email" href="mailto:{C.EMAIL}">{C.EMAIL}</a><p><a href="{C.LINKEDIN}">LinkedIn: {C.LINKEDIN_NOME}</a></p><p style="margin-top:5mm">{loja}</p></div>
 <div class="terceiros"><h3>{t(("Licenças de terceiros", "Third-party licenses"))}</h3>{"<br>".join(e(x) for x in C.TERCEIROS)}<br>{e(t(C.TERCEIROS_FIM))}</div>
 {pe()}</section>{CABE}</body></html>''')
     return "\n".join(H)
