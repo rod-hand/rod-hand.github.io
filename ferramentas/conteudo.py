@@ -437,9 +437,11 @@ CAPTURAS = {
          "PLAY: one piece on the counter for each mode"),
         (
             "A tela JOGAR é um balcão de bar com uma peça para cada modo: a comanda da história, o pebolinho do "
-            "multijogador, a taça do chaveamento e a maquete da Encruzilhada Infinita.",
+            "multijogador, a taça do chaveamento e a garagem da Encruzilhada Infinita, com a porta de enrolar aberta "
+            "para a estrada.",
             "The PLAY screen is a bar counter with one piece for each mode: the story's tab, multiplayer's little "
-            "foosball table, the tournament's trophy and the Endless Crossroads model.",
+            "foosball table, the tournament's trophy and the Endless Crossroads garage, with its roll-up door open "
+            "onto the road.",
         )),
     39: (("dois_jogadores", "two_players"),
         ("1 contra 1: personagem, arena, gols e poderes",
@@ -479,10 +481,10 @@ CAPTURAS = {
         ("Quatro níveis, de “Jogo quase nunca” a “Mão de Haste”",
          "Four levels, from “I almost never play” to “Rod Hand”"),
         (
-            "A escolha da dificuldade: quatro manoplas, de “Jogo quase nunca” a “Mão de Haste”, a última enrolada "
-            "em correntes.",
-            "Picking the difficulty: four handles, from “I almost never play” to “Rod Hand”, the last one wrapped "
-            "in chains.",
+            "A escolha da dificuldade: quatro mesinhas de um boneco só, de “Jogo quase nunca” a “Mão de Haste”, a "
+            "última rachada e em brasa.",
+            "Picking the difficulty: four tiny tables with a single player each, from “I almost never play” to “Rod "
+            "Hand”, the last one cracked and glowing like embers.",
         )),
     44: (("fim_da_caminhada", "end_of_the_walk"),
         ("Fim da caminhada, com doze encruzilhadas vencidas",
@@ -792,10 +794,10 @@ FOTOS_PODERES = [57, 50, 12]
 # ------------------------------------------------------------------ modos
 ABRE_MODOS = (
     "A opção JOGAR do menu é um balcão de bar com uma peça para cada modo: a comanda é a história; o pebolinho, o 1 contra 1; "
-    "a taça de 2001, o chaveamento; e a maquete, a Encruzilhada Infinita. As duas últimas ficam presas por correntes e "
+    "a taça de 2001, o chaveamento; e a garagem, a Encruzilhada Infinita. As duas últimas ficam presas por correntes e "
     "cadeado até você terminar a história.",
     "PLAY, in the menu, is a bar counter with one piece for each mode: the tab is the story; the little foosball table, "
-    "local 1v1; the 2001 trophy, the tournament; and the scale model, the Endless Crossroads. The last two stay chained and "
+    "local 1v1; the 2001 trophy, the tournament; and the garage, the Endless Crossroads. The last two stay chained and "
     "padlocked until you finish the story.",
 )
 FOTO_MODOS = 38
@@ -808,13 +810,13 @@ MODOS = [
             ["Uma noite inteira, das 21:30 às 3:33, com o relógio da parede marcando a hora. Entre uma partida e outra, "
              "dá para andar pelo bar, puxar conversa, tomar cerveja e fumar na calçada.",
              "O progresso fica em três comandas, e o papel vai ficando mais surrado e manchado conforme a noite avança. A "
-             "dificuldade vai de “Jogo quase nunca” a “Mão de Haste”, cada nível numa manopla. A última vem enrolada em "
-             "correntes."],
+             "dificuldade vai de “Jogo quase nunca” a “Mão de Haste”, cada nível numa mesinha de um boneco só. A última vem "
+             "rachada e em brasa."],
             ["One whole night, from 9:30 p.m. to 3:33 a.m., with the clock on the wall keeping the hour. Between matches, "
              "you can walk around the bar, strike up a conversation, have a beer and smoke on the sidewalk.",
              "Progress is kept on three bar tabs, and the paper gets more worn and stained as the night goes on. The "
-             "difficulty runs from “I almost never play” to “Rod Hand”, each level on a rod handle. The last one comes "
-             "wrapped in chains."]),
+             "difficulty runs from “I almost never play” to “Rod Hand”, each level on a tiny table with a single player. The "
+             "last one comes cracked and glowing like embers."]),
         "fotos": [33, 7, 35, 37, 43],
     },
     {

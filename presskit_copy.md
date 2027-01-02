@@ -70,7 +70,7 @@ Terminar a história abre mais dois modos. O chaveamento é um campeonato de oit
 
 ## Modos de jogo
 
-A opção JOGAR do menu é um balcão de bar com uma peça para cada modo: a comanda é a história; o pebolinho, o 1 contra 1; a taça de 2001, o chaveamento; e a maquete, a Encruzilhada Infinita. As duas últimas ficam presas por correntes e cadeado até você terminar a história.
+A opção JOGAR do menu é um balcão de bar com uma peça para cada modo: a comanda é a história; o pebolinho, o 1 contra 1; a taça de 2001, o chaveamento; e a garagem, a Encruzilhada Infinita. As duas últimas ficam presas por correntes e cadeado até você terminar a história.
 
 ### História
 
@@ -78,7 +78,7 @@ A opção JOGAR do menu é um balcão de bar com uma peça para cada modo: a com
 
 Uma noite inteira, das 21:30 às 3:33, com o relógio da parede marcando a hora. Entre uma partida e outra, dá para andar pelo bar, puxar conversa, tomar cerveja e fumar na calçada.
 
-O progresso fica em três comandas, e o papel vai ficando mais surrado e manchado conforme a noite avança. A dificuldade vai de “Jogo quase nunca” a “Mão de Haste”, cada nível numa manopla. A última vem enrolada em correntes.
+O progresso fica em três comandas, e o papel vai ficando mais surrado e manchado conforme a noite avança. A dificuldade vai de “Jogo quase nunca” a “Mão de Haste”, cada nível numa mesinha de um boneco só. A última vem rachada e em brasa.
 
 ### Chaveamento
 
@@ -213,7 +213,7 @@ Finishing the story opens two more modes. The tournament is an eight-character c
 
 ## Game modes
 
-PLAY, in the menu, is a bar counter with one piece for each mode: the tab is the story; the little foosball table, local 1v1; the 2001 trophy, the tournament; and the scale model, the Endless Crossroads. The last two stay chained and padlocked until you finish the story.
+PLAY, in the menu, is a bar counter with one piece for each mode: the tab is the story; the little foosball table, local 1v1; the 2001 trophy, the tournament; and the garage, the Endless Crossroads. The last two stay chained and padlocked until you finish the story.
 
 ### Story
 
@@ -221,7 +221,7 @@ PLAY, in the menu, is a bar counter with one piece for each mode: the tab is the
 
 One whole night, from 9:30 p.m. to 3:33 a.m., with the clock on the wall keeping the hour. Between matches, you can walk around the bar, strike up a conversation, have a beer and smoke on the sidewalk.
 
-Progress is kept on three bar tabs, and the paper gets more worn and stained as the night goes on. The difficulty runs from “I almost never play” to “Rod Hand”, each level on a rod handle. The last one comes wrapped in chains.
+Progress is kept on three bar tabs, and the paper gets more worn and stained as the night goes on. The difficulty runs from “I almost never play” to “Rod Hand”, each level on a tiny table with a single player. The last one comes cracked and glowing like embers.
 
 ### Tournament
 

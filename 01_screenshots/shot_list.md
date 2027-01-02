@@ -70,8 +70,8 @@ São 61. Todas saíram do jogo rodando, em dezembro de 2026 e janeiro de 2027, c
 | [`rod_hand_05_rodoviaria.png`](pt_br/rod_hand_05_rodoviaria.png) | A rodoviária: o painel anuncia Cícero contra Damião | Partida na rodoviária: o painel troca os horários pelos nomes dos dois, Cícero e Damião, na plataforma 2. |
 | [`rod_hand_13_arena_do_pesadelo.png`](pt_br/rod_hand_13_arena_do_pesadelo.png) | O pesadelo, arena da semifinal | A arena do pesadelo, onde se joga a semifinal do chaveamento: um abatedouro escuro, com uma lâmpada nua sobre a mesa. |
 | [`rod_hand_39_dois_jogadores.png`](pt_br/rod_hand_39_dois_jogadores.png) | 1 contra 1: personagem, arena, gols e poderes | 1 contra 1 na mesma tela: cada jogador escolhe o seu personagem, e a arena, os gols e os poderes ficam no meio. |
-| [`rod_hand_38_os_quatro_modos.png`](pt_br/rod_hand_38_os_quatro_modos.png) | JOGAR: uma peça do balcão para cada modo | A tela JOGAR é um balcão de bar com uma peça para cada modo: a comanda da história, o pebolinho do multijogador, a taça do chaveamento e a maquete da Encruzilhada Infinita. |
-| [`rod_hand_43_dificuldade.png`](pt_br/rod_hand_43_dificuldade.png) | Quatro níveis, de “Jogo quase nunca” a “Mão de Haste” | A escolha da dificuldade: quatro manoplas, de “Jogo quase nunca” a “Mão de Haste”, a última enrolada em correntes. |
+| [`rod_hand_38_os_quatro_modos.png`](pt_br/rod_hand_38_os_quatro_modos.png) | JOGAR: uma peça do balcão para cada modo | A tela JOGAR é um balcão de bar com uma peça para cada modo: a comanda da história, o pebolinho do multijogador, a taça do chaveamento e a garagem da Encruzilhada Infinita, com a porta de enrolar aberta para a estrada. |
+| [`rod_hand_43_dificuldade.png`](pt_br/rod_hand_43_dificuldade.png) | Quatro níveis, de “Jogo quase nunca” a “Mão de Haste” | A escolha da dificuldade: quatro mesinhas de um boneco só, de “Jogo quase nunca” a “Mão de Haste”, a última rachada e em brasa. |
 
 ### Encruzilhada Infinita
 
@@ -165,8 +165,8 @@ There are 61. All of them came from the running game, in December 2026 and Janua
 | [`rod_hand_05_bus_station.png`](en/rod_hand_05_bus_station.png) | The bus station: the board announces Cícero vs. Damião | A match at the bus station: the departures board swaps the timetable for the two names, Cícero and Damião, on platform 2. |
 | [`rod_hand_13_nightmare_arena.png`](en/rod_hand_13_nightmare_arena.png) | The nightmare, the semifinal arena | The nightmare arena, where the tournament's semifinal is played: a dark slaughterhouse with a bare bulb over the table. |
 | [`rod_hand_39_two_players.png`](en/rod_hand_39_two_players.png) | 1v1: character, arena, goals and powers | 1v1 on the same screen: each player picks a character, and the arena, the goals and the powers sit in the middle. |
-| [`rod_hand_38_four_modes.png`](en/rod_hand_38_four_modes.png) | PLAY: one piece on the counter for each mode | The PLAY screen is a bar counter with one piece for each mode: the story's tab, multiplayer's little foosball table, the tournament's trophy and the Endless Crossroads model. |
-| [`rod_hand_43_difficulty.png`](en/rod_hand_43_difficulty.png) | Four levels, from “I almost never play” to “Rod Hand” | Picking the difficulty: four handles, from “I almost never play” to “Rod Hand”, the last one wrapped in chains. |
+| [`rod_hand_38_four_modes.png`](en/rod_hand_38_four_modes.png) | PLAY: one piece on the counter for each mode | The PLAY screen is a bar counter with one piece for each mode: the story's tab, multiplayer's little foosball table, the tournament's trophy and the Endless Crossroads garage, with its roll-up door open onto the road. |
+| [`rod_hand_43_difficulty.png`](en/rod_hand_43_difficulty.png) | Four levels, from “I almost never play” to “Rod Hand” | Picking the difficulty: four tiny tables with a single player each, from “I almost never play” to “Rod Hand”, the last one cracked and glowing like embers. |
 
 ### Endless Crossroads
 
