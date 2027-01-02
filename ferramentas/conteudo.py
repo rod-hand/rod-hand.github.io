@@ -11,8 +11,8 @@ EMAIL = "joaoanisiomn@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/jo%C3%A3o-anisio-marinho-da-nobrega-096358204/"
 LINKEDIN_NOME = "João Anisio Marinho da Nobrega"
 BRASIL_DIRECT = "https://www.controlesvoadores.com.br/post/brasil-direct-2027"
-ATUALIZADO = ("27 de dezembro de 2026", "December 27, 2026")
-ATUALIZADO_ISO = "2026-12-27"
+ATUALIZADO = ("2 de janeiro de 2027", "January 2, 2027")
+ATUALIZADO_ISO = "2027-01-02"
 
 # Entra na capa, na ficha técnica e na seção de trailers.
 LINK_STEAM = "https://store.steampowered.com/app/5774480/Rod_Hand/"
@@ -501,6 +501,42 @@ CAPTURAS = {
             "A drag in the middle of an Endless Crossroads match, with the full moon over the table and the rival "
             "waiting on the other side.",
         )),
+    46: (("homem_de_preto_e_o_eclipse", "man_in_black_and_the_eclipse"),
+        ("O Homem de Preto espera a sua jogada, debaixo do eclipse",
+         "The Man in Black waits for your move, under the eclipse"),
+        (
+            "A mesa no inferno: o Homem de Preto segura as hastes, com o eclipse por cima do ombro e corpos "
+            "pendurados em volta.",
+            "The table in hell: the Man in Black grips the rods, with the eclipse over his shoulder and hanging "
+            "bodies all around.",
+        )),
+    47: (("garra_no_inferno", "claw_in_hell"),
+        ("DEVOLVE!, no inferno: a garra deixa a bola no pé do seu boneco",
+         "GIVE IT BACK!, in hell: the claw leaves the ball at your player's feet"),
+        (
+            "DEVOLVE!, no inferno: a garra rasga o feltro, sobe com a bola e a deixa parada no pé do seu boneco, "
+            "debaixo do eclipse.",
+            "GIVE IT BACK!, in hell: the claw rips through the felt, comes up with the ball and leaves it dead "
+            "still at your player's feet, under the eclipse.",
+        )),
+    48: (("bola_de_olho", "eyeball"),
+        ("TROCA!: a bola vira um olho e pula para o outro lado da mesa",
+         "SWITCH!: the ball turns into an eye and jumps across the table"),
+        (
+            "TROCA!, um dos ataques da caixa diabólica: a bola vira um olho arregalado e pula para o outro lado da "
+            "mesa, na frente do Homem de Preto.",
+            "SWITCH!, one of the Devil's Box attacks: the ball turns into a staring eye and jumps to the other side "
+            "of the table, right in front of the Man in Black.",
+        )),
+    49: (("anzois_na_haste", "hooks_on_the_rod"),
+        ("FISGA!: os anzóis arrastam a sua haste até a parede e a prendem lá",
+         "HOOKED!: the hooks drag your rod to the wall and hold it there"),
+        (
+            "FISGA!, um dos ataques da caixa diabólica: os anzóis descem do escuro, pegam os cinco bonecos do seu "
+            "meio de campo e arrastam a haste até a parede.",
+            "HOOKED!, one of the Devil's Box attacks: hooks drop out of the dark, catch all five of your "
+            "midfielders and drag the rod to the wall.",
+        )),
     50: (("garra_no_bar", "claw_at_the_bar"),
         ("DEVOLVE!: uma mão de osso traz a bola para o seu meio de campo",
          "GIVE IT BACK!: a bony hand brings the ball to your midfield"),
@@ -554,6 +590,15 @@ CAPTURAS = {
             "rindo ao lado da mesa.",
             "FIREBALL!, at the bar: the ball in flames gets past Mr. Bira's defense, with only the goalkeeper left "
             "to beat and Damião laughing beside the table.",
+        )),
+    56: (("fogo_sob_o_eclipse", "fire_under_the_eclipse"),
+        ("FOGO NA BOLA!, no inferno, debaixo do eclipse",
+         "FIREBALL!, in hell, under the eclipse"),
+        (
+            "O Homem de Preto segura as hastes no inferno, debaixo de um eclipse vermelho, enquanto uma bola em "
+            "chamas passa pelos bonecos.",
+            "The Man in Black holds the rods in hell, under a red eclipse, while a ball on fire rolls past the "
+            "players.",
         )),
     57: (("espantalho_e_o_gelo", "scarecrow_and_the_ice"),
         ("O CONGELA! também vale contra você",
@@ -609,16 +654,7 @@ CAPTURAS = {
             "The Bar Ponto Final table mid-match: Damião on the rods, Mr. Bira watching, bunting overhead and a "
             "banner that reads “Hoje é dia de final!” (“It's final day!”) on the wall.",
         )),
-    # As seis abaixo são as da página da Steam que não estão no acervo: a mesma imagem nas duas línguas, em JPG, como a loja entrega.
-    91: (("man_in_black_in_hell", "man_in_black_in_hell"),
-        ("O Homem de Preto no inferno, e a bola virou um olho",
-         "The Man in Black in hell, and the ball has become an eye"),
-        (
-            "O Homem de Preto na mesa do inferno, debaixo do eclipse, com gente no lugar dos bonecos. A bola virou "
-            "um olho em brasa.",
-            "The Man in Black at the table in hell, under the eclipse, with people in place of the plastic players. "
-            "The ball has turned into a glowing eye.",
-        )),
+    # As cinco abaixo são as da página da Steam que não estão no acervo: a mesma imagem nas duas línguas, em JPG, como a loja entrega.
     92: (("damiao_at_the_table", "damiao_at_the_table"),
         ("O Damião na mesa do Bar Ponto Final",
          "Damião at the Bar Ponto Final table"),
@@ -659,7 +695,7 @@ CAPTURAS = {
             "bar.",
         )),
 }
-DA_STEAM = [91, 92, 93, 94, 95, 96]  # só na página da loja
+DA_STEAM = [92, 93, 94, 95, 96]  # só na página da loja
 
 
 def nome_captura(n, L):
@@ -669,23 +705,23 @@ def nome_captura(n, L):
 
 
 # As que abrem a seção, nesta ordem. A página monta fileiras de duas e de três.
-# As nove da página da Steam estão todas aqui: 91 a 96, 21, 25 e 54.
-PRINCIPAIS = [91, 92, 93, 94, 22, 17, 54, 25, 21, 96, 33, 95]
+# Em 27/12/2026, as nove da página da Steam estavam todas aqui: 56, 92 a 96, 21, 25 e 54. A página da loja mudou depois disso.
+PRINCIPAIS = [56, 92, 93, 94, 22, 17, 54, 25, 21, 96, 33, 95]
 # As outras, por assunto.
 GRUPOS = [
     (("O bar e a madrugada", "The bar and the small hours"), [7, 34, 35, 37, 36]),
     (("Partidas no bar", "Matches at the bar"), [62, 61, 52, 53, 2, 10]),
-    (("Partidas com poderes", "Power matches"), [57, 50, 51, 55, 11, 12, 26, 27, 28]),
+    (("Partidas com poderes", "Power matches"), [57, 50, 51, 55, 11, 12, 47, 48, 49, 26, 27, 28]),
     (("Chaveamento, 1 contra 1 e menus", "Tournament, 1v1 and menus"), [40, 41, 42, 9, 5, 13, 39, 38, 43]),
-    (("Encruzilhada Infinita", "Endless Crossroads"), [60, 1, 58, 15, 6, 45, 59, 23, 16, 18, 24, 4, 3, 19, 29, 44]),
+    (("Encruzilhada Infinita", "Endless Crossroads"), [60, 1, 58, 15, 6, 45, 59, 23, 16, 46, 18, 24, 4, 3, 19, 29, 44]),
 ]
 SOBRE_CAPTURAS = (
-    "São 57, e as doze primeiras incluem as nove da página da Steam. Todas saíram do jogo rodando em dezembro de 2026, com a "
-    "luz e o filtro de tela dele: 1920x1080, sem retoque e sem marca d'água. Em boa parte das partidas, a câmera é livre e a "
-    "bola e as hastes foram postas em posição. O jogo ainda está em desenvolvimento.",
-    "There are 57, and the first twelve include the nine from the Steam page. All of them came from the running game in "
-    "December 2026, with its own lighting and screen filter: 1920x1080, no retouching and no watermark. In many of the "
-    "matches the camera is free, and the ball and the rods were set in position. The game is still in development.",
+    "São 61. Todas saíram do jogo rodando, em dezembro de 2026 e janeiro de 2027, com a luz e o filtro de tela dele: 1920x1080, "
+    "sem retoque e sem marca d'água. Em boa parte das partidas, a câmera é livre e a bola e as hastes foram postas em posição. "
+    "O jogo ainda está em desenvolvimento.",
+    "There are 61. All of them came from the running game, in December 2026 and January 2027, with its own lighting and screen "
+    "filter: 1920x1080, no retouching and no watermark. In many of the matches the camera is free, and the ball and the rods "
+    "were set in position. The game is still in development.",
 )
 OUTRO_IDIOMA = (
     "Precisa das mesmas capturas com o jogo em inglês? Estão na [página em inglês]({link}).",
@@ -874,6 +910,9 @@ ARTES = {
     8: ("hand_on_the_rail", ("A mão na borda", "Hand on the rail"),
         ("A mão do Homem de Preto na borda da mesa, em primeiro plano, e os olhos dele acesos no escuro.",
          "The Man in Black's hand on the table's rail, up close, and his eyes lit in the dark.")),
+    9: ("fire_under_the_eclipse", ("Fogo debaixo do eclipse", "Fire under the eclipse"),
+        ("O Homem de Preto nas hastes, no inferno, com o eclipse vermelho atrás. Uma bola em chamas passa entre os bonecos.",
+         "The Man in Black at the rods, in hell, with the red eclipse behind him. A ball on fire rolls between the players.")),
     10: ("scarecrow_and_the_ice", ("O Espantalho e o gelo", "The Scarecrow and the ice"),
          ("O Espantalho na mesa, de noite, debaixo da lua cheia. Uma haste inteira virou gelo.",
           "The Scarecrow at the table, at night, under a full moon. An entire rod has turned to ice.")),
@@ -916,7 +955,7 @@ SOBRE_ANGULOS = (
     "The cover scene, with a loose camera. Like all the art here, it was shot inside the game, with nothing but its own lighting "
     "and screen filter. Each one comes with and without the logo.",
 )
-CENAS = [14, 10, 13, 11, 12, 15, 16]
+CENAS = [14, 9, 10, 13, 11, 12, 15, 16]
 SOBRE_CENAS = (
     "Rivais e lances das partidas, para quando a matéria é sobre o jogo em si.",
     "Rivals and moments from the matches, for when the article is about the game itself.",
@@ -1022,6 +1061,11 @@ TERCEIROS_FIM = (
 )
 
 NOVIDADES = [
+    (("2 de janeiro de 2027", "January 2, 2027"),
+     ("Novas capturas do inferno, com o Homem de Preto debaixo do eclipse, e uma key art da mesma cena. As telas JOGAR e de "
+      "dificuldade foram trocadas pelas atuais. 61 capturas ao todo.",
+      "New screenshots from hell, with the Man in Black under the eclipse, and key art from the same scene. The PLAY and "
+      "difficulty screens were swapped for the current ones. 61 screenshots in total.")),
     (("27 de dezembro de 2026", "December 27, 2026"),
      ("Link da página na Steam, trailer de gameplay para baixar e clipes novos. Logo nova. Key arts, cápsulas e peças para redes "
       "refeitas dentro do jogo, com a luz dele. 57 capturas, incluindo as da Steam. Página em inglês com endereço próprio.",

@@ -147,6 +147,8 @@ h4{color:var(--papel);font-size:21px;line-height:1.2}
 .grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px}
 .grade > *{grid-column:span 2}
 .grade:not(.tres) > :nth-child(5n+1),.grade:not(.tres) > :nth-child(5n+2){grid-column:span 3}
+/* quando sobraria uma sozinha no fim, as duas antes dela encolhem, e a última fileira fecha com três */
+@media (min-width:761px){.grade:not(.tres) > :nth-child(5n+1):nth-last-child(3),.grade:not(.tres) > :nth-child(5n+2):nth-last-child(2){grid-column:span 2}}
 .grade.tres{margin-bottom:44px}
 .grade-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
 .foto a.ver,.arte a.ver{display:block;overflow:hidden;background:#0a080d;cursor:zoom-in}

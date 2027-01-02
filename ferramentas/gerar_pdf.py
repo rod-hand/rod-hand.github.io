@@ -213,7 +213,7 @@ def monta(L, img):
       + f'</ul><p class="caixa"><b>{t(("A caixa diabólica.", "The Devil\'s Box."))}</b> {e(t(C.CAIXA_DIABOLICA))}</p>{pe()}</section>')
 
     # ---- 5 e 6. capturas: a primeira de cada página sai grande
-    escolha = (91, 92, 93, 22, 17), (62, 33, 35, 54, 25, 21, 58)
+    escolha = (56, 92, 93, 22, 17), (62, 33, 35, 54, 25, 21, 58)
     for parte, fotos in enumerate(escolha):
         a(f'<section class="pag"><div class="corpo"><h2>{t(("Capturas", "Screenshots"))}</h2>')
         if parte == 0:
@@ -246,7 +246,9 @@ def monta(L, img):
 <div><h3>{t(("Cores", "Colors"))}</h3><ul class="cores">{"".join(f'<li><i style="background:#{c}"></i><b>#{c}</b><br>{e(t((pt, en)))}</li>' for c, pt, en in C.CORES)}</ul>
 <h3>{t(("Fontes", "Fonts"))}</h3><p style="font-size:8.8pt;margin-top:1mm">{e(t(C.FONTES))}</p></div></div>{pe()}</section>''')
     a(f'<section class="pag"><div class="corpo"><h2>{t(("Mais artes", "More art"))}</h2><p style="margin:-2mm 0 0">{t(("Outros ângulos da capa e cenas das partidas. Tudo foi fotografado dentro do jogo, com a luz e o filtro de tela dele, e cada arte vem com e sem a logo.", "Other angles of the cover and scenes from the matches. All of it was shot inside the game, with its own lighting and screen filter, and each piece comes with and without the logo."))}</p><div class="fotos tres">')
-    a("".join(f"<div{' class=meia' if i < 2 else ''}>{figura(f'{S.ARTE}/{C.nome_arte(n)}', 1000, C.ARTES[n][2])}<p>{e(t(C.ARTES[n][1]))}</p></div>" for i, n in enumerate((*C.ANGULOS, *C.CENAS))))
+    todas = (*C.ANGULOS, *C.CENAS)
+    meias = -len(todas) % 3 * 2  # quantas saem em fileira de duas, para as outras fecharem em fileiras de três
+    a("".join(f"<div{' class=meia' if i < meias else ''}>{figura(f'{S.ARTE}/{C.nome_arte(n)}', 1000, C.ARTES[n][2])}<p>{e(t(C.ARTES[n][1]))}</p></div>" for i, n in enumerate(todas)))
     a(f"</div>{pe()}</section>")
 
     # ---- 10. imprensa, equipe e contato

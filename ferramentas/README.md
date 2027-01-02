@@ -32,7 +32,7 @@ As imagens prontas ficam no acervo do jogo, com nomes curtos e numerados. Este c
 python ferramentas/trazer_imagens.py "C:\pasta\do\acervo"
 ```
 
-Todas as imagens do kit são do jogo rodando, só com a luz e o filtro de tela dele. As 6 de `01_screenshots/steam/` são cópias das que estão na loja, e se trocam à mão.
+Todas as imagens do kit são do jogo rodando, só com a luz e o filtro de tela dele. As 5 de `01_screenshots/steam/` são cópias das que estão na loja, e se trocam à mão.
 
 Imagem nova precisa de uma linha no `conteudo.py`, com o número dela: `CAPTURAS` (nome, legenda e descrição) ou `ARTES`. As capturas da página são as de `PRINCIPAIS`; as outras ficam em `GRUPOS`, por assunto. Enquanto a linha não existir, o comando avisa e deixa a imagem de fora.
 
